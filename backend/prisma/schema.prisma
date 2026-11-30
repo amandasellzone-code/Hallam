@@ -1,0 +1,54 @@
+// ─── Add to schema.prisma ────────────────────────────────────────────────────
+
+model Vehicle {
+  id           Int      @id @default(autoincrement())
+  stockRef     String   @unique @map("stock_ref")
+  brand        String
+  model        String
+  year         Int
+  color        String
+  mileageKm    Int      @default(0) @map("mileage_km")
+  priceUsd     Int      @map("price_usd")
+  vipRequired  Int      @default(0) @map("vip_required")
+  transmission String
+  fuelType     String   @map("fuel_type")
+  condition    String
+  imageUrl     String   @unique @map("image_url")  // no duplicate images
+  status       String   @default("available")
+  featured     Boolean  @default(false)
+  viewsCount   Int      @default(0) @map("views_count")
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  inquiries  VehicleInquiry[]
+  favorites  VehicleFavorite[]
+
+  @@index([vipRequired])
+  @@index([brand])
+  @@index([status])
+  @@index([priceUsd])
+  @@map("vehicles")
+}
+
+model VehicleInquiry {
+  id         String   @id @default(uuid())
+  vehicleId  Int      @map("vehicle_id")
+  userId     String   @map("user_id")
+  type       String   @default("inquiry")  // inquiry | test_drive | offer
+  message    String?
+  offerPrice Int?     @map("offer_price")
+  status     String   @default("pending")
+  createdAt  DateTime @default(now()) @map("created_at")
+  vehicle    Vehicle  @relation(fields: [vehicleId], references: [id])
+  @@map("vehicle_inquiries")
+}
+
+model VehicleFavorite {
+  id        String   @id @default(uuid())
+  vehicleId Int      @map("vehicle_id")
+  userId    String   @map("user_id")
+  createdAt DateTime @default(now()) @map("created_at")
+  vehicle   Vehicle  @relation(fields: [vehicleId], references: [id])
+  @@unique([vehicleId, userId])
+  @@map("vehicle_favorites")
+}

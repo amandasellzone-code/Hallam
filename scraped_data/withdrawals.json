@@ -1,0 +1,211 @@
+[
+  {
+    "action": "Approved",
+    "username": "Nextleftgo",
+    "email": "ejnpc@yahoo.com",
+    "amount": "USD 2000",
+    "platform": "",
+    "address": "******************",
+    "date": "2026-11-30 09:31:43",
+    "status": "Paid",
+    "transaction_id": "1885698015"
+  },
+  {
+    "action": "Approved",
+    "username": "",
+    "email": "ejnpc@yahoo.com",
+    "amount": "USD 51",
+    "platform": "",
+    "address": "0xe071D88337853CF0e2e5472A8910082Bb1f4032E",
+    "date": "2026-11-29 11:15:05",
+    "status": "Paid",
+    "transaction_id": "5231277568"
+  },
+  {
+    "action": "Rejected",
+    "username": "",
+    "email": "ejnpc@yahoo.com",
+    "amount": "USD 85",
+    "platform": "",
+    "address": "0xe071D88337853CF0e2e5472A8910082Bb1f4032E",
+    "date": "2026-11-29 08:50:46",
+    "status": "Rejected",
+    "transaction_id": "8907208521"
+  },
+  {
+    "action": "Approve",
+    "username": "Has12355",
+    "email": "michaelpitcarsh@gmail.com",
+    "amount": "USD 1000",
+    "platform": "Bitcoin",
+    "address": "Dhrhdhdhdjfjfjcjfj",
+    "date": "2026-11-29 07:51:14",
+    "status": "Pending",
+    "transaction_id": "1144012684"
+  },
+  {
+    "action": "Approved",
+    "username": "Has12355",
+    "email": "michaelpitcarsh@gmail.com",
+    "amount": "USD 500",
+    "platform": "Bitcoin",
+    "address": "Dhrhdhdhdjfjfjcjfj",
+    "date": "2026-11-29 07:48:41",
+    "status": "Paid",
+    "transaction_id": "2471616196"
+  },
+  {
+    "action": "Approved",
+    "username": "Has12355",
+    "email": "michaelpitcarsh@gmail.com",
+    "amount": "USD 3000",
+    "platform": "Bitcoin",
+    "address": "Dhrhdhdhdjfjfjcjfj",
+    "date": "2026-11-29 07:42:41",
+    "status": "Paid",
+    "transaction_id": "2115227280"
+  },
+  {
+    "action": "Approved",
+    "username": "Paul2025",
+    "email": "p35684357@gmail.com",
+    "amount": "USD 2000",
+    "platform": "Crypto. Com",
+    "address": "0x9e7c586BfD416581097F2a3A49Be54b4c200Bd6b",
+    "date": "2026-11-29 07:22:53",
+    "status": "Paid",
+    "transaction_id": "4247010578"
+  },
+  {
+    "action": "Approved",
+    "username": "Brian",
+    "email": "Marteenmart56@gmail.com",
+    "amount": "USD 330",
+    "platform": "Coinbase",
+    "address": "1JRJzqHc7ntoLqxt8h3CsrA1CKTZ3Jpn",
+    "date": "2026-11-29 07:16:48",
+    "status": "Paid",
+    "transaction_id": "6395692492"
+  },
+  {
+    "action": "Approved",
+    "username": "",
+    "email": "Nikiiesmith669@gmail.com",
+    "amount": "USD 30000",
+    "platform": "",
+    "address": "******************",
+    "date": "2026-11-24 17:31:43",
+    "status": "Paid",
+    "transaction_id": "2436350488"
+  },
+  {
+    "action": "Approved",
+    "username": "Edwinls",
+    "email": "mrsalghani95@gmail.com",
+    "amount": "USD 324390",
+    "platform": "TRUST WALLET",
+    "address": "0xaB2Baf54351aC20B5A2a034b2a2ba46aAf9C05C7",
+    "date": "2026-11-21 14:51:42",
+    "status": "Paid",
+    "transaction_id": "4117507815"
+  },
+  {
+    "action": "Approved",
+    "username": "Brian",
+    "email": "Marteenmart56@gmail.com",
+    "amount": "USD 4000",
+    "platform": "Coinbase",
+    "address": "1JRJzqHc7ntoLqxt8h3CsrA1CKTZ3Jpn",
+    "date": "2026-11-21 03:41:06",
+    "status": "Paid",
+    "transaction_id": "1852633802"
+  },
+  {
+    "action": "Approved",
+    "username": "Assess0368",
+    "email": "Elabethmia44@gmail.com",
+    "amount": "USD 1500",
+    "platform": "",
+    "address": "******************",
+    "date": "2026-11-19 20:18:13",
+    "status": "Paid",
+    "transaction_id": "4671233590"
+  },
+  {
+    "action": "Approved",
+    "username": "Alvina77",
+    "email": "96flowers@gmail.com",
+    "amount": "USD 40.00",
+    "platform": "Cash app",
+    "address": "bc1qyx2uach8542az0psqupmxepnk7j7h8vfs3u2d6",
+    "date": "2026-11-06 14:45:07",
+    "status": "Paid",
+    "transaction_id": "5167070331"
+  },
+  {
+    "action": "Approved",
+    "username": "",
+    "email": "brighttravels9@gmail.com",
+    "amount": "USD 400",
+    "platform": "",
+    "address": "00xb6f32e193BE43f3c98b4e786c4655405abe",
+    "date": "2026-11-05 09:36:29",
+    "status": "Paid",
+    "transaction_id": "7182205644"
+  },
+  {
+    "action": "Approved",
+    "username": "",
+    "email": "Michaelpcrash@gmail.com",
+    "amount": "USD 285",
+    "platform": "",
+    "address": "******************",
+    "date": "2026-11-04 20:00:36",
+    "status": "Paid",
+    "transaction_id": "8661099431"
+  },
+  {
+    "action": "Approved",
+    "username": "elaine58932",
+    "email": "elainegarden81@gmail.com",
+    "amount": "USD 47",
+    "platform": "CoinBase",
+    "address": "0x01033C00C004a6ecdf0841860cf3bD4168743019",
+    "date": "2026-10-30 16:47:33",
+    "status": "Paid",
+    "transaction_id": "1817462174"
+  },
+  {
+    "action": "Approved",
+    "username": "",
+    "email": "Michaelpcrash@gmail.com",
+    "amount": "USD 450",
+    "platform": "",
+    "address": "1JRJzqHc7ntoLqxt8h3CsrA1CKTZ3Jpn",
+    "date": "2026-10-30 15:41:49",
+    "status": "Paid",
+    "transaction_id": "1888041620"
+  },
+  {
+    "action": "Approved",
+    "username": "",
+    "email": "s.alat@yahoo.com",
+    "amount": "USD 37",
+    "platform": "",
+    "address": "******************",
+    "date": "2026-10-30 15:13:55",
+    "status": "Paid",
+    "transaction_id": "7604161000"
+  },
+  {
+    "action": "Approved",
+    "username": "desposito",
+    "email": "fe3789@gmail.com",
+    "amount": "USD 100",
+    "platform": "CashApp",
+    "address": "bc1qpu9kwg4c4luw048w95pxq3k2w42qekvw29yrkw",
+    "date": "2026-10-27 15:44:19",
+    "status": "Paid",
+    "transaction_id": "7159456677"
+  }
+]

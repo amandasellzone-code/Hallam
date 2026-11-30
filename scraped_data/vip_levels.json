@@ -1,0 +1,46 @@
+[
+  {
+    "id": "1",
+    "name": "Bronze",
+    "min_deposit": "100",
+    "commission_pct": "0.5%",
+    "ref_commission_pct": "0.25%",
+    "sets_per_day": "3",
+    "data_limit_per_set": "40",
+    "daily_withdrawal_limit": "2",
+    "withdrawal_fees": "0"
+  },
+  {
+    "id": "2",
+    "name": "Silver",
+    "min_deposit": "500",
+    "commission_pct": "1.5%",
+    "ref_commission_pct": "0.50%",
+    "sets_per_day": "2",
+    "data_limit_per_set": "40",
+    "daily_withdrawal_limit": "3",
+    "withdrawal_fees": "0"
+  },
+  {
+    "id": "3",
+    "name": "Gold",
+    "min_deposit": "1800",
+    "commission_pct": "2%",
+    "ref_commission_pct": "2.00%",
+    "sets_per_day": "2",
+    "data_limit_per_set": "45",
+    "daily_withdrawal_limit": "2",
+    "withdrawal_fees": "0"
+  },
+  {
+    "id": "4",
+    "name": "Diamond",
+    "min_deposit": "5000",
+    "commission_pct": "2.50%",
+    "ref_commission_pct": "0.20%",
+    "sets_per_day": "3",
+    "data_limit_per_set": "60",
+    "daily_withdrawal_limit": "2",
+    "withdrawal_fees": "0"
+  }
+]

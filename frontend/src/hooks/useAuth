@@ -1,0 +1,11 @@
+import { trackEvent, identifyUser } from '../lib/analytics';
+
+// Dans la fonction register, après inscription réussie :
+trackEvent('User Registered', { email, name });
+identifyUser(user.id, { name, email });
+
+// Dans la fonction login :
+trackEvent('User Logged In', { email });
+
+// Dans logout :
+trackEvent('User Logged Out');

@@ -1,0 +1,17 @@
+{
+  "open_time": 10,
+  "close_time": 23,
+  "time_zone": "UTC-5",
+  "status": 0,
+  "support_whatsapp": "https://wa.me/+16462515854",
+  "support_telegram": "https://t.me/Ethel03111",
+  "admin_email": "admin@hallam-agency.com",
+  "referral_bonus": 0,
+  "content_sections": {
+    "terms_content": "",
+    "faq_content": "",
+    "salary_content": "",
+    "certificate_content": "",
+    "event_content": ""
+  }
+}

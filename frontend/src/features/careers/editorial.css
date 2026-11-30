@@ -1,0 +1,34 @@
+.mf-premium .mf-editorial-hero h1 { overflow-wrap: anywhere; }
+.mf-premium .mf-editorial-hero .mf-lead { max-width: 510px; }
+.mf-premium .mf-home-opportunities { border-top: 1px solid var(--site-line); }
+.mf-home-opportunities .mf-section-heading>div { max-width: 640px; }
+.mf-home-opportunities .mf-section-heading p:not(.mf-eyebrow) { color: var(--muted); margin-top: 20px; line-height: 1.8; }
+.mf-premium .mf-company { display: grid; grid-template-columns: 1.35fr 1fr; gap: 70px; align-items: center; border-top: 1px solid var(--site-line); }
+.mf-company .mf-lead { margin-top: 24px; }
+.mf-company aside { padding: 40px; border-left: 2px solid var(--accent); background: var(--site-soft); }
+.mf-company aside>p:first-of-type { font-size: 10px; letter-spacing: 0; margin: 24px 0 14px; }
+.mf-company aside a { display: flex; align-items: center; gap: 12px; font-size: 18px; color: var(--ink); overflow-wrap: anywhere; }
+.mf-company aside>p:last-child { line-height: 1.8; font-size: 12px; margin-top: 30px; color: var(--muted); }
+.mf-premium .mf-faq { display: grid; grid-template-columns: 1fr 1.3fr; gap: 70px; }
+.mf-faq details { border-bottom: 1px solid var(--site-line); }
+.mf-faq summary { cursor: pointer; padding: 22px 24px 22px 0; font-size: 15px; font-weight: 600; }
+.mf-faq details p { padding: 0 0 24px; font-size: 14px; line-height: 1.85; color: var(--muted); white-space: pre-line; }
+.mf-premium p { overflow-wrap: anywhere; }
+.mf-editor-preview { max-height: 720px; overflow: auto; border: 1px solid #ffffff33; border-radius: 12px; }
+.mf-editor-preview .mf-brand-hero { min-height: 540px; }
+.mf-contact-details { display: grid; gap: 12px; overflow-wrap: anywhere; }
+.mf-contact-details address,.mf-company-story { white-space: pre-line; }
+.mf-contact-details address { font-style: normal; font-size: 13px; line-height: 1.8; }
+.mf-contact-details p { margin: 0; font-size: 13px; }
+.mf-footer .mf-contact-details { max-width: 290px; margin-top: 8px; }
+.mf-footer .mf-contact-details address,.mf-footer .mf-contact-details p { color: var(--site-muted-dark); }
+@media (max-width: 760px) {
+  .mf-premium .mf-company,.mf-premium .mf-faq { grid-template-columns: 1fr; gap: 32px; }
+  .mf-company aside { padding: 28px 22px; }
+}
+
+.mf-contact-details address { white-space: pre-line; }
+.mf-contact-details .mf-map-link { display: inline-flex; align-items: center; gap: 7px; margin-top: 12px; font-size: 13px; }
+.mf-contact-map { grid-column: 1 / -1; overflow: hidden; border: 1px solid #ddd5e5; border-radius: 8px; margin-top: 8px; }
+.mf-contact-map iframe { display: block; width: 100%; height: 360px; border: 0; }
+@media (max-width: 760px) { .mf-contact-map iframe { height: 280px; } }

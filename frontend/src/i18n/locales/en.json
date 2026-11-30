@@ -1,0 +1,92 @@
+{
+  "nav": {
+    "home": "Home",
+    "trades": "My Promoter Reviews",
+    "wallet": "Wallet",
+    "profile": "Profile",
+    "dashboard": "Dashboard",
+    "admin": "Admin",
+    "logout": "Logout",
+    "login": "Login",
+    "register": "Register"
+  },
+  "auth": {
+    "loginTitle": "Welcome Back",
+    "registerTitle": "Create Account",
+    "email": "Email",
+    "password": "Password",
+    "name": "Full Name",
+    "phone": "Phone Number",
+    "forgotPassword": "Forgot Password?",
+    "noAccount": "Don't have an account?",
+    "hasAccount": "Already have an account?",
+    "createAccount": "Create Account",
+    "loginButton": "Login"
+  },
+  "dashboard": {
+    "welcome": "Welcome",
+    "balance": "Balance",
+    "totalProfit": "Total Profit",
+    "todayProfit": "Today's Profit",
+    "activeTrades": "Active Campaigns",
+    "vipLevel": "VIP Level",
+    "deposit": "Deposit",
+    "withdraw": "Withdraw",
+    "viewTrades": "View Campaigns"
+  },
+  "trades": {
+    "title": "Promoter Reviews",
+    "category": "Category",
+    "supplier": "Source",
+    "country": "Country",
+    "unitPrice": "Campaign Allocation",
+    "minLots": "Minimum",
+    "buyNow": "Review",
+    "fulfill": "Complete Review",
+    "status": {
+      "buying": "Buying",
+      "paymentPending": "Payment Pending",
+      "approved": "Approved"
+    }
+  },
+  "wallet": {
+    "title": "My Wallet",
+    "deposit": "Deposit",
+    "withdraw": "Withdraw",
+    "history": "History",
+    "amount": "Amount",
+    "method": "Method",
+    "status": "Status",
+    "pending": "Pending",
+    "approved": "Approved",
+    "rejected": "Rejected"
+  },
+  "kyc": {
+    "title": "KYC Verification",
+    "submit": "Submit KYC",
+    "status": "Status",
+    "notSubmitted": "Not Submitted",
+    "pending": "Pending",
+    "approved": "Approved",
+    "rejected": "Rejected"
+  },
+  "support": {
+    "title": "Support",
+    "newTicket": "New Ticket",
+    "subject": "Subject",
+    "message": "Message",
+    "send": "Send"
+  },
+  "common": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "delete": "Delete",
+    "edit": "Edit",
+    "close": "Close",
+    "submit": "Submit",
+    "loading": "Loading...",
+    "error": "Error",
+    "success": "Success"
+  }
+}

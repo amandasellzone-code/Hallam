@@ -1,0 +1,92 @@
+{
+  "nav": {
+    "home": "Accueil",
+    "trades": "Mes campagnes",
+    "wallet": "Portefeuille",
+    "profile": "Profil",
+    "dashboard": "Tableau de bord",
+    "admin": "Admin",
+    "logout": "Deconnexion",
+    "login": "Connexion",
+    "register": "Inscription"
+  },
+  "auth": {
+    "loginTitle": "Bienvenue",
+    "registerTitle": "Creer un compte",
+    "email": "Email",
+    "password": "Mot de passe",
+    "name": "Nom complet",
+    "phone": "Telephone",
+    "forgotPassword": "Mot de passe oublie ?",
+    "noAccount": "Pas encore de compte ?",
+    "hasAccount": "Deja un compte ?",
+    "createAccount": "Creer un compte",
+    "loginButton": "Se connecter"
+  },
+  "dashboard": {
+    "welcome": "Bienvenue",
+    "balance": "Solde",
+    "totalProfit": "Profit total",
+    "todayProfit": "Profit du jour",
+    "activeTrades": "Campagnes actives",
+    "vipLevel": "Niveau VIP",
+    "deposit": "Depot",
+    "withdraw": "Retrait",
+    "viewTrades": "Voir les campagnes"
+  },
+  "trades": {
+    "title": "Campagnes automobiles",
+    "category": "Categorie",
+    "supplier": "Source",
+    "country": "Pays",
+    "unitPrice": "Allocation campagne",
+    "minLots": "Minimum",
+    "buyNow": "Examiner le vehicule",
+    "fulfill": "Finaliser la campagne",
+    "status": {
+      "buying": "Achat en cours",
+      "paymentPending": "Paiement en attente",
+      "approved": "Approuve"
+    }
+  },
+  "wallet": {
+    "title": "Mon portefeuille",
+    "deposit": "Depot",
+    "withdraw": "Retrait",
+    "history": "Historique",
+    "amount": "Montant",
+    "method": "Methode",
+    "status": "Statut",
+    "pending": "En attente",
+    "approved": "Approuve",
+    "rejected": "Rejete"
+  },
+  "kyc": {
+    "title": "Verification KYC",
+    "submit": "Soumettre KYC",
+    "status": "Statut",
+    "notSubmitted": "Non soumis",
+    "pending": "En attente",
+    "approved": "Approuve",
+    "rejected": "Rejete"
+  },
+  "support": {
+    "title": "Support",
+    "newTicket": "Nouveau ticket",
+    "subject": "Sujet",
+    "message": "Message",
+    "send": "Envoyer"
+  },
+  "common": {
+    "save": "Sauvegarder",
+    "cancel": "Annuler",
+    "confirm": "Confirmer",
+    "delete": "Supprimer",
+    "edit": "Modifier",
+    "close": "Fermer",
+    "submit": "Soumettre",
+    "loading": "Chargement...",
+    "error": "Erreur",
+    "success": "Succes"
+  }
+}

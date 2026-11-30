@@ -1,0 +1,92 @@
+{
+  "nav": {
+    "home": "Inicio",
+    "trades": "Mis campanas",
+    "wallet": "Billetera",
+    "profile": "Perfil",
+    "dashboard": "Panel",
+    "admin": "Admin",
+    "logout": "Cerrar sesion",
+    "login": "Iniciar sesion",
+    "register": "Registrarse"
+  },
+  "auth": {
+    "loginTitle": "Bienvenido",
+    "registerTitle": "Crear cuenta",
+    "email": "Correo electronico",
+    "password": "Contrasena",
+    "name": "Nombre completo",
+    "phone": "Telefono",
+    "forgotPassword": "Olvidaste tu contrasena?",
+    "noAccount": "No tienes cuenta?",
+    "hasAccount": "Ya tienes cuenta?",
+    "createAccount": "Crear cuenta",
+    "loginButton": "Iniciar sesion"
+  },
+  "dashboard": {
+    "welcome": "Bienvenido",
+    "balance": "Saldo",
+    "totalProfit": "Ganancia total",
+    "todayProfit": "Ganancia de hoy",
+    "activeTrades": "Campanas activas",
+    "vipLevel": "Nivel VIP",
+    "deposit": "Deposito",
+    "withdraw": "Retiro",
+    "viewTrades": "Ver campanas"
+  },
+  "trades": {
+    "title": "Campanas de vehiculos",
+    "category": "Categoria",
+    "supplier": "Fuente",
+    "country": "Pais",
+    "unitPrice": "Asignacion de campana",
+    "minLots": "Minimo",
+    "buyNow": "Revisar vehiculo",
+    "fulfill": "Completar campana",
+    "status": {
+      "buying": "Compra en curso",
+      "paymentPending": "Pago pendiente",
+      "approved": "Aprobado"
+    }
+  },
+  "wallet": {
+    "title": "Mi billetera",
+    "deposit": "Deposito",
+    "withdraw": "Retiro",
+    "history": "Historial",
+    "amount": "Monto",
+    "method": "Metodo",
+    "status": "Estado",
+    "pending": "Pendiente",
+    "approved": "Aprobado",
+    "rejected": "Rechazado"
+  },
+  "kyc": {
+    "title": "Verificacion KYC",
+    "submit": "Enviar KYC",
+    "status": "Estado",
+    "notSubmitted": "No enviado",
+    "pending": "Pendiente",
+    "approved": "Aprobado",
+    "rejected": "Rechazado"
+  },
+  "support": {
+    "title": "Soporte",
+    "newTicket": "Nuevo ticket",
+    "subject": "Asunto",
+    "message": "Mensaje",
+    "send": "Enviar"
+  },
+  "common": {
+    "save": "Guardar",
+    "cancel": "Cancelar",
+    "confirm": "Confirmar",
+    "delete": "Eliminar",
+    "edit": "Editar",
+    "close": "Cerrar",
+    "submit": "Enviar",
+    "loading": "Cargando...",
+    "error": "Error",
+    "success": "Exito"
+  }
+}
