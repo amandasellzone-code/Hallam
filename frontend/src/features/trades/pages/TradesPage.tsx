@@ -543,12 +543,12 @@ export function TradesPage() {
         companyRefs: {
           taxId: 'verified-source',
           businessReg: t('tradeAssignedBusinessReg'),
-          website: order.sourceUrl || 'https://www.marketflowing.com',
+          website: order.sourceUrl || 'https://www.hallam.services',
           rating: 4.9,
           yearsActive: 5,
           completedOrders: 1000,
         },
-        contactEmail: 'official@marketflowing.com',
+        contactEmail: 'official@hallam.services',
         sourceUrl: order.sourceUrl || '',
       },
       supplyOffers: [{
@@ -618,7 +618,7 @@ export function TradesPage() {
       title: tpl(t('tradeReservedCampaignHash'), { n: capturePriorityPosition }),
       category: t('tradeReservedCampaignFallback'),
       image: '/images/login-showroom.jpg',
-      sourceUrl: 'https://www.marketflowing.com',
+      sourceUrl: 'https://www.hallam.services',
       desiredNegativeAmount: captureNegativeAmount,
     }] : []),
   ];

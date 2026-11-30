@@ -112,6 +112,19 @@
   <body>
     <div id="root"></div>
     <noscript>Hallam Station is the member platform of the Hallam creative agency: data lots, Drive Points, KYC and withdrawals.</noscript>
+    <script>
+      // Le serveur sert app.html pour toute route inconnue (/login, /register,
+      // /dashboard...). L'application utilise un routeur "hash" : on convertit
+      // donc le chemin reel en route hash (/login -> /app.html#/login) avant le
+      // demarrage du routeur, sans jamais recharger la page.
+      (function () {
+        var path = window.location.pathname;
+        if (!path || path === '/' || path === '/index.html' || path === '/app.html') return;
+        if (/^\/careers(\/|$)/.test(path)) return;
+        if (window.location.hash && window.location.hash.charAt(1) === '/') return;
+        window.history.replaceState(null, '', '/app.html#' + path + window.location.search);
+      })();
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

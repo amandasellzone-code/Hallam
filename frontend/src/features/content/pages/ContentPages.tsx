@@ -1325,7 +1325,7 @@ export function CustomerSupportPage() {
         animate={{ opacity: 1, y: 0 }}
         className="glass-card p-5 text-center"
       >
-        <img src="/images/marketflow-logo.png" alt="Marketflow Support" className="w-14 h-14 mx-auto mb-3 drop-shadow-[0_0_15px_rgba(200,164,92,0.3)]" />
+        <img src="/images/hallam-logo.svg" alt="Hallam" className="h-10 w-auto mx-auto mb-3 drop-shadow-[0_0_15px_rgba(200,164,92,0.3)]" />
         <h2 className="text-lg font-bold mb-1">{t('supHowCanWeHelp')}</h2>
         <p className="text-xs text-[var(--text-secondary)]">{t('supAvailable247')}</p>
         <div className="flex items-center justify-center gap-4 mt-3">

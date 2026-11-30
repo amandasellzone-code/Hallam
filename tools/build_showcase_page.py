@@ -167,6 +167,19 @@ DESKTOP_AUTH = """
 </div>
 """
 
+# Les anciens liens de la plateforme utilisent la forme /#/route (routeur hash).
+# La racine sert desormais la vitrine : on renvoie vers l'application.
+LEGACY_HASH_SCRIPT = """
+<script id="hallam-legacy-hash">
+(function () {
+	var hash = window.location.hash;
+	if (hash && hash.charAt(1) === '/') {
+		window.location.replace('/app.html' + hash);
+	}
+})();
+</script>
+"""
+
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
 
 
@@ -229,6 +242,8 @@ def inject_auth_buttons(html: str) -> str:
     html = html.replace(DESKTOP_SLOT, DESKTOP_AUTH + DESKTOP_SLOT, 1)
     # feuille de style des boutons
     html = html.replace("</head>", AUTH_CSS + "</head>", 1)
+    # reprise des anciens liens de plateforme (/#/route)
+    html = html.replace("</body>", LEGACY_HASH_SCRIPT + "</body>", 1)
     return html
 
 

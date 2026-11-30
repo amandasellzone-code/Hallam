@@ -180,8 +180,8 @@ export function LandingPage() {
             transition={{ duration: 0.6 }}
             className="flex items-center justify-center gap-3 mb-6"
           >
-            <img src="/images/marketflow-logo.png" alt="Marketflow" className="w-16 h-16 object-contain drop-shadow-[0_0_28px_rgba(228,196,103,0.45)]" />
-            <span className="text-4xl font-black tracking-tight gold-text-gradient">Marketflow</span>
+            <img src="/images/hallam-logo.svg" alt="Hallam" className="h-12 w-auto drop-shadow-[0_0_28px_rgba(228,196,103,0.45)]" />
+            <span className="text-4xl font-black tracking-tight gold-text-gradient">Hallam</span>
           </motion.div>
 
           <motion.h1
@@ -387,8 +387,8 @@ export function LandingPage() {
       <footer className="px-6 py-8 border-t border-white/5">
         <div className="text-center">
           <div className="flex items-center justify-center gap-2 mb-3">
-            <img src="/images/marketflow-logo.png" alt="Marketflow" className="w-5 h-5 object-contain" />
-            <span className="font-bold gold-text-gradient">Marketflow</span>
+            <img src="/images/hallam-logo.svg" alt="Hallam" className="h-4 w-auto" />
+            <span className="font-bold gold-text-gradient">Hallam</span>
           </div>
           <p className="text-xs text-[var(--text-secondary)]">{t('authFooterTagline')}</p>
           <div className="flex items-center justify-center gap-4 mt-4">
@@ -473,7 +473,7 @@ export function LoginPage() {
   return (
     <AuthFrame>
           <div className="text-center mb-8">
-            <img src="/images/marketflow-logo.png" alt="Marketflow" className="w-20 h-20 mx-auto mb-5 drop-shadow-[0_0_30px_rgba(228,196,103,0.42)]" />
+            <img src="/images/hallam-logo.svg" alt="Hallam" className="h-14 w-auto mx-auto mb-5 drop-shadow-[0_0_30px_rgba(228,196,103,0.42)]" />
             
             <p className="text-[10px] font-black uppercase tracking-[0.28em] text-[var(--gold-300)]">{t('authVehiclePromoterAccess')}</p>
             <h1 className="mt-2 text-4xl font-black leading-none tracking-tight text-white">{t('authWelcomeBack')}</h1>
@@ -525,7 +525,7 @@ export function LoginPage() {
                     <p>{error}</p>
                     {/suspended/i.test(error) && (
                       <a
-                        href="mailto:official@marketflowing.com?subject=Account%20Suspended%20Support"
+                        href="mailto:official@hallam.services?subject=Account%20Suspended%20Support"
                         className="mt-2 inline-block text-[var(--accent-gold)] hover:underline"
                       >
                         {t('authContactCustomerService')}
@@ -610,7 +610,7 @@ export function ForgotPasswordPage() {
             <LanguageSwitcher />
           </div>
           <div className="text-center mb-6">
-            <img src="/images/marketflow-logo.png" alt="Marketflow" className="w-14 h-14 mx-auto mb-3 drop-shadow-[0_0_15px_rgba(200,164,92,0.4)]" />
+            <img src="/images/hallam-logo.svg" alt="Hallam" className="h-10 w-auto mx-auto mb-3 drop-shadow-[0_0_15px_rgba(200,164,92,0.4)]" />
             <h1 className="text-2xl font-bold gold-text-gradient">{t('authResetPasswordTitle')}</h1>
             <p className="text-sm text-[var(--text-secondary)] mt-1">{t('authResetPasswordDesc')}</p>
           </div>
@@ -715,7 +715,7 @@ export function RegisterPage() {
   return (
     <AuthFrame compact>
           <div className="text-center mb-6">
-            <img src="/images/marketflow-logo.png" alt="Marketflow" className="w-16 h-16 mx-auto mb-4 drop-shadow-[0_0_30px_rgba(228,196,103,0.42)]" />
+            <img src="/images/hallam-logo.svg" alt="Hallam" className="h-12 w-auto mx-auto mb-4 drop-shadow-[0_0_30px_rgba(228,196,103,0.42)]" />
             
             <p className="text-[10px] font-black uppercase tracking-[0.24em] text-[var(--gold-300)]">{t('authStartProfile')}</p>
             <h1 className="mt-2 text-4xl font-black leading-none tracking-tight text-white">{t('authCreateAccount')}</h1>

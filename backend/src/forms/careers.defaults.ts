@@ -14,4 +14,4 @@ export const DEFAULT_CAREER_JOB = {
   status: 'published',
 };
 
-export const CAREERS_RECIPIENT = 'hr@marketflowing.com';
+export const CAREERS_RECIPIENT = 'hr@hallam.services';

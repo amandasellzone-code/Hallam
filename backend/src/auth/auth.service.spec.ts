@@ -45,7 +45,7 @@ describe('AuthService account deletion', () => {
     expect(result.success).toBe(true);
     expect(userRepo.save).toHaveBeenCalledWith(expect.objectContaining({
       id: user.id,
-      email: `deleted-${user.id}@deleted.marketflowing.local`,
+      email: `deleted-${user.id}@deleted.hallam.local`,
       emailVerified: false,
       pendingEmail: '',
       legalName: '',

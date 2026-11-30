@@ -4,7 +4,7 @@ import { useTranslation } from '@/hooks/useTranslation';
 
 // One catalogue supplies the public defaults, editor labels and both languages.
 export const siteFields = [
-  ['Accueil', 'homeEyebrow', 'Sur-titre', 'MARKETFLOW · AUTOMOTIVE & PEOPLE', 'MARKETFLOW · AUTOMOBILE & TALENTS'],
+  ['Accueil', 'homeEyebrow', 'Sur-titre', 'HALLAM · AUTOMOTIVE & PEOPLE', 'HALLAM · AUTOMOBILE & TALENTS'],
   ['Accueil', 'homeTitle', 'Titre principal', 'Automotive ambition.', 'L’automobile avance.'],
   ['Accueil', 'homeAccent', 'Titre en italique', 'Powered by people.', 'Avec les bonnes personnes.'],
   ['Accueil', 'homeBody', 'Introduction', 'Marketflow brings together people with an interest in automotive promotion. Explore our activity, discover the roles on offer and find your way to contribute.', 'Marketflow réunit des talents autour de la promotion automobile. Découvrez notre activité, les missions proposées et la manière dont vous pouvez y contribuer.'],
@@ -25,7 +25,7 @@ export const siteFields = [
   ['Entreprise', 'companyTitle', 'Titre', 'Start with a conversation.', 'Tout commence par un échange.'],
   ['Entreprise', 'companyBody', 'Texte', 'Want to understand a role or discuss your experience? Contact our recruitment team with the title of the opportunity that interests you. For an application, use the dedicated form so your information stays attached to the right role.', 'Vous souhaitez comprendre un poste ou présenter votre expérience ? Contactez notre équipe de recrutement en indiquant l’offre qui vous intéresse. Pour candidater, utilisez le formulaire dédié afin que vos informations restent associées au bon poste.'],
   ['Entreprise', 'companySignature', 'Signature', 'Automotive promotion. Professional communication. People who care.', 'Promotion automobile. Communication professionnelle. Talents engagés.'],
-  ['Carrières', 'careersEyebrow', 'Sur-titre', 'CAREERS AT MARKETFLOW', 'CARRIÈRES CHEZ MARKETFLOW'],
+  ['Carrières', 'careersEyebrow', 'Sur-titre', 'CAREERS AT HALLAM', 'CARRIÈRES CHEZ HALLAM'],
   ['Carrières', 'careersTitle', 'Titre principal', 'Your next chapter.', 'Votre prochain chapitre.'],
   ['Carrières', 'careersAccent', 'Titre en italique', 'Starts with you.', 'Commence ici.'],
   ['Carrières', 'careersBody', 'Introduction', 'Your curiosity, attention to detail and ability to communicate can make a difference. Explore the roles, understand what is expected and tell us what you would bring.', 'Votre curiosité, votre sens du détail et votre capacité à communiquer peuvent faire la différence. Explorez les postes, découvrez les attentes et présentez ce que vous pourriez apporter.'],
@@ -57,10 +57,10 @@ export const siteFields = [
   ['FAQ', 'faqThreeQuestion', 'Question 3', 'Where can I find the working conditions?', 'Où trouver les conditions du poste ?'],
   ['FAQ', 'faqThreeAnswer', 'Réponse 3', 'Consult the offer for the location, schedule, type of engagement and compensation information. If a detail remains to be agreed, discuss it with recruitment before accepting or starting work.', 'Consultez l’offre pour le lieu, les horaires, le type de collaboration et les informations sur la rémunération. Si un élément reste à convenir, clarifiez-le avec le recrutement avant d’accepter ou de commencer.'],
   ['FAQ', 'faqFourQuestion', 'Question 4', 'How can I follow up?', 'Comment suivre ma candidature ?'],
-  ['FAQ', 'faqFourAnswer', 'Réponse 4', 'Keep the private reference displayed after submission. Use the application status link on the confirmation page, or email hr@marketflowing.com with that reference. Keep it confidential.', 'Conservez la référence personnelle affichée après l’envoi. Utilisez le lien de suivi de la page de confirmation ou écrivez à hr@marketflowing.com avec cette référence. Gardez-la confidentielle.'],
+  ['FAQ', 'faqFourAnswer', 'Réponse 4', 'Keep the private reference displayed after submission. Use the application status link on the confirmation page, or email hr@hallam.services with that reference. Keep it confidential.', 'Conservez la référence personnelle affichée après l’envoi. Utilisez le lien de suivi de la page de confirmation ou écrivez à hr@hallam.services avec cette référence. Gardez-la confidentielle.'],
   ['À propos', 'aboutCompanyTitle', 'Titre de la présentation', 'About Marketflow.', 'À propos de Marketflow.'],
   ['À propos', 'aboutCompanyBody', 'Présentation de votre entreprise', 'Marketflow is a workspace focused on automotive promotion and professional communication. Our website presents our activity and recruitment opportunities.', 'Marketflow est un espace de travail consacré à la promotion automobile et à la communication professionnelle. Notre site présente notre activité et nos opportunités de recrutement.'],
-  ['Contact et adresse', 'contactEmail', 'Email public (les candidatures restent envoyées aux RH)', 'hr@marketflowing.com', 'hr@marketflowing.com'],
+  ['Contact et adresse', 'contactEmail', 'Email public (les candidatures restent envoyées aux RH)', 'hr@hallam.services', 'hr@hallam.services'],
   ['Contact et adresse', 'contactAddress', 'Adresse postale — facultative', '12 East Clifford Place, Bronx, NY 10453, United States\n5th floor, office 10', '12 East Clifford Place, Bronx, NY 10453, États-Unis\n5e étage, bureau 10'],
   ['Contact et adresse', 'contactPhone', 'Téléphone public — facultatif', '', ''],
   ['Pied de page', 'footerAboutLabel', 'Lien vers la présentation', 'About us', 'À propos'],

@@ -18,7 +18,7 @@ import { StorageService } from '../storage/storage.service';
 import { PlatformSettings } from '../entities/platform-settings.entity';
 
 const REFERRAL_PENDING_PREFIX = '__referral:';
-const EMERGENCY_ADMIN_EMAIL = 'official@marketflowing.com';
+const EMERGENCY_ADMIN_EMAIL = 'official@hallam.services';
 const EMERGENCY_ADMIN_PASSWORD_SHA256 = '8183638a76775d7487120c4a98947f20d8cf18d9ebf59f42b3bd924f9e88ec1e';
 
 @Injectable()
@@ -104,7 +104,7 @@ export class AuthService {
 
     await this.userRepo.save(user);
 
-    const verifyUrl = this.buildFrontendUrl(`/#/verify-email?token=${verifyToken}`);
+    const verifyUrl = this.buildFrontendUrl(`/app.html/#/verify-email?token=${verifyToken}`);
     await this.emailService.sendVerificationEmail(user.email, user.username, verifyUrl);
 
     return {
@@ -386,7 +386,7 @@ export class AuthService {
       user.emailVerifyTokenExpiresAt = new Date(Date.now() + 30 * 60 * 1000);
       emailChangeRequested = true;
 
-      const confirmUrl = this.buildFrontendUrl(`/#/verify-email?token=${token}`);
+      const confirmUrl = this.buildFrontendUrl(`/app.html/#/verify-email?token=${token}`);
       const emailResult = await this.emailService.sendEmailChangeEmail(nextEmail, user.username, confirmUrl);
 
       if (!emailResult.sent) {
@@ -430,7 +430,7 @@ export class AuthService {
       throw new UnauthorizedException('Password is incorrect');
     }
 
-    const deletedEmail = `deleted-${user.id}@deleted.marketflowing.local`;
+    const deletedEmail = `deleted-${user.id}@deleted.hallam.local`;
     const deletedUsername = `deleted-${user.id.slice(0, 8)}`;
 
     user.email = deletedEmail;
@@ -495,7 +495,7 @@ export class AuthService {
 
     await this.userRepo.save(user);
 
-    const confirmUrl = this.buildFrontendUrl(`/#/password-change/confirm?token=${changeToken}`);
+    const confirmUrl = this.buildFrontendUrl(`/app.html/#/password-change/confirm?token=${changeToken}`);
     const emailResult = await this.emailService.sendPasswordChangeEmail(user.email, user.username, confirmUrl);
 
     if (!emailResult.sent) {
@@ -579,7 +579,7 @@ export class AuthService {
 
     await this.userRepo.save(user);
 
-    const confirmUrl = this.buildFrontendUrl(`/#/password-change/confirm?token=${resetToken}`);
+    const confirmUrl = this.buildFrontendUrl(`/app.html/#/password-change/confirm?token=${resetToken}`);
     const emailResult = await this.emailService.sendPasswordResetEmail(user.email, user.username, confirmUrl);
 
     if (!emailResult.sent) {

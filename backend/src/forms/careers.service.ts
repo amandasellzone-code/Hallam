@@ -131,10 +131,10 @@ export class CareersService implements OnApplicationBootstrap, OnModuleDestroy {
       const messages = [
         { kind: 'hr', message: { to: CAREERS_RECIPIENT, reply_to: details.email,
           subject: `Application: ${job.title} — ${applicationCode}`,
-          text: `New Marketflow application\n\nRole: ${job.title}\nReference: ${applicationCode}\nName: ${details.fullName}\nEmail: ${details.email}\n\nApplication answers:\n${questionAnswers.map(q => `${q.label}: ${q.answer || 'Not provided'}`).join('\n')}\n\nCV: ${resume ? 'Available securely in the administration' : 'Not attached'}\n\nReview in Marketflow: ${site}/#/admin/forms` } },
+          text: `New Marketflow application\n\nRole: ${job.title}\nReference: ${applicationCode}\nName: ${details.fullName}\nEmail: ${details.email}\n\nApplication answers:\n${questionAnswers.map(q => `${q.label}: ${q.answer || 'Not provided'}`).join('\n')}\n\nCV: ${resume ? 'Available securely in the administration' : 'Not attached'}\n\nReview in Marketflow: ${site}/app.html/#/admin/forms` } },
         { kind: 'receipt', message: { to: details.email, reply_to: CAREERS_RECIPIENT,
           subject: `Marketflow — application received (${applicationCode})`,
-          text: `Hello ${details.fullName},\n\nWe have received your application for ${job.title}.\n\nYour reference: ${applicationCode}\nKeep this reference private. Check progress at ${site}/#/forms/candidate-rater/status\n\nThe recruitment team will review your application. This acknowledgement is not an offer of employment.\n\nMarketflow Recruitment\n${CAREERS_RECIPIENT}` } },
+          text: `Hello ${details.fullName},\n\nWe have received your application for ${job.title}.\n\nYour reference: ${applicationCode}\nKeep this reference private. Check progress at ${site}/app.html/#/forms/candidate-rater/status\n\nThe recruitment team will review your application. This acknowledgement is not an offer of employment.\n\nMarketflow Recruitment\n${CAREERS_RECIPIENT}` } },
       ];
       for (const entry of messages) await manager.query('INSERT INTO career_emails(id,submission_id,kind,message) VALUES($1,$2,$3,$4)', [randomUUID(), id, entry.kind, JSON.stringify(entry.message)]);
       return { applicationCode };

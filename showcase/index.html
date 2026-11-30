@@ -1168,5 +1168,14 @@ United Kingdom</p>
 <script id="main-javascript-js" async src="assets/js/app.js?ver=1792741286"></script>
 
 
+
+<script id="hallam-legacy-hash">
+(function () {
+	var hash = window.location.hash;
+	if (hash && hash.charAt(1) === '/') {
+		window.location.replace('/app.html' + hash);
+	}
+})();
+</script>
 </body>
 </html>

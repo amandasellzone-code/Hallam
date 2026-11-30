@@ -70,8 +70,8 @@ function FormsShell({
       <main className={`relative mx-auto flex min-h-screen w-full flex-col px-4 py-4 md:px-8 md:py-6 ${compact ? 'max-w-3xl justify-center' : 'max-w-6xl'}`}>
         <header className={`mb-4 flex items-center gap-3 md:mb-6 ${languageSwitcher ? 'justify-between' : 'justify-center'}`}>
           <a href="#/" className="flex items-center gap-3">
-            <img src="/images/marketflow-logo.png" alt="Marketflow" className="h-9 w-9 object-contain" />
-            <span className="text-lg font-black tracking-tight">Market<span className="text-[#b46de0]">flow</span></span>
+            <img src="/images/hallam-logo.svg" alt="Hallam" className="h-7 w-auto" />
+            <span className="text-lg font-black tracking-tight">Hallam</span>
           </a>
           {languageSwitcher && <LanguageSwitcher lang={languageSwitcher.lang} setLang={languageSwitcher.setLang} />}
         </header>

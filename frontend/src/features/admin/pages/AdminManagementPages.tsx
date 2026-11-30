@@ -2087,7 +2087,7 @@ export function TradeEditModal({ trade, onSave, onClose }: { trade: TradeOpportu
             </div>
             <div className="flex items-end">
               <div className="w-12 h-12 rounded-lg bg-[#161618] border border-white/[0.06] overflow-hidden flex-shrink-0">
-                <img src={imagePreview || '/images/marketflow-logo.png'} alt="Preview" className="w-full h-full object-cover" onError={e => { (e.target as HTMLImageElement).src = '/images/marketflow-logo.png'; }} />
+                <img src={imagePreview || '/images/hallam-logo.svg'} alt="Preview" className="w-full h-full object-cover" onError={e => { (e.target as HTMLImageElement).src = '/images/hallam-logo.svg'; }} />
               </div>
             </div>
           </div>

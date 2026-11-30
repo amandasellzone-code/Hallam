@@ -999,7 +999,7 @@ function buildVehicleOpportunity(vehicle: VerifiedVehicle, lotNumber: number, lo
         yearsActive: 10,
         completedOrders: 1000,
       },
-      contactEmail: 'official@marketflowing.com',
+      contactEmail: 'official@hallam.services',
       sourceUrl: vehicle.sourceUrl,
     },
     supplyOffers: [
@@ -1107,7 +1107,7 @@ function normalizeAdminVehicleRecord(raw: unknown): AdminVehicleRecord | null {
     basePrice: Math.max(40, Number(source.basePrice) || Number(source.price) || 40),
     vipRequired: Math.max(0, Math.min(4, Number(source.vipRequired) || 0)),
     image: String(source.image || '/images/cars/rolls-royce-cullinan.jpg').trim(),
-    sourceUrl: String(source.sourceUrl || 'https://www.marketflowing.com').trim(),
+    sourceUrl: String(source.sourceUrl || 'https://www.hallam.services').trim(),
     sourceLabel: String(source.sourceLabel || `${make} verified source`).trim(),
     dealership: String(source.dealership || 'Non défini').trim() || 'Non défini',
   };

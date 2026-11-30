@@ -10,7 +10,7 @@ const job: CareerJob = { id: 'job-1', slug: 'dealership-promoter', title: 'Deale
 describe('Careers administration', () => {
   beforeEach(() => {
     vi.mocked(careersApi.adminJobs).mockResolvedValue([{ ...job }]);
-    vi.mocked(careersApi.emails).mockResolvedValue({ configured: false, recipient: 'hr@marketflowing.com', emails: [] });
+    vi.mocked(careersApi.emails).mockResolvedValue({ configured: false, recipient: 'hr@hallam.services', emails: [] });
   });
   it('shows unconfigured mail honestly and saves edited conditions through the server', async () => {
     vi.mocked(careersApi.saveJob).mockImplementation(async value => value);

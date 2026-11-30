@@ -51,7 +51,7 @@ export default function CandidateTrainingPage() {
   const pending = result?.state === 'pending';
   return <PublicSite active="training"><section className="mf-section mf-training">
     <div className="mf-training-main">
-      <p className="mf-eyebrow"><BookOpen size={16} aria-hidden="true" /> MARKETFLOW</p>
+      <p className="mf-eyebrow"><BookOpen size={16} aria-hidden="true" /> HALLAM</p>
       <h1>{t('Training', 'Formation')}</h1>
       <p className="mf-training-intro">{t('Access your assigned training session.', 'Accédez à votre session de formation.')}</p>
       <form onSubmit={submit} className="mf-training-form">
@@ -81,7 +81,7 @@ export default function CandidateTrainingPage() {
           {ready && result.state === 'ready' && <div className="mf-training-session"><p>{result.session.name}</p><a className="mf-button" href={joinUrl!} target="_blank" rel="noopener noreferrer">{t('Join training', 'Rejoindre la formation')}<ArrowUpRight size={18} aria-hidden="true" /></a></div>}
         </>}
       </div>
-      <a className="mf-text-link" href="mailto:hr@marketflowing.com">{t('Contact recruitment', 'Contacter le recrutement')} <ArrowUpRight size={15} aria-hidden="true" /></a>
+      <a className="mf-text-link" href="mailto:hr@hallam.services">{t('Contact recruitment', 'Contacter le recrutement')} <ArrowUpRight size={15} aria-hidden="true" /></a>
     </div>
     <figure className="mf-training-photo"><img src="/images/login-showroom.jpg" alt={t('Vehicles in an automotive showroom', 'Véhicules dans un showroom automobile')} /></figure>
   </section></PublicSite>;

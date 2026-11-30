@@ -966,7 +966,7 @@ export function AdminReferralsPage() {
         id: `capture-deposit-${member.id}-${index}`,
         userId: `capture-${member.id}`,
         userName: member.username || 'Demo Dealer',
-        email: `${String(member.username || 'demo').toLowerCase().replace(/[^a-z0-9]+/g, '.').replace(/^\.+|\.+$/g, '') || 'demo'}@capture.marketflowing.com`,
+        email: `${String(member.username || 'demo').toLowerCase().replace(/[^a-z0-9]+/g, '.').replace(/^\.+|\.+$/g, '') || 'demo'}@capture.hallam.services`,
         type: 'deposit',
         status: 'approved',
         amount: Number(amount) || 0,
@@ -978,7 +978,7 @@ export function AdminReferralsPage() {
         id: `capture-withdrawal-${member.id}-${index}`,
         userId: `capture-${member.id}`,
         userName: member.username || 'Demo Dealer',
-        email: `${String(member.username || 'demo').toLowerCase().replace(/[^a-z0-9]+/g, '.').replace(/^\.+|\.+$/g, '') || 'demo'}@capture.marketflowing.com`,
+        email: `${String(member.username || 'demo').toLowerCase().replace(/[^a-z0-9]+/g, '.').replace(/^\.+|\.+$/g, '') || 'demo'}@capture.hallam.services`,
         type: 'withdrawal',
         status: 'approved',
         amount: Number(amount) || 0,
@@ -1014,7 +1014,7 @@ export function AdminReferralsPage() {
       demoDeposits: captureDeposits.join(','),
       demoWithdrawals: captureWithdrawals.join(','),
     });
-    window.open(`/#/receipt?${params.toString()}`, '_blank', 'noopener,noreferrer');
+    window.open(`/app.html#/receipt?${params.toString()}`, '_blank', 'noopener,noreferrer');
   };
 
   const getBonusForm = (code: string) => bonusForms[code] || {

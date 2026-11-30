@@ -86,7 +86,7 @@ export function AdminSecurityPage() {
               value={email}
               onChange={event => setEmail(event.target.value)}
               className="w-full bg-transparent text-sm outline-none"
-              placeholder="official@marketflowing.com"
+              placeholder="official@hallam.services"
               autoComplete="email"
             />
           </Field>

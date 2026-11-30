@@ -12,14 +12,14 @@ export function EditorialHero({ home = false }: { home?: boolean }) {
     <div className="mf-hero-photo" aria-hidden="true"><img src={text(`${prefix}Image`)} alt="" fetchPriority="high" onError={event => { if (!event.currentTarget.src.endsWith('/images/login-showroom.jpg')) event.currentTarget.src = '/images/login-showroom.jpg'; }} /></div>
     <div className="mf-hero-grid" aria-hidden="true" />
     <div className="mf-hero-content"><p className="mf-eyebrow"><span />{text(`${prefix}Eyebrow`)}</p><h1>{text(`${prefix}Title`)}<em>{text(`${prefix}Accent`)}</em></h1><p className="mf-lead">{text(`${prefix}Body`)}</p>
-      <div className="mf-actions"><a className="mf-button" href={home ? '/careers' : '#opportunities'} onClick={home ? undefined : event => { event.preventDefault(); document.getElementById('opportunities')?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }}>{text(`${prefix}Button`)}<ArrowUpRight size={19} /></a><a className="mf-hero-secondary" href={home ? '/#/login' : 'mailto:hr@marketflowing.com'}>{text(`${prefix}Secondary`)}<ArrowRight size={17} /></a></div>
-    </div><div className="mf-hero-bottom"><span>MARKETFLOW / {home ? 'OVERVIEW' : 'CAREERS'}</span><ArrowDown size={16} aria-hidden="true" /></div>
+      <div className="mf-actions"><a className="mf-button" href={home ? '/careers' : '#opportunities'} onClick={home ? undefined : event => { event.preventDefault(); document.getElementById('opportunities')?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }}>{text(`${prefix}Button`)}<ArrowUpRight size={19} /></a><a className="mf-hero-secondary" href={home ? '/app.html#/login' : 'mailto:hr@hallam.services'}>{text(`${prefix}Secondary`)}<ArrowRight size={17} /></a></div>
+    </div><div className="mf-hero-bottom"><span>HALLAM / {home ? 'OVERVIEW' : 'CAREERS'}</span><ArrowDown size={16} aria-hidden="true" /></div>
   </section>;
 }
 
 export function CompanyContact() {
   const text = useSiteText();
-  return <section className="mf-section mf-company" id="contact" tabIndex={-1}><div><p className="mf-eyebrow">{text('companyEyebrow')}</p><h2>{text('companyTitle')}</h2><p className="mf-lead">{text('companyBody')}</p></div><aside><Mail size={28} strokeWidth={1} /><p>MARKETFLOW · CONTACT</p><ContactDetails /><p>{text('companySignature')}</p></aside><ContactMap /></section>;
+  return <section className="mf-section mf-company" id="contact" tabIndex={-1}><div><p className="mf-eyebrow">{text('companyEyebrow')}</p><h2>{text('companyTitle')}</h2><p className="mf-lead">{text('companyBody')}</p></div><aside><Mail size={28} strokeWidth={1} /><p>HALLAM · CONTACT</p><ContactDetails /><p>{text('companySignature')}</p></aside><ContactMap /></section>;
 }
 
 // The first address line identifies the building; subsequent lines contain office details.
@@ -52,7 +52,7 @@ function ContactMap() {
 
 export function AboutCompany() {
   const text = useSiteText();
-  return <section className="mf-section mf-about" id="about-us" tabIndex={-1}><div><p className="mf-eyebrow">MARKETFLOW</p><h2>{text('aboutCompanyTitle')}</h2></div><p className="mf-lead mf-company-story">{text('aboutCompanyBody')}</p></section>;
+  return <section className="mf-section mf-about" id="about-us" tabIndex={-1}><div><p className="mf-eyebrow">HALLAM</p><h2>{text('aboutCompanyTitle')}</h2></div><p className="mf-lead mf-company-story">{text('aboutCompanyBody')}</p></section>;
 }
 
 export function HomeEditorial({ preview = false }: { preview?: boolean }) {
