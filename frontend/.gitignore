@@ -23,3 +23,5 @@ catalog-reports
 *.njsproj
 *.sln
 *.sw?
+
+.vercel

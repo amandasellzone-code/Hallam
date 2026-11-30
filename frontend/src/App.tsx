@@ -101,7 +101,7 @@ const PaymentMethodsPage = lazy(() => import('@/features/content/pages/ContentPa
 const RevenueRulesPage = lazy(() => import('@/features/content/pages/ContentPages').then(module => ({ default: module.RevenueRulesPage })));
 const TutorialPage = lazy(() => import('@/features/content/pages/ContentPages').then(module => ({ default: module.TutorialPage })));
 const VIPPage = lazy(() => import('@/features/content/pages/ContentPages').then(module => ({ default: module.VIPPage })));
-const LandingPage = lazy(() => import('@/features/careers/CareersPages').then(module => ({ default: module.CorporateHomePage })));
+const LandingPage = lazy(() => import('@/pages/ShowcaseLandingPage'));
 const CareersPage = lazy(() => import('@/features/careers/CareersPages').then(module => ({ default: module.CareersPage })));
 const CareerJobPage = lazy(() => import('@/features/careers/CareersPages').then(module => ({ default: module.CareerJobPage })));
 const ApplicantPrivacyPage = lazy(() => import('@/features/careers/CareersPages').then(module => ({ default: module.ApplicantPrivacyPage })));
