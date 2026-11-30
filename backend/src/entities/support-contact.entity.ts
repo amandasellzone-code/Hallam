@@ -5,7 +5,7 @@ export class SupportContactSettings {
   @PrimaryColumn({ default: 'default' })
   id: string;
 
-  @Column({ default: 'support@marketflow.com' })
+  @Column({ default: 'support@hallam.services' })
   email: string;
 
   @Column({ default: false })

@@ -89,7 +89,7 @@ export const appLockService = {
     }
   },
 
-  async authenticate(reason = 'Unlock Marketflow to continue') {
+  async authenticate(reason = 'Unlock Hallam Station to continue') {
     if (!isNativeApp()) return true;
 
     const availability = await this.getAvailability();
@@ -108,7 +108,7 @@ export const appLockService = {
         cancelTitle: 'Cancel',
         allowDeviceCredential: true,
         iosFallbackTitle: 'Use passcode',
-        androidTitle: 'Unlock Marketflow',
+        androidTitle: 'Unlock Hallam Station',
         androidSubtitle: 'Use fingerprint, face unlock, PIN, pattern, or password',
         androidConfirmationRequired: false,
         androidBiometryStrength: mod.AndroidBiometryStrength.weak,

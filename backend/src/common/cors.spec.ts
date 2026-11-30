@@ -8,7 +8,7 @@ const CLIENT_HEADERS = [
   'Authorization',
   'X-CSRF-Token',
   'X-Training-Session',
-  'X-Marketflow-Client',
+  'X-Hallam Station-Client',
 ];
 
 describe('CORS allowed headers', () => {

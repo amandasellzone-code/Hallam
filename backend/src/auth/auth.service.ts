@@ -201,7 +201,7 @@ export class AuthService {
             userId: referrer.id,
             type: 'success',
             title: 'Referral confirmed',
-            message: `${user.username || user.email} joined Marketflow using your referral code.`,
+            message: `${user.username || user.email} joined Hallam Station using your referral code.`,
             metadata: { action: 'referral_confirmed', referredUserId: user.id, referralCode: pendingReferralCode },
           });
         }
@@ -210,7 +210,7 @@ export class AuthService {
 
     return {
       success: true,
-      message: wasEmailChange ? 'Email updated. You can continue using Marketflow.' : 'Email verified. You can now log in.',
+      message: wasEmailChange ? 'Email updated. You can continue using Hallam Station.' : 'Email verified. You can now log in.',
     };
   }
 
@@ -227,7 +227,7 @@ export class AuthService {
       userId: user.id,
       type: 'success',
       title: 'Welcome bonus credited',
-      message: `Your Marketflow welcome bonus of $${amount.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} has been credited to your balance.`,
+      message: `Your Hallam Station welcome bonus of $${amount.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} has been credited to your balance.`,
       metadata: { action: 'welcome_bonus', amount, balanceRefresh: true, userRefresh: true },
     });
   }

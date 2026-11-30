@@ -15,7 +15,7 @@ const setup = (configured = false) => {
   const query = jest.fn().mockResolvedValue([]);
   const manager = { query };
   const db = { query: jest.fn().mockResolvedValue([[], 0]), transaction: jest.fn((fn: any) => fn(manager)) };
-  const config = { get: jest.fn((key: string) => configured ? ({ RESEND_API_KEY: 'test-key', EMAIL_FROM: 'Marketflow <hr@example.com>' } as Record<string, string>)[key] : undefined) };
+  const config = { get: jest.fn((key: string) => configured ? ({ RESEND_API_KEY: 'test-key', EMAIL_FROM: 'Hallam Station <hr@example.com>' } as Record<string, string>)[key] : undefined) };
   return { service: new CareersService(db as any, config as any), db, query };
 };
 
@@ -84,7 +84,7 @@ describe('Careers applications', () => {
 
   it('keeps email failures retryable and uses a stable provider idempotency key', async () => {
     const { service, db } = setup(true);
-    const row = { id: 'email-1', message: { from: 'Marketflow <hr@example.com>', to: CAREERS_RECIPIENT, subject: 'Application', text: 'Test' } };
+    const row = { id: 'email-1', message: { from: 'Hallam Station <hr@example.com>', to: CAREERS_RECIPIENT, subject: 'Application', text: 'Test' } };
     db.query.mockImplementation(async (sql: string) => sql.includes("state='sending',") ? (db.query.mock.calls.filter(([s]) => s.includes("state='sending',")).length === 1 ? [[row], 1] : [[], 0]) : [[], 0]);
     const send = jest.spyOn(global, 'fetch').mockRejectedValue(new Error('timeout'));
     await service.flushEmails();

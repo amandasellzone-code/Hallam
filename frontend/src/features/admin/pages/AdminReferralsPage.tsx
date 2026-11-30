@@ -1020,7 +1020,7 @@ export function AdminReferralsPage() {
   const getBonusForm = (code: string) => bonusForms[code] || {
     amount: '',
     title: 'Team bonus credited',
-    message: 'A team bonus has been added to your Marketflow balance.',
+    message: 'A team bonus has been added to your Hallam Station balance.',
   };
 
   const setBonusForm = (code: string, patch: Partial<{ amount: string; title: string; message: string }>) => {

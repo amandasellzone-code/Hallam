@@ -20,11 +20,11 @@ export function AppLockGate({ user, children }: AppLockGateProps) {
     setError('');
 
     try {
-      await appLockService.authenticate('Unlock Marketflow to continue');
+      await appLockService.authenticate('Unlock Hallam Station to continue');
       setLocked(false);
     } catch (err) {
       setLocked(true);
-      setError(err instanceof Error ? err.message : 'Unable to unlock Marketflow.');
+      setError(err instanceof Error ? err.message : 'Unable to unlock Hallam Station.');
     } finally {
       setAuthenticating(false);
     }
@@ -96,7 +96,7 @@ export function AppLockGate({ user, children }: AppLockGateProps) {
         <div className="mb-5 flex h-20 w-20 items-center justify-center rounded-3xl border border-[var(--accent-gold)]/25 bg-[var(--accent-gold)]/10">
           <Lock size={34} className="text-[var(--accent-gold)]" />
         </div>
-        <h1 className="text-2xl font-black tracking-tight">Marketflow Locked</h1>
+        <h1 className="text-2xl font-black tracking-tight">Hallam Station Locked</h1>
         <p className="mt-2 max-w-xs text-sm leading-relaxed text-[var(--text-secondary)]">
           Use your fingerprint, face unlock, PIN, pattern, or password to continue.
         </p>

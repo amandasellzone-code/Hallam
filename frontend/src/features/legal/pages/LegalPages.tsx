@@ -38,7 +38,7 @@ export function PrivacyPolicyPage() {
             <p className="whitespace-pre-line">{section.content}</p>
           </div>
         ))}
-        <p className="text-center text-[var(--text-muted)] pt-2">© 2026 Marketflow. All rights reserved.</p>
+        <p className="text-center text-[var(--text-muted)] pt-2">© 2026 Hallam Station. All rights reserved.</p>
       </motion.div>
     </div>
   );
@@ -76,7 +76,7 @@ export function TermsOfServicePage() {
             <p className="whitespace-pre-line">{s.content}</p>
           </div>
         ))}
-        <p className="text-center text-[var(--text-muted)] pt-2">© 2026 Marketflow. All rights reserved.</p>
+        <p className="text-center text-[var(--text-muted)] pt-2">© 2026 Hallam Station. All rights reserved.</p>
       </motion.div>
     </div>
   );

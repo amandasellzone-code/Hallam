@@ -195,7 +195,7 @@ const performRefresh = async (admin: boolean) => {
     credentials: 'include',
     headers: {
       'Content-Type': 'application/json',
-      'X-Marketflow-Client': Capacitor.isNativePlatform() ? 'mobile' : 'web',
+      'X-Hallam Station-Client': Capacitor.isNativePlatform() ? 'mobile' : 'web',
     },
     body: JSON.stringify(storedRefreshToken ? { refreshToken: storedRefreshToken } : {}),
   });

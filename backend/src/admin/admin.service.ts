@@ -871,8 +871,8 @@ export class AdminService {
       type: 'success',
       title: 'Bonus credited',
       message: reason
-        ? `A bonus of $${amount.toFixed(2)} has been added to your Marketflow balance. ${reason}`
-        : `A bonus of $${amount.toFixed(2)} has been added to your Marketflow balance.`,
+        ? `A bonus of $${amount.toFixed(2)} has been added to your Hallam Station balance. ${reason}`
+        : `A bonus of $${amount.toFixed(2)} has been added to your Hallam Station balance.`,
     });
 
     return this.userRepo.findOne({ where: { id } });
@@ -1057,7 +1057,7 @@ export class AdminService {
     const row = await this.contactsRepo.findOne({ where: { id: 'default' } });
     if (!row) {
       return {
-        email: 'support@marketflow.com',
+        email: 'support@hallam.services',
         emailEnabled: false,
         emailResponse: '1-24 hours',
         liveChat: 'Open live chat',
@@ -1097,7 +1097,7 @@ export class AdminService {
     await this.ensureSupportContactsSchema();
     let row = await this.contactsRepo.findOne({ where: { id: 'default' } });
     if (!row) row = this.contactsRepo.create({ id: 'default' });
-    row.email = data.email ?? row.email ?? 'support@marketflow.com';
+    row.email = data.email ?? row.email ?? 'support@hallam.services';
     row.emailEnabled = data.emailEnabled ?? row.emailEnabled ?? false;
     row.emailResponse = data.emailResponse ?? row.emailResponse ?? '1-24 hours';
     row.liveChat = data.liveChat ?? row.liveChat ?? 'Open live chat';

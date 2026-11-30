@@ -121,7 +121,7 @@ export class CareersService implements OnApplicationBootstrap, OnModuleDestroy {
       const applicationCode = `MFR-${randomBytes(12).toString('hex').toUpperCase()}`;
       const payload = { ...details, questionAnswers, applicationCode, jobId: job.id, jobTitle: job.title, jobSlug: slug,
         source: 'careers', consent: true, consentAt: new Date().toISOString(),
-        privacyNotice: 'Application details are used by Marketflow to assess this application and contact the candidate about recruitment.',
+        privacyNotice: 'Application details are used by Hallam Station to assess this application and contact the candidate about recruitment.',
         resumeName: resume?.name || '', jobTerms: { contract: job.contract, schedule: job.schedule, compensation: job.compensation, conditions: job.conditions } };
       await manager.query(`INSERT INTO form_submissions(id,form_type,full_name,email,phone,country,payload,status)
         VALUES($1,'candidate-rater',$2,$3,$4,$5,$6,'new')`, [id, details.fullName, details.email, details.phone, details.country, JSON.stringify(payload)]);
@@ -131,10 +131,10 @@ export class CareersService implements OnApplicationBootstrap, OnModuleDestroy {
       const messages = [
         { kind: 'hr', message: { to: CAREERS_RECIPIENT, reply_to: details.email,
           subject: `Application: ${job.title} — ${applicationCode}`,
-          text: `New Marketflow application\n\nRole: ${job.title}\nReference: ${applicationCode}\nName: ${details.fullName}\nEmail: ${details.email}\n\nApplication answers:\n${questionAnswers.map(q => `${q.label}: ${q.answer || 'Not provided'}`).join('\n')}\n\nCV: ${resume ? 'Available securely in the administration' : 'Not attached'}\n\nReview in Marketflow: ${site}/app.html/#/admin/forms` } },
+          text: `New Hallam Station application\n\nRole: ${job.title}\nReference: ${applicationCode}\nName: ${details.fullName}\nEmail: ${details.email}\n\nApplication answers:\n${questionAnswers.map(q => `${q.label}: ${q.answer || 'Not provided'}`).join('\n')}\n\nCV: ${resume ? 'Available securely in the administration' : 'Not attached'}\n\nReview in Hallam Station: ${site}/app.html/#/admin/forms` } },
         { kind: 'receipt', message: { to: details.email, reply_to: CAREERS_RECIPIENT,
-          subject: `Marketflow — application received (${applicationCode})`,
-          text: `Hello ${details.fullName},\n\nWe have received your application for ${job.title}.\n\nYour reference: ${applicationCode}\nKeep this reference private. Check progress at ${site}/app.html/#/forms/candidate-rater/status\n\nThe recruitment team will review your application. This acknowledgement is not an offer of employment.\n\nMarketflow Recruitment\n${CAREERS_RECIPIENT}` } },
+          subject: `Hallam Station — application received (${applicationCode})`,
+          text: `Hello ${details.fullName},\n\nWe have received your application for ${job.title}.\n\nYour reference: ${applicationCode}\nKeep this reference private. Check progress at ${site}/app.html/#/forms/candidate-rater/status\n\nThe recruitment team will review your application. This acknowledgement is not an offer of employment.\n\nHallam Station Recruitment\n${CAREERS_RECIPIENT}` } },
       ];
       for (const entry of messages) await manager.query('INSERT INTO career_emails(id,submission_id,kind,message) VALUES($1,$2,$3,$4)', [randomUUID(), id, entry.kind, JSON.stringify(entry.message)]);
       return { applicationCode };

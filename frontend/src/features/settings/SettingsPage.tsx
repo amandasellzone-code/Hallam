@@ -369,7 +369,7 @@ export default function SettingsPage() {
         await appLockService.enable();
         setAppLockEnabled(true);
         window.dispatchEvent(new CustomEvent('marketflow:app-lock-changed', { detail: { enabled: true } }));
-        setAppLockMessage('App Lock enabled. Marketflow will lock after startup or 5 minutes in background.');
+        setAppLockMessage('App Lock enabled. Hallam Station will lock after startup or 5 minutes in background.');
       }
       setAppLockAvailability(await appLockService.getAvailability());
     } catch (err) {
@@ -556,7 +556,7 @@ export default function SettingsPage() {
             >
               <h3 className="font-bold mb-3">{t('tutorial')}</h3>
               <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
-                Learn how to use Marketflow, complete KYC, evaluate dealerships, complete promoter reviews, and track account results.
+                Learn how to use Hallam Station, complete KYC, evaluate dealerships, complete promoter reviews, and track account results.
               </p>
 
               <button
@@ -604,7 +604,7 @@ export default function SettingsPage() {
               ) : (
                 <div className="space-y-3">
                   <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
-                    For security, Marketflow will send a confirmation email before applying the new password.
+                    For security, Hallam Station will send a confirmation email before applying the new password.
                     If email delivery is unavailable and 2FA is enabled, use your authenticator code.
                   </p>
 

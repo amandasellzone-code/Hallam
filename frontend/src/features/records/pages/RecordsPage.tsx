@@ -453,7 +453,7 @@ export function RecordsPage() {
                 <div className="mb-2 flex items-center gap-2">
                   <ShieldCheck size={15} className="text-purple-200" />
                   <div>
-                    <p className="text-xs font-black text-white">{t('recMarketflowCampaignRecord')}</p>
+                    <p className="text-xs font-black text-white">{t('recHallamStationCampaignRecord')}</p>
                     <p className="text-[9px] text-[var(--text-muted)]">{t('recStructuredPromoterActivity')}</p>
                   </div>
                 </div>

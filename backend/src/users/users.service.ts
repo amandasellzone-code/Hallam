@@ -506,7 +506,7 @@ export class UsersService {
     if (!normalized.some(entry => entry.code === 'MARKETFLOW')) {
       normalized.unshift({
         code: 'MARKETFLOW',
-        label: 'Marketflow Default Team',
+        label: 'Hallam Station Default Team',
         active: true,
         createdAt: new Date().toISOString(),
         fakeMembers: [],
@@ -1144,7 +1144,7 @@ export class UsersService {
         type: 'salary_bonus',
         amount: milestone.amount,
         status: 'approved',
-        method: 'Marketflow salary program',
+        method: 'Hallam Station salary program',
         details: JSON.stringify({ salaryMilestoneDays: milestone.days }),
       });
       await this.txRepo.save(tx);

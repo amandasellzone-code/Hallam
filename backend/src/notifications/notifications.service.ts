@@ -67,8 +67,8 @@ export class NotificationsService {
     return this.create({
       userId,
       type: 'success',
-      title: 'Welcome to Marketflow',
-      message: `Welcome ${username || 'there'} to Marketflow, the digital reputation and visibility platform for automotive dealerships. Complete KYC to activate Vehicle Promoter reviews, VIP access, and withdrawals.`,
+      title: 'Welcome to Hallam Station',
+      message: `Welcome ${username || 'there'} to Hallam Station, the digital reputation and visibility platform for automotive dealerships. Complete KYC to activate Vehicle Promoter reviews, VIP access, and withdrawals.`,
       metadata: { action: 'complete_kyc' },
     });
   }

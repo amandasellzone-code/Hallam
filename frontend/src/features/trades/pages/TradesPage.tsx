@@ -1646,7 +1646,7 @@ export function TradesPage() {
                         <div className="flex items-center gap-2.5">
                           <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-black ${isPriorityListing ? 'bg-amber-200 text-black' : 'bg-white text-[#7c3aed]'}`}>{isPriorityListing ? 'VIP' : 'MF'}</span>
                           <div className="min-w-0 flex-1">
-                            <p className="truncate text-[11px] font-bold text-white">{user?.email || t('tradeMarketflowEvaluatorFallback')}</p>
+                            <p className="truncate text-[11px] font-bold text-white">{user?.email || t('tradeHallamStationEvaluatorFallback')}</p>
                             <p className="text-[9px] text-[var(--text-muted)]">{connected ? t('tradeIdentityConnected') : t('tradeConnectingIdentity')}</p>
                           </div>
                           {connected ? <CheckCircle2 size={16} className="text-emerald-300" /> : <span className="h-4 w-4 animate-spin rounded-full border-2 border-sky-300 border-t-transparent" />}

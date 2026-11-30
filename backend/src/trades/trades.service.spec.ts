@@ -45,7 +45,7 @@ describe('TradesService', () => {
       tradeId: 'vehicle-1',
       title: 'Verified Dealership Rating',
       category: 'Dealership',
-      supplierName: 'Marketflow Rating Center',
+      supplierName: 'Hallam Station Rating Center',
       supplierCountry: 'United States',
       lots: 1,
       lotSize: 1,

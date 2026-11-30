@@ -12,5 +12,5 @@ export const CORS_ALLOWED_HEADERS = [
   'Authorization',
   'X-CSRF-Token',
   'X-Training-Session',
-  'X-Marketflow-Client',
+  'X-Hallam Station-Client',
 ];

@@ -22,7 +22,7 @@ const CRISP_SCRIPT_ID = 'mf-crisp-client-script';
 const DEFAULT_CRISP_WEBSITE_ID = '392e11f3-9b40-4f65-885b-9ddf32b391de';
 
 export const DEFAULT_SUPPORT_CONTACTS: SupportContacts = {
-  email: 'support@marketflow.com',
+  email: 'support@hallam.services',
   emailEnabled: false,
   emailResponse: '1-24 hours',
   liveChat: 'Open live chat',
@@ -80,7 +80,7 @@ export function openSupportUrl(url: string) {
 export function openEmailSupport(email: string) {
   const normalized = email.trim();
   if (!normalized) return;
-  window.location.href = `mailto:${normalized}?subject=Marketflow%20Support%20Request`;
+  window.location.href = `mailto:${normalized}?subject=Hallam Station%20Support%20Request`;
 }
 
 export function openPhoneSupport(phone: string) {

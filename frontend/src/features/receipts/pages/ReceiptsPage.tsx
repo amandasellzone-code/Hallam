@@ -32,7 +32,7 @@ export function ReceiptsPage() {
               <p className="text-[11px] font-black uppercase tracking-[0.2em] text-purple-300">Admin Capture Tool</p>
               <h1 className="mt-1 text-2xl font-black">ReceiptLab workspace</h1>
               <p className="mt-1 max-w-2xl text-sm leading-6 text-white/60">
-                Generate controlled Marketflow platform captures and ReceiptLab receipt assets from the admin panel.
+                Generate controlled Hallam Station platform captures and ReceiptLab receipt assets from the admin panel.
               </p>
             </div>
           </div>
@@ -73,7 +73,7 @@ export function ReceiptsPage() {
           <iframe
             key={`platform-${frameKey}`}
             src={activeUrl}
-            title="Marketflow platform captures"
+            title="Hallam Station platform captures"
             className="h-[calc(100vh-190px)] min-h-[520px] w-full border-0 bg-[#0B1120]"
             allow="clipboard-read; clipboard-write; fullscreen"
           />

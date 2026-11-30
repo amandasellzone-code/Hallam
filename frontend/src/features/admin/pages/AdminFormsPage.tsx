@@ -110,7 +110,7 @@ export function AdminFormsPage() {
         <div>
           <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-purple-300">Forms</p>
           <h1 className="mt-1 text-2xl font-black">Form submissions <span className="ml-2 rounded-full bg-amber-400/15 px-3 py-1 text-sm text-amber-200">{pendingCount ?? "—"} awaiting review</span></h1>
-          <p className="mt-1 text-sm text-[var(--text-muted)]">Review Payslip Cars and Candidate Rater submissions from Marketflow forms.</p>
+          <p className="mt-1 text-sm text-[var(--text-muted)]">Review Payslip Cars and Candidate Rater submissions from Hallam Station forms.</p>
         </div>
         <div className="flex gap-2">
           <button onClick={() => void loadSubmissions()} className="admin-btn bg-white/5 text-white hover:bg-white/10">

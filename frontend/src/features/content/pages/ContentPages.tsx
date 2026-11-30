@@ -636,7 +636,7 @@ export function HowItWorksPage() {
       </div>
 
       <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="glass-card p-4 text-center">
-        <img src="/images/how-it-works.jpg" alt="How Marketflow Works" className="w-full h-40 object-cover rounded-xl mb-3" />
+        <img src="/images/how-it-works.jpg" alt="How Hallam Station Works" className="w-full h-40 object-cover rounded-xl mb-3" />
         <p className="text-sm text-[var(--text-secondary)] whitespace-pre-line">
           {adminText || t('howDefaultDesc')}
         </p>
@@ -749,7 +749,7 @@ export function CertificatePage() {
           <div className="w-16 h-0.5 bg-[var(--accent-gold)] mx-auto mb-4" />
 
           <p className="text-xs text-[var(--text-secondary)] mb-1">{t('certThisCertifies')}</p>
-          <h3 className="text-lg font-bold mb-1">Marketflow</h3>
+          <h3 className="text-lg font-bold mb-1">Hallam Station</h3>
           <p className="text-sm text-[var(--accent-gold)] mb-4">{t('certTagline')}</p>
 
           {/* Admin-uploaded certificate image */}

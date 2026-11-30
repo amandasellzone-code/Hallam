@@ -113,7 +113,7 @@ export function AdminReceiptsPage() {
         <div>
           <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-purple-300">ReceiptLab</p>
           <h1 className="mt-1 text-2xl font-black">Receipt license management</h1>
-          <p className="mt-1 text-sm text-[var(--text-muted)]">Generate, assign, suspend, revoke, and track ReceiptLab license keys from Marketflow.</p>
+          <p className="mt-1 text-sm text-[var(--text-muted)]">Generate, assign, suspend, revoke, and track ReceiptLab license keys from Hallam Station.</p>
         </div>
         <button onClick={() => void load()} className="admin-btn bg-white/5 text-white hover:bg-white/10">
           <RefreshCw size={14} /> {loading ? 'Loading...' : 'Refresh'}

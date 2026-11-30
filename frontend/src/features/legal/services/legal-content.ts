@@ -1,6 +1,6 @@
-﻿export const PROFESSIONAL_TERMS_DEFAULT = `1. Acceptance of Terms. By creating an account, accessing, or using Marketflow ("the Platform"), you agree to these Terms of Service. If you do not agree, you must not use the Platform.
+﻿export const PROFESSIONAL_TERMS_DEFAULT = `1. Acceptance of Terms. By creating an account, accessing, or using Hallam Station ("the Platform"), you agree to these Terms of Service. If you do not agree, you must not use the Platform.
 
-2. Platform Role. Marketflow is a digital reputation and visibility platform for car dealerships. Platform users act as Vehicle Promoters by completing structured dealership visibility evaluations designed to improve dealer credibility, visibility, and buyer confidence. Users must follow the review sequence shown in their account and may not skip an active evaluation.
+2. Platform Role. Hallam Station is a digital reputation and visibility platform for car dealerships. Platform users act as Vehicle Promoters by completing structured dealership visibility evaluations designed to improve dealer credibility, visibility, and buyer confidence. Users must follow the review sequence shown in their account and may not skip an active evaluation.
 
 3. Eligibility. You must be at least 18 years old, legally able to enter binding agreements, and permitted to use the Platform under the laws that apply to you.
 
@@ -12,7 +12,7 @@
 
 7. Two-Factor Authentication. Withdrawals and sensitive account changes may require two-factor authentication or another approved verification method.
 
-8. Promoter Campaign Model. Selecting Review starts the active promoter campaign and applies its listing value immediately. Marketflow then prepares an evaluation draft, a five-star promoter quality score, and premium visibility target indicators. Selecting Complete Campaign finalizes the active campaign and credits the applicable value and net result. Acceptance of these Terms authorizes this two-step workflow without an additional confirmation prompt. A required balance must be cleared before the active campaign can be completed.
+8. Promoter Campaign Model. Selecting Review starts the active promoter campaign and applies its listing value immediately. Hallam Station then prepares an evaluation draft, a five-star promoter quality score, and premium visibility target indicators. Selecting Complete Campaign finalizes the active campaign and credits the applicable value and net result. Acceptance of these Terms authorizes this two-step workflow without an additional confirmation prompt. A required balance must be cleared before the active campaign can be completed.
 
 9. Promoter Levels and Limits. Promoter levels define account balance ranges, sequence length, daily reset limits, and net profit policy. Level changes remain controlled by Platform rules and account status. The Platform may adjust promoter rules for compliance, risk, or operational reasons.
 
@@ -20,7 +20,7 @@
 
 11. Withdrawals. Withdrawals require approved KYC, two-factor verification when enabled or required, valid payment details, and payout review. Processing time depends on the selected payout method and review status.
 
-12. No Guaranteed Profit or External Publication. The Platform does not guarantee any profit, return, availability of promoter reviews, visibility outcome, buyer response, third-party ranking, publication on an external service, or approval of any transaction. Reputation coverage indicators describe the scope of the Marketflow evaluation and do not by themselves represent publication by an unaffiliated third-party platform.
+12. No Guaranteed Profit or External Publication. The Platform does not guarantee any profit, return, availability of promoter reviews, visibility outcome, buyer response, third-party ranking, publication on an external service, or approval of any transaction. Reputation coverage indicators describe the scope of the Hallam Station evaluation and do not by themselves represent publication by an unaffiliated third-party platform.
 
 13. Prohibited Conduct. Fraud, money laundering, use of stolen funds, impersonation, account sharing, abuse of referrals, platform manipulation, or violation of applicable law is prohibited.
 
@@ -36,11 +36,11 @@
 
 19. Contact. For questions about these Terms, contact support through the Platform support channels.
 
-Â© 2026 Marketflow. All rights reserved.`;
+Â© 2026 Hallam Station. All rights reserved.`;
 
 
 
-export const PROFESSIONAL_PRIVACY_DEFAULT = `1. Overview. This Privacy Policy explains how Marketflow ("the Platform") collects, uses, stores, protects, and shares information when you create an account or use Platform services.
+export const PROFESSIONAL_PRIVACY_DEFAULT = `1. Overview. This Privacy Policy explains how Hallam Station ("the Platform") collects, uses, stores, protects, and shares information when you create an account or use Platform services.
 
 2. Account Information. We collect username, email address, authentication data, account status, promoter level, profile image, notification preferences, and other information needed to operate your account.
 
@@ -76,7 +76,7 @@ export const PROFESSIONAL_PRIVACY_DEFAULT = `1. Overview. This Privacy Policy ex
 
 18. Contact. For privacy questions or requests, contact support through the Platform support channels.
 
-Â© 2026 Marketflow. All rights reserved.`;
+Â© 2026 Hallam Station. All rights reserved.`;
 
 
 

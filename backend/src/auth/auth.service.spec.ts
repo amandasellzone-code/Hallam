@@ -134,7 +134,7 @@ describe('AuthService registration KYC defaults', () => {
       findOne: jest.fn().mockResolvedValue({
         id: 'default',
         settings: {
-          referralCodes: [{ code: 'MARKETFLOW', label: 'Marketflow Default Team', active: true }],
+          referralCodes: [{ code: 'MARKETFLOW', label: 'Hallam Station Default Team', active: true }],
         },
       }),
     };

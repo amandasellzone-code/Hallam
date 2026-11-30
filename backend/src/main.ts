@@ -145,6 +145,6 @@ async function bootstrap() {
 
   const port = configService.get('PORT') || 3001;
   await app.listen(port);
-  console.log(`Marketflow API running on port ${port}`);
+  console.log(`Hallam Station API running on port ${port}`);
 }
 bootstrap();

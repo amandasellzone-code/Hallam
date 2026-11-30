@@ -972,7 +972,7 @@ function buildVehicleOpportunity(vehicle: VerifiedVehicle, lotNumber: number, lo
     demand: {
       id: `${vehicle.id}-lot-${lotNumber}-listing`,
       title,
-      clientName: 'Marketflow Visibility Center',
+      clientName: 'Hallam Station Visibility Center',
       description: `Dealership: ${dealership}. ${vehicle.sourceLabel}. Verified promotion listing with controlled local image and official model reference.`,
       category: vehicle.category,
       country: vehicle.country,

@@ -2150,7 +2150,7 @@ function AuthenticatedApp() {
   if (sessionError && !loading) {
     return <div className="fixed inset-0 bg-[#050507] flex items-center justify-center p-6">
       <div className="max-w-md space-y-4 text-center">
-        <h1 className="text-xl font-bold">Marketflow</h1>
+        <h1 className="text-xl font-bold">Hallam Station</h1>
         <p role="alert">{sessionError}</p>
         <button className="btn-primary" onClick={() => setSessionAttempt(attempt => attempt + 1)}>{copy("Réessayer")}</button>
       </div>
@@ -2171,7 +2171,7 @@ function AuthenticatedApp() {
             </div>
           </div>
           <div style={{ textAlign: 'center' }}>
-            <p style={{ fontFamily: "'Syne', sans-serif", fontSize: '14px', fontWeight: 700, color: '#EEEEF2', letterSpacing: '-0.01em', marginBottom: '3px' }}>Marketflow</p>
+            <p style={{ fontFamily: "'Syne', sans-serif", fontSize: '14px', fontWeight: 700, color: '#EEEEF2', letterSpacing: '-0.01em', marginBottom: '3px' }}>Hallam Station</p>
             <p style={{ fontSize: '10px', fontWeight: 500, color: '#56566A', letterSpacing: '0.1em', textTransform: 'uppercase' }}>Digital Car Dealers</p>
           </div>
         </div>

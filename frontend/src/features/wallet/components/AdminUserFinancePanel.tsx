@@ -318,7 +318,7 @@ export function AdminBroadcastPanel({ user }: AdminBroadcastPanelProps) {
   const quickMessages = [
     {
       label: '👋 Welcome',
-      title: 'Welcome to Marketflow!',
+      title: 'Welcome to Hallam Station!',
       message: `Hi ${user.username || 'there'}, your account is now active. Open My Promoter Reviews and complete your dealership visibility evaluation sequence when ready.`,
       type: 'success' as const,
     },

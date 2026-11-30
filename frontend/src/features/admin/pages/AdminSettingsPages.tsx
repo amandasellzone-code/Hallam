@@ -94,14 +94,14 @@ export function AdminPlatformPage() {
   const [certImage, setCertImage] = useState(defaults?.certImage || '');
   const [termsText, setTermsText] = useState(defaults?.termsText || PROFESSIONAL_TERMS_DEFAULT);
   const [privacyText, setPrivacyText] = useState(defaults?.privacyText || PROFESSIONAL_PRIVACY_DEFAULT);
-  const [howItWorksText, setHowItWorksText] = useState(defaults?.howItWorksText || '1. Complete KYC and fund your account. 2. Open the Campaign Center. 3. Launch each dealership visibility campaign in strict sequence. 4. Marketflow prepares the promotion draft and reputation coverage. 5. Complete Campaign finalizes the active campaign and credits the configured net result. 6. Reserved Campaigns may require additional balance before completion. 7. Contact support to reset after completing a sequence.');
-  const [tutorialText, setTutorialText] = useState(defaults?.tutorialText || 'Welcome to Marketflow. Step 1: Complete KYC verification. Step 2: Fund your account. Step 3: Open the Campaign Center. Step 4: Launch the next available dealership visibility campaign. Step 5: Clear any required balance if a Reserved Campaign appears. Step 6: Select Complete Campaign to finalize and credit the result. Step 7: Contact support to reset after completing your sequence.');
+  const [howItWorksText, setHowItWorksText] = useState(defaults?.howItWorksText || '1. Complete KYC and fund your account. 2. Open the Campaign Center. 3. Launch each dealership visibility campaign in strict sequence. 4. Hallam Station prepares the promotion draft and reputation coverage. 5. Complete Campaign finalizes the active campaign and credits the configured net result. 6. Reserved Campaigns may require additional balance before completion. 7. Contact support to reset after completing a sequence.');
+  const [tutorialText, setTutorialText] = useState(defaults?.tutorialText || 'Welcome to Hallam Station. Step 1: Complete KYC verification. Step 2: Fund your account. Step 3: Open the Campaign Center. Step 4: Launch the next available dealership visibility campaign. Step 5: Clear any required balance if a Reserved Campaign appears. Step 6: Select Complete Campaign to finalize and credit the result. Step 7: Contact support to reset after completing your sequence.');
   const [latestNews, setLatestNews] = useState(defaults?.latestNews || '');
   const [welcomeBonusEnabled, setWelcomeBonusEnabled] = useState(isWelcomeBonusEnabled(defaults?.welcomeBonusEnabled));
   const [welcomeBonusAmount, setWelcomeBonusAmount] = useState(Number(defaults?.welcomeBonusAmount ?? 0));
   const [welcomeBonusSaving, setWelcomeBonusSaving] = useState(false);
   const [dashboardVideo, setDashboardVideo] = useState(resolveDashboardVideo(defaults?.dashboardVideo));
-  const [platformName, setPlatformName] = useState(defaults?.platformName || 'Marketflow');
+  const [platformName, setPlatformName] = useState(defaults?.platformName || 'Hallam Station');
   const [businessModel, setBusinessModel] = useState(defaults?.businessModel || 'Structured dealership visibility campaigns and promoter operations');
   const [minimumWorkingBalance, setMinimumWorkingBalance] = useState(Number(defaults?.minimumWorkingBalance ?? 50));
   const [dailySequenceTarget, setDailySequenceTarget] = useState(Number(defaults?.dailySequenceTarget ?? 3));

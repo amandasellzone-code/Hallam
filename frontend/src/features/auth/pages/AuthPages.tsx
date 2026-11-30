@@ -272,7 +272,7 @@ export function LandingPage() {
             className="glass-card overflow-hidden"
           >
             <div className="relative aspect-[9/16] max-h-[400px] bg-gradient-to-b from-[var(--bg-secondary)] to-black overflow-hidden">
-              <img src={PREVIEW_SHOWROOM_IMAGE} alt="Marketflow car desk preview" className="w-full h-full object-cover opacity-80" onError={e => { (e.target as HTMLImageElement).src = '/images/login-showroom.jpg'; }} />
+              <img src={PREVIEW_SHOWROOM_IMAGE} alt="Hallam Station car desk preview" className="w-full h-full object-cover opacity-80" onError={e => { (e.target as HTMLImageElement).src = '/images/login-showroom.jpg'; }} />
               <div className="absolute inset-0 flex items-center justify-center">
                 <div className="text-center">
                   <div className="w-16 h-16 rounded-full bg-[var(--accent-gold)]/20 flex items-center justify-center mx-auto mb-3 animate-pulse-glow">
@@ -341,7 +341,7 @@ export function LandingPage() {
           viewport={{ once: true }}
           className="text-xl font-bold text-center mb-6"
         >
-          {t('authWhyChoosePrefix')} <span className="gold-text-gradient">Marketflow</span>
+          {t('authWhyChoosePrefix')} <span className="gold-text-gradient">Hallam Station</span>
         </motion.h2>
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {features.map((feat, i) => (
@@ -410,7 +410,7 @@ function AuthVisualPanel() {
   const { t } = useTranslation();
   return (
     <div className="relative hidden min-h-[720px] overflow-hidden rounded-[28px] border border-[var(--border-gold)] bg-[#120a1c] shadow-[0_30px_90px_rgba(6,2,10,0.58)] lg:block">
-      <img src={AUTH_SHOWROOM_IMAGE} alt="Luxury Marketflow showroom" className="absolute inset-0 h-full w-full object-cover opacity-80" onError={e => { (e.target as HTMLImageElement).src = '/images/login-showroom.jpg'; }} />
+      <img src={AUTH_SHOWROOM_IMAGE} alt="Luxury Hallam Station showroom" className="absolute inset-0 h-full w-full object-cover opacity-80" onError={e => { (e.target as HTMLImageElement).src = '/images/login-showroom.jpg'; }} />
       <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,0.12)_0%,rgba(0,0,0,0.78)_100%)]" />
       <div className="absolute inset-x-6 bottom-6 rounded-[28px] border border-white/10 bg-black/45 p-6 backdrop-blur-xl">
         <p className="text-[11px] font-black uppercase tracking-[0.28em] text-[var(--gold-300)]">{t('dashVisibilityCenter')}</p>

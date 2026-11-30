@@ -228,7 +228,7 @@ export class TradesService {
           tradeId: assignedOrder.id,
           title: assignedOrder.title,
           category: assignedOrder.category || dto.category,
-          supplierName: String(assignedMetadata.supplierName || 'Marketflow Visibility Center'),
+          supplierName: String(assignedMetadata.supplierName || 'Hallam Station Visibility Center'),
           supplierCountry: String(assignedMetadata.supplierCountry || 'Reserved campaign'),
           image: assignedOrder.image || dto.image || '',
         }

@@ -21,7 +21,7 @@ export default function CandidateTrainingPage() {
   const [error, setError] = useState(false);
   useEffect(() => {
     const previous = document.title;
-    document.title = `${lang === 'fr' ? 'Formation' : 'Training'} | Marketflow`;
+    document.title = `${lang === 'fr' ? 'Formation' : 'Training'} | Hallam Station`;
     return () => { document.title = previous; };
   }, [lang]);
 

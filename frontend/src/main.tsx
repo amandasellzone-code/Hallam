@@ -96,7 +96,7 @@ class StartupErrorBoundary extends Component<{ children: ReactNode }, { error: E
   }
 
   componentDidCatch(error: Error, errorInfo: ErrorInfo) {
-    console.error('[Marketflow] render error', error, errorInfo)
+    console.error('[Hallam Station] render error', error, errorInfo)
     if (isChunkLoadError(error.message)) {
       reloadForFreshBuildOnce()
     }
