@@ -18,7 +18,7 @@ export default defineConfig({
     },
   },
   optimizeDeps: {
-    entries: ['index.html', 'src/main.tsx'],
+    entries: ['app.html', 'src/main.tsx'],
     include: [
       '@aparajita/capacitor-biometric-auth',
       '@aparajita/capacitor-secure-storage',
@@ -35,6 +35,9 @@ export default defineConfig({
     // syntax; targeting es2017 keeps the bundle loadable on legacy devices.
     target: 'es2017',
     rollupOptions: {
+      // La vitrine (page de reference Hallam) est servie en racine via public/index.html.
+      // L'application React (plateforme Hallam Station) est buildée depuis app.html.
+      input: fileURLToPath(new URL('./app.html', import.meta.url)),
       output: {
         manualChunks(id) {
           const moduleId = id.replace(/\\/g, '/');

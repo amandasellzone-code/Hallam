@@ -3,20 +3,21 @@ import { getTrainingContext, isAccountTransitioning, reloadAccount } from './acc
 import { Capacitor } from '@capacitor/core';
 import { ACCESS_TOKEN_KEY, ADMIN_ACCESS_TOKEN_KEY, ADMIN_REFRESH_TOKEN_KEY, REFRESH_TOKEN_KEY, TRAINING_ACCESS_TOKEN_KEY, tokenStorage } from './token-storage.service';
 
+const PLATFORM_API_URL = 'https://hallam-platform-api.onrender.com';
+
 const getDefaultApiUrl = () => {
   if (Capacitor.isNativePlatform()) {
-    return 'https://api.marketflowing.com';
+    return PLATFORM_API_URL;
   }
 
   if (typeof window !== 'undefined') {
     const hostname = window.location.hostname;
     if (
-      hostname === 'marketflowing.com' ||
-      hostname === 'www.marketflowing.com' ||
-      hostname === 'marketflow-bay.vercel.app' ||
+      hostname === 'hallam.services' ||
+      hostname === 'www.hallam.services' ||
       hostname.endsWith('.vercel.app')
     ) {
-      return 'https://api.marketflowing.com';
+      return PLATFORM_API_URL;
     }
   }
 
@@ -26,25 +27,25 @@ const getDefaultApiUrl = () => {
 const normalizeApiUrl = (url: string) => {
   const cleanUrl = url.replace(/\/+$/, '');
   if (Capacitor.isNativePlatform() && /^(http:\/\/localhost|http:\/\/127\.0\.0\.1|http:\/\/0\.0\.0\.0)/.test(cleanUrl)) {
-    return 'https://api.marketflowing.com';
+    return PLATFORM_API_URL;
   }
 
   if (
     typeof window !== 'undefined'
     && (
-      window.location.hostname === 'marketflowing.com' ||
-      window.location.hostname === 'www.marketflowing.com' ||
+      window.location.hostname === 'hallam.services' ||
+      window.location.hostname === 'www.hallam.services' ||
       window.location.hostname.endsWith('.vercel.app')
     )
-    && cleanUrl.includes('marketflowing-backend.onrender.com')
+    && cleanUrl.includes('hallam-platform-api.onrender.com')
   ) {
-    return 'https://api.marketflowing.com';
+    return PLATFORM_API_URL;
   }
   return cleanUrl;
 };
 
 export const API_BASE_URL = normalizeApiUrl(import.meta.env.VITE_API_URL || getDefaultApiUrl());
-console.info('[Marketflow] API base URL:', API_BASE_URL);
+console.info('[Hallam] API base URL:', API_BASE_URL);
 
 const ADMIN_SESSION_KEY = 'mf_admin_session';
 const CSRF_TOKEN_KEY = 'mf_csrf_token';

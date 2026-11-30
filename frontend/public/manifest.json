@@ -1,15 +1,18 @@
 {
   "id": "/",
-  "name": "Marketflow - Vehicle Visibility Platform",
-  "short_name": "Marketflow",
-  "description": "Vehicle visibility and dealer promotion platform helping dealers attract buyers and sell cars faster.",
+  "name": "Hallam Station - Hallam Creative Agency Platform",
+  "short_name": "Hallam",
+  "description": "Hallam Station - the member platform behind the Hallam creative agency: data lots, Drive Points, KYC and withdrawals.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#0A0C10",
-  "theme_color": "#C9A84C",
+  "background_color": "#050507",
+  "theme_color": "#231e22",
   "orientation": "portrait-primary",
-  "categories": ["business", "finance", "productivity"],
+  "categories": [
+    "business",
+    "productivity"
+  ],
   "lang": "en",
   "dir": "ltr",
   "prefer_related_applications": false,
@@ -54,7 +57,7 @@
       "src": "/icons/icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
     },
     {
       "src": "/icons/icon-384.png",
@@ -80,13 +83,23 @@
       "name": "Dashboard",
       "short_name": "Dashboard",
       "url": "/#/dashboard",
-      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
+      "icons": [
+        {
+          "src": "/icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
     },
     {
       "name": "Wallet",
       "short_name": "Wallet",
       "url": "/#/wallet",
-      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
+      "icons": [
+        {
+          "src": "/icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
     }
   ]
 }

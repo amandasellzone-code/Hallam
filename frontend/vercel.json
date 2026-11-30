@@ -1,11 +1,11 @@
 {
   "rewrites": [
-    { "source": "/", "destination": "/landing.html" },
     { "source": "/creative-agency", "destination": "/landing.html" },
+    { "source": "/creative-agency/", "destination": "/landing.html" },
     { "source": "/showcase", "destination": "/landing.html" },
     { "source": "/receiptlab", "destination": "/receiptlab/index.html" },
     { "source": "/receiptlab/:path*", "destination": "/receiptlab/index.html" },
-    { "source": "/(.*)", "destination": "/index.html" }
+    { "source": "/(.*)", "destination": "/app.html" }
   ],
   "headers": [
     {

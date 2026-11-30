@@ -3,10 +3,10 @@
 <head>
 	<meta charset="UTF-8">
 	<meta name="viewport" id="viewport" content="width=device-width, initial-scale=1.0">
-						<link rel="preload" href="https://hallam.agency/wp-content/themes/hallam2022/dist/assets/fonts/Segment-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
-					<link rel="preload" href="https://hallam.agency/wp-content/themes/hallam2022/dist/assets/fonts/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
-					<link rel="preload" href="https://hallam.agency/wp-content/themes/hallam2022/dist/assets/fonts/Inter-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
-					<link rel="preload" href="https://hallam.agency/wp-content/themes/hallam2022/dist/assets/fonts/Inter-Bold.woff2" as="font" type="font/woff2" crossorigin>
+						<link rel="preload" href="assets/fonts/Segment-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+					<link rel="preload" href="assets/fonts/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
+					<link rel="preload" href="assets/fonts/Inter-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+					<link rel="preload" href="assets/fonts/Inter-Bold.woff2" as="font" type="font/woff2" crossorigin>
 			
 	<meta name='robots' content='index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' />
 
@@ -44,7 +44,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 /*# sourceURL=global-styles-inline-css */
 </style>
 
-<link rel='stylesheet' id='main-stylesheet-css' href='assets/css/app.css' media='all' />
+<link rel='stylesheet' id='main-stylesheet-css' href='assets/css/app.css?ver=1787041571' media='all' />
 <link rel="https://api.w.org/" href="https://hallam.agency/wp-json/" /><link rel="alternate" title="JSON" type="application/json" href="https://hallam.agency/wp-json/wp/v2/pages/65772" /><!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;j.src="https://ss.hallam.agency/67gnarauqj.js?"+i;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','2z7d=AxVIJiYsQywsPDJZSkcYWlhfREcWD1MPCx0ZAB9PDwAPHxYY');</script>
 <!-- End Google Tag Manager -->
@@ -79,72 +79,101 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 </style>
 
 
-<style>
-/* Hallam Custom Action Buttons */
+<style id="hallam-auth-buttons">
+/* Hallam - parcours Sign up / Log in (rajoutes sans modifier le design de reference) */
 .top-bar__auth-buttons {
-    display: inline-flex;
-    align-items: center;
-    gap: 12px;
-    margin-left: 15px;
+	display: inline-flex;
+	align-items: center;
+	gap: 14px;
+	margin: 0 14px 0 0;
 }
-.btn-hallam-auth {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 10px 20px;
-    border-radius: 9999px;
-    font-size: 14px;
-    font-weight: 600;
-    text-decoration: none;
-    transition: all 0.25s ease;
-    cursor: pointer;
-    line-height: 1.2;
-    white-space: nowrap;
+.hallam-auth-login {
+	color: #ffffff !important;
+	font-size: 1rem;
+	font-weight: 600;
+	text-decoration: none;
+	white-space: nowrap;
+	padding: 0.5rem 0;
+	background: none;
+	border: 0;
+	cursor: pointer;
 }
-.btn-hallam-login {
-    color: #ffffff !important;
-    background: transparent;
-    border: 1.5px solid rgba(255, 255, 255, 0.6);
-}
-.btn-hallam-login:hover {
-    background: rgba(255, 255, 255, 0.15);
-    border-color: #ffffff;
-    color: #ffffff !important;
-    transform: translateY(-1px);
+.hallam-auth-login:hover {
+	color: #06f !important;
 }
 .btn-hallam-signup {
-    color: #0b0c10 !important;
-    background: #00f2fe;
-    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
-    border: 1.5px solid transparent;
-    box-shadow: 0 4px 14px rgba(0, 242, 254, 0.35);
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	padding: 8px 18px;
+	border-radius: 9999px;
+	font-size: 0.875rem;
+	font-weight: 600;
+	text-decoration: none;
+	transition: all 0.25s ease;
+	cursor: pointer;
+	line-height: 1.2;
+	white-space: nowrap;
+	margin: 0;
+	color: #0b0c10 !important;
+	background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%) !important;
+	border: 1.5px solid transparent;
+	box-shadow: 0 4px 14px rgba(0, 242, 254, 0.35);
 }
 .btn-hallam-signup:hover {
-    background: linear-gradient(135deg, #3aa0fd 0%, #00d7e2 100%);
-    color: #000000 !important;
-    box-shadow: 0 6px 20px rgba(0, 242, 254, 0.5);
-    transform: translateY(-1px);
+	background: linear-gradient(135deg, #3aa0fd 0%, #00d7e2 100%) !important;
+	color: #000000 !important;
+	box-shadow: 0 6px 20px rgba(0, 242, 254, 0.5);
+	transform: translateY(-1px);
 }
-@media (max-width: 1024px) {
-    .top-bar__auth-buttons {
-        display: none;
-    }
+/* l'en-tete du theme passe en fond clair au survol : le lien suit */
+.site-header:hover .hallam-auth-login {
+	color: #231e22 !important;
+}
+.site-header--scrolled .hallam-auth-login {
+	color: #ffffff !important;
 }
 .mobile-auth-buttons {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    padding: 20px;
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
+	display: none;
 }
-.mobile-auth-buttons .btn-hallam-auth {
-    width: 100%;
-    text-align: center;
-    padding: 14px 20px;
-    font-size: 16px;
+@media (max-width: 1200px) {
+	.top-bar__auth-buttons {
+		gap: 10px;
+		margin-right: 8px;
+	}
+	.hallam-auth-login {
+		font-size: 0.9375rem;
+	}
+	.btn-hallam-signup {
+		padding: 7px 14px;
+		font-size: 0.8125rem;
+	}
+}
+@media (max-width: 1024px) {
+	.top-bar__auth-buttons {
+		display: none;
+	}
+	.mobile-auth-buttons {
+		display: flex;
+		flex-direction: column;
+		gap: 10px;
+		margin-top: 14px;
+		padding-top: 16px;
+		border-top: 1px solid rgba(255, 255, 255, 0.1);
+	}
+	.mobile-auth-buttons .hallam-auth-login,
+	.mobile-auth-buttons .btn-hallam-signup {
+		width: 100%;
+		text-align: center;
+		padding: 14px 20px;
+		font-size: 1rem;
+	}
+	.mobile-auth-buttons .hallam-auth-login {
+		border: 1.5px solid rgba(255, 255, 255, 0.6);
+		border-radius: 9999px;
+	}
 }
 </style>
-
 </head>
 <body class="wp-singular page-template-default page page-id-65772 page-parent wp-theme-hallam2022 mode-undefined has-fixed-header creative-agency topbar">
 <svg class="is-hidden">
@@ -285,11 +314,10 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 	<a href="https://hallam.agency/contact/" class="button top-bar__button-one ">
 		Let’s talk	</a>
 
-<div class="top-bar__auth-buttons">
-    <a href="/login" class="btn-hallam-auth btn-hallam-login">Log In</a>
-    <a href="/register" class="btn-hallam-auth btn-hallam-signup">Sign Up</a>
+<div class="mobile-auth-buttons">
+	<a href="/login" class="hallam-auth-login">Log in</a>
+	<a href="/register" class="btn-hallam-signup">Sign up</a>
 </div>
-
 
 			</div>
 </nav>
@@ -394,7 +422,12 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 </ul>
 
 					
-					<div class="top-bar__buttons">
+					
+<div class="top-bar__auth-buttons">
+	<a href="/login" class="hallam-auth-login">Log in</a>
+	<a href="/register" class="btn-hallam-signup">Sign up</a>
+</div>
+<div class="top-bar__buttons">
 						<button id="topBarSearchButton" class="top-bar__search-icon" aria-controls="searchForm" aria-haspopup="true" aria-label="Open search form">
 
 	<svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
@@ -404,12 +437,6 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 												
 	<a href="https://hallam.agency/contact/" class="button top-bar__button-one ">
 		Let’s talk	</a>
-
-<div class="top-bar__auth-buttons">
-    <a href="/login" class="btn-hallam-auth btn-hallam-login">Log In</a>
-    <a href="/register" class="btn-hallam-auth btn-hallam-signup">Sign Up</a>
-</div>
-
 
 											</div>
 				</div>
@@ -462,7 +489,6 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 	<div class="hero-featured__content">
 					<h1 class="hero-featured__pre-title">An award-winning creative agency</h1>
 							<h2 class="hero-featured__title h0">Make them remember you<br />
-
 </h2>
 		
 					<div class="hero-featured__excerpt">
@@ -721,7 +747,6 @@ marketing agency</h2>
 							
 															<p class="signpost__text">
 									Our SEO work puts you where decisions start. From Google to TikTok to AI search, we make sure your brand shows up and stands out.
-
 								</p>
 							
 															<p class="signpost__link button button--arrow button--arrow-small">
@@ -936,7 +961,7 @@ PPC, Social Media, Digital PR. Every element of our work is focused around creat
 	</div>
 </article>
 			</main>
-<link rel="preload" as="style" href="assets/css/block-columns.css?ver=1765368221"  onload="this.onload=null;this.rel='stylesheet'" media="all" /><noscript><link rel="stylesheet" href="assets/css/block-columns.css"></noscript><link rel="preload" as="style" href="assets/css/block-content-image.css?ver=1683624793"  onload="this.onload=null;this.rel='stylesheet'" media="all" /><noscript><link rel="stylesheet" href="assets/css/block-content-image.css"></noscript><link rel="preload" as="style" href="assets/css/block-intro-text-columns.css?ver=1683624793"  onload="this.onload=null;this.rel='stylesheet'" media="all" /><noscript><link rel="stylesheet" href="assets/css/block-intro-text-columns.css"></noscript><link rel="preload" as="style" href="assets/css/block-relationship-case-study.css?ver=1758619236"  onload="this.onload=null;this.rel='stylesheet'" media="all" /><noscript><link rel="stylesheet" href="assets/css/block-relationship-case-study.css"></noscript><link rel="preload" as="style" href="assets/css/block-signposts.css?ver=1683624793"  onload="this.onload=null;this.rel='stylesheet'" media="all" /><noscript><link rel="stylesheet" href="assets/css/block-signposts.css"></noscript><link rel="preload" as="style" href="assets/css/block-relationship.css?ver=1758619236"  onload="this.onload=null;this.rel='stylesheet'" media="all" /><noscript><link rel="stylesheet" href="assets/css/block-relationship.css"></noscript><link rel="preload" as="style" href="assets/css/block-accordion.css?ver=1783679692"  onload="this.onload=null;this.rel='stylesheet'" media="all" /><noscript><link rel="stylesheet" href="assets/css/block-accordion.css"></noscript><link rel="preload" as="style" href="assets/css/app-footer.css"  onload="this.onload=null;this.rel='stylesheet'" media="all" /><noscript><link rel="stylesheet" href="https://hallam.agency/wp-content/themes/hallam2022/dist/assets/css/app-footer.css"></noscript>
+<link rel="preload" as="style" href="assets/css/block-columns.css?ver=1765368221"  onload="this.onload=null;this.rel='stylesheet'" media="all" /><noscript><link rel="stylesheet" href="assets/css/block-columns.css"></noscript><link rel="preload" as="style" href="assets/css/block-content-image.css?ver=1683624793"  onload="this.onload=null;this.rel='stylesheet'" media="all" /><noscript><link rel="stylesheet" href="assets/css/block-content-image.css"></noscript><link rel="preload" as="style" href="assets/css/block-intro-text-columns.css?ver=1683624793"  onload="this.onload=null;this.rel='stylesheet'" media="all" /><noscript><link rel="stylesheet" href="assets/css/block-intro-text-columns.css"></noscript><link rel="preload" as="style" href="assets/css/block-relationship-case-study.css?ver=1758619236"  onload="this.onload=null;this.rel='stylesheet'" media="all" /><noscript><link rel="stylesheet" href="assets/css/block-relationship-case-study.css"></noscript><link rel="preload" as="style" href="assets/css/block-signposts.css?ver=1683624793"  onload="this.onload=null;this.rel='stylesheet'" media="all" /><noscript><link rel="stylesheet" href="assets/css/block-signposts.css"></noscript><link rel="preload" as="style" href="assets/css/block-relationship.css?ver=1758619236"  onload="this.onload=null;this.rel='stylesheet'" media="all" /><noscript><link rel="stylesheet" href="assets/css/block-relationship.css"></noscript><link rel="preload" as="style" href="assets/css/block-accordion.css?ver=1783679692"  onload="this.onload=null;this.rel='stylesheet'" media="all" /><noscript><link rel="stylesheet" href="assets/css/block-accordion.css"></noscript><link rel="preload" as="style" href="assets/css/app-footer.css?ver=1793179064"  onload="this.onload=null;this.rel='stylesheet'" media="all" /><noscript><link rel="stylesheet" href="assets/css/app-footer.css"></noscript>
 
 
 	<div class="block cta cta--global block--padding no-margin">
@@ -1140,8 +1165,8 @@ United Kingdom</p>
 <script type="speculationrules">
 {"prerender":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/wp-*.php","/wp-admin/*","/wp-content/uploads/*","/wp-content/*","/wp-content/plugins/*","/wp-content/themes/hallam2022/*","/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prerender, .no-prerender a"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"moderate"}]}
 </script>
-<script id="main-javascript-js" async src="assets/js/app.js"></script>
+<script id="main-javascript-js" async src="assets/js/app.js?ver=1792741286"></script>
 
 
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a62bb55a7c821ddc',t:'MTc5NjA2MTE3Mg=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a62bb55a7c821ddc',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</body>
 </html>

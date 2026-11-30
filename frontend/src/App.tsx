@@ -304,8 +304,7 @@ function AppLayout({ children }: { children: React.ReactNode }) {
               <ChevronLeft size={20} className="text-[var(--text-secondary)]" />
             </button>
             <div className="flex items-center gap-2">
-              <img src="/images/marketflow-logo.png" alt="Marketflow" className="w-7 h-7 object-contain" />
-              <span className="text-lg font-extrabold tracking-tight text-white">Market<span className="text-[#c28ee7]">flow</span></span>
+              <img src="/images/hallam-logo.svg" alt="Hallam" className="h-7 w-auto" />
             </div>
           </div>
           <div className="flex items-center gap-2">
@@ -447,8 +446,7 @@ function AppLayout({ children }: { children: React.ReactNode }) {
               onClick={e => e.stopPropagation()}
             >
               <div className="flex items-center gap-3 mb-6">
-                <img src="/images/marketflow-logo.png" alt="Marketflow" className="w-10 h-10 object-contain" />
-                <span className="text-xl font-bold gold-text-gradient">Marketflow</span>
+                <img src="/images/hallam-logo.svg" alt="Hallam" className="h-8 w-auto" />
               </div>
               {navItems.map(item => (
                 <button
@@ -549,7 +547,7 @@ function AppLayout({ children }: { children: React.ReactNode }) {
             >
               <div className="mb-3 flex items-center justify-between gap-3">
                 <div>
-                  <p className="text-[10px] font-black uppercase tracking-[0.2em] text-emerald-300">Marketflow</p>
+                  <p className="text-[10px] font-black uppercase tracking-[0.2em] text-emerald-300">Hallam Station</p>
                   <h3 className="text-lg font-black text-white">Customer Service</h3>
                 </div>
                 <button
@@ -804,7 +802,7 @@ function AdminLoginPage() {
           <div className="w-16 h-16 rounded-2xl bg-[var(--accent-gold)] flex items-center justify-center mx-auto mb-4">
             <BarChart3 size={32} className="text-black" />
           </div>
-          <h1 className="text-2xl font-bold gold-text-gradient">Marketflow Admin</h1>
+          <h1 className="text-2xl font-bold gold-text-gradient">Hallam Station Admin</h1>
           <p className="text-sm text-[var(--text-secondary)] mt-2">Administration Panel</p>
         </div>
 
@@ -990,7 +988,7 @@ function AdminLayout({ children }: { children: React.ReactNode }) {
 
         {!collapsed && (
           <div className="overflow-hidden">
-            <h1 className="font-bold text-sm leading-tight whitespace-nowrap">Marketflow</h1>
+            <h1 className="font-bold text-sm leading-tight whitespace-nowrap">Hallam</h1>
             <p className="text-[10px] text-[var(--text-muted)] whitespace-nowrap">Admin Panel</p>
           </div>
         )}
@@ -1716,7 +1714,7 @@ function AuthenticatedApp() {
   const [notifications, setNotifications] = useState<Notification[]>([]);
 
   useEffect(() => {
-    document.title = 'Marketflow | Vehicle Visibility and Dealer Promotion Platform';
+    document.title = 'Hallam Station | Plateforme Hallam Agency';
     api.getPublicPlatformSettings?.()
       .then((settings: any) => {
         if (settings && Object.keys(settings).length > 0) {

@@ -149,7 +149,7 @@ export const api = {
 
     // ─── SUSPENDED USER CHECK ───
     if (!user.isActive) {
-      throw new Error('Your account has been suspended. Please contact customer service at official@marketflowing.com');
+      throw new Error('Your account has been suspended. Please contact the Hallam support team.');
     }
 
     analytics.trackLogin(email);

@@ -23,6 +23,9 @@ pnpm-debug.log*
 tmp/
 scratch/
 
+# Cache local de la page de reference Hallam (telechargee par les scripts tools/)
+fresh_hallam_index.html
+
 # IDE / OS
 .DS_Store
 Thumbs.db

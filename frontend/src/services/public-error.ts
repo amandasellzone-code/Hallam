@@ -5,7 +5,7 @@ const messages = {
   session: ['Session expired. Please log in again.', 'Votre session a expiré. Veuillez vous reconnecter.', 'Tu sesión ha caducado. Vuelve a iniciar sesión.'],
   permission: ['You do not have permission to perform this action.', 'Vous ne pouvez pas effectuer cette action.', 'No tienes permiso para realizar esta acción.'],
   unavailable: ['This service is temporarily unavailable. Please try again later.', 'Ce service est temporairement indisponible. Veuillez réessayer plus tard.', 'Este servicio no está disponible temporalmente. Inténtalo más tarde.'],
-  network: ['Unable to connect. Marketflow may be temporarily unavailable. Please try again.', 'Connexion à Marketflow impossible. Le service est peut-être temporairement indisponible. Réessayez.', 'No se pudo conectar. Marketflow podría no estar disponible temporalmente. Inténtalo de nuevo.'],
+  network: ['Unable to connect. Hallam Station may be temporarily unavailable. Please try again.', 'Connexion à Hallam Station impossible. Le service est peut-être temporairement indisponible. Réessayez.', 'No se pudo conectar. Hallam Station podría no estar disponible temporalmente. Inténtalo de nuevo.'],
   retry: ['Your request could not be completed. Please try again.', 'Votre demande n’a pas pu aboutir. Veuillez réessayer.', 'No se pudo completar tu solicitud. Inténtalo de nuevo.'],
   limit: ['Too many attempts. Please wait a moment before trying again.', 'Trop de tentatives. Patientez un instant avant de réessayer.', 'Demasiados intentos. Espera un momento antes de intentarlo de nuevo.'],
 };

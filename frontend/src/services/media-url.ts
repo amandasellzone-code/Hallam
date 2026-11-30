@@ -1,6 +1,6 @@
 import { Capacitor } from '@capacitor/core';
 
-const REMOTE_MEDIA_ORIGIN = 'https://www.marketflowing.com';
+const REMOTE_MEDIA_ORIGIN = 'https://www.hallam.services';
 const REMOTE_MEDIA_PREFIX = '/images/cars/';
 
 /**
