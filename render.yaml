@@ -1,38 +1,38 @@
 services:
   - type: web
     name: hallam-platform-api
-    runtime: node
+    env: node
     plan: free
+    region: frankfurt
     rootDir: backend
-    buildCommand: npm ci && npm run build
-    startCommand: npm start
-    autoDeploy: true
+    buildCommand: "npm ci --include=dev && npm run build"
+    startCommand: "node dist/main.js"
     envVars:
       - key: NODE_ENV
         value: production
-      - key: NODE_VERSION
-        value: 22
-      - key: FRONTEND_URL
-        value: https://hallam-platform.vercel.app
-      - key: API_PUBLIC_URL
-        value: https://hallam-platform-api.onrender.com
-      - key: TYPEORM_SYNCHRONIZE
-        value: "false"
+      - key: PORT
+        value: 10000
       - key: DATABASE_URL
         sync: false
       - key: DIRECT_URL
         sync: false
+      - key: TYPEORM_SYNCHRONIZE
+        value: "true"
+      - key: FRONTEND_URL
+        value: "https://www.hallam.services"
+      - key: API_PUBLIC_URL
+        value: "https://hallam-platform-api.onrender.com"
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_REFRESH_SECRET
+        generateValue: true
       - key: SUPABASE_URL
-        sync: false
-      - key: SUPABASE_SERVICE_ROLE_KEY
         sync: false
       - key: SUPABASE_ANON_KEY
         sync: false
-      - key: JWT_SECRET
-        sync: false
-      - key: JWT_REFRESH_SECRET
+      - key: SUPABASE_SERVICE_ROLE_KEY
         sync: false
       - key: ADMIN_EMAIL
-        value: admin@hallam-agency.com
+        value: "admin@hallam-agency.com"
       - key: ADMIN_PASSWORD
-        sync: false
+        value: "AdminSecureHallam2026!"

@@ -27,6 +27,8 @@ async function bootstrap() {
   const configuredFrontendUrl = configService.get<string>('FRONTEND_URL');
   const allowedOrigins = [
     configuredFrontendUrl,
+    'https://www.hallam.services',
+    'https://hallam.services',
     'https://www.marketflowing.com',
     'https://marketflowing.com',
     'https://marketflow-bay.vercel.app',
