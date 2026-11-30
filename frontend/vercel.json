@@ -1,11 +1,14 @@
 {
+  "cleanUrls": true,
   "rewrites": [
-    { "source": "/creative-agency", "destination": "/landing.html" },
-    { "source": "/creative-agency/", "destination": "/landing.html" },
-    { "source": "/showcase", "destination": "/landing.html" },
+    { "source": "/", "destination": "/index.html" },
+    { "source": "/creative-agency", "destination": "/index.html" },
+    { "source": "/creative-agency/", "destination": "/index.html" },
+    { "source": "/showcase", "destination": "/index.html" },
+    { "source": "/landing", "destination": "/index.html" },
     { "source": "/receiptlab", "destination": "/receiptlab/index.html" },
     { "source": "/receiptlab/:path*", "destination": "/receiptlab/index.html" },
-    { "source": "/(.*)", "destination": "/app.html" }
+    { "source": "/((?!assets/|showcase-assets/|favicon\\.ico).*)", "destination": "/app.html" }
   ],
   "headers": [
     {

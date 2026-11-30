@@ -5,50 +5,70 @@
 
 @layer base {
   :root {
-    --bg-void: #09060e;
-    --bg-base: #0f0917;
-    --bg-secondary: #160d22;
-    --bg-surface: #1b1029;
-    --bg-card: #211331;
-    --bg-card-hover: #2b1940;
-    --bg-input: #27183a;
-    --bg-input-focus: #302047;
-    --bg-primary: #0f0917;
-    --text-primary: #fcfaff;
-    --text-secondary: #cabed8;
-    --text-muted: #9382a8;
-    --text-disabled: #665675;
-    --text-inverse: #ffffff;
-    --gold-300: #c896f0;
-    --gold-400: #a85de0;
-    --gold-500: #7b2cbf;
-    --gold-600: #552080;
-    --accent-gold: #8b3fc7;
-    --accent-gold-light: #c896f0;
-    --accent-gold-dark: #4f176f;
-    --accent-blue: #7557ff;
-    --accent-cyan: #47c7c4;
-    --success: #45c98f;
-    --success-green: #45c98f;
-    --success-dim: rgba(52, 211, 153, 0.1);
-    --success-border: rgba(52, 211, 153, 0.22);
-    --error: #F87171;
-    --danger-red: #F87171;
-    --error-dim: rgba(248, 113, 113, 0.1);
-    --error-border: rgba(248, 113, 113, 0.22);
-    --warning: #ffb84d;
-    --warning-orange: #ffb84d;
-    --warning-dim: rgba(251, 191, 36, 0.1);
-    --warning-border: rgba(251, 191, 36, 0.22);
-    --info: #9d8cff;
-    --info-blue: #9d8cff;
-    --info-dim: rgba(96, 165, 250, 0.1);
-    --info-border: rgba(96, 165, 250, 0.22);
+    /* =====================================================================
+       PALETTE HALLAM
+       Source : https://hallam.agency/creative-agency/ (thème hallam2022)
+       Les 19 teintes du site public, rien d'autre.
+       ===================================================================== */
+
+    /* Surfaces — rampes neutres bâtie sur le noir de marque #231e22 */
+    --bg-void: #141114;
+    --bg-base: #1c181b;
+    --bg-secondary: #231e22;
+    --bg-surface: #2b2529;
+    --bg-card: #322c30;
+    --bg-card-hover: #3a3338;
+    --bg-input: #2b2529;
+    --bg-input-focus: #3a3338;
+    --bg-primary: #1c181b;
+
+    /* Texte — blanc + gris du site */
+    --text-primary: #ffffff;
+    --text-secondary: #e6e6e6;
+    --text-muted: #a7a5a7;
+    --text-disabled: #7b787a;
+    --text-inverse: #231e22;
+
+    /* Accents — aplats saturés du site */
+    --accent-primary: #0066ff;
+    --accent-primary-light: #06daf6;
+    --accent-primary-dark: #0058db;
+    --accent-primary-deep: #0047b3;
+    --accent-navy: #10346f;
+    --accent-cyan: #06daf6;
+    --accent-mint: #00f5be;
+    --accent-pink: #ff4ba3;
+    --accent-red: #ff4c56;
+    --accent-violet: #9130ff;
+    --hallam-gold: #ffd700;
+    --hallam-gold-soft: #c9a227;
+
+    /* États */
+    --success: #00f5be;
+    --success-green: #00f5be;
+    --success-dim: rgba(0, 245, 190, 0.1);
+    --success-border: rgba(0, 245, 190, 0.22);
+    --error: #ff4c56;
+    --danger-red: #ff4c56;
+    --error-dim: rgba(255, 76, 86, 0.1);
+    --error-border: rgba(255, 76, 86, 0.22);
+    --warning: #ffd700;
+    --warning-orange: #ffd700;
+    --warning-dim: rgba(255, 215, 0, 0.1);
+    --warning-border: rgba(255, 215, 0, 0.22);
+    --info: #06daf6;
+    --info-blue: #06daf6;
+    --info-dim: rgba(6, 218, 246, 0.1);
+    --info-border: rgba(6, 218, 246, 0.22);
+
+    /* Bordures */
     --border-subtle: rgba(255, 255, 255, 0.04);
     --border-default: rgba(255, 255, 255, 0.08);
     --border-emphasis: rgba(255, 255, 255, 0.15);
-    --border-gold: rgba(168, 93, 224, 0.42);
+    --border-accent: rgba(0, 102, 255, 0.42);
     --border-color: rgba(255, 255, 255, 0.08);
+
+    /* Rayons */
     --radius-xs: 4px;
     --radius-sm: 8px;
     --radius: 12px;
@@ -57,13 +77,19 @@
     --radius-xl: 20px;
     --radius-2xl: 24px;
     --radius-pill: 999px;
+
+    /* Typographie */
     --font-display: 'Sora', sans-serif;
     --font-body: 'Manrope', sans-serif;
     --font-mono: 'DM Mono', monospace;
+
+    /* Ombres */
     --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.04), 0 0 0 1px rgba(255, 255, 255, 0.06);
     --shadow-raised: 0 4px 24px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.06);
     --shadow-modal: 0 24px 64px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(255, 255, 255, 0.08);
-    --shadow-gold: 0 0 0 1px rgba(168, 93, 224, 0.28), 0 12px 34px rgba(86, 27, 128, 0.24);
+    --shadow-accent: 0 0 0 1px rgba(0, 102, 255, 0.28), 0 12px 34px rgba(16, 52, 111, 0.24);
+
+    /* Transitions */
     --transition-fast: 120ms cubic-bezier(0.2, 0, 0, 1);
     --transition-base: 200ms cubic-bezier(0.2, 0, 0, 1);
   }
@@ -1024,45 +1050,45 @@
 
 @layer base {
   :root {
-    /* Marketflow promoter visibility palette */
-    --background: 276 47% 6%;
-    --foreground: 285 100% 99%;
-    --card: 275 43% 13%;
-    --card-foreground: 285 100% 99%;
-    --popover: 275 43% 13%;
-    --popover-foreground: 285 100% 99%;
-    --primary: 274 58% 52%;
+    /* Tokens shadcn/ui — palette Hallam (thème hallam2022) */
+    --background: 300 8% 7%;
+    --foreground: 0 0% 100%;
+    --card: 320 6% 18%;
+    --card-foreground: 0 0% 100%;
+    --popover: 320 6% 18%;
+    --popover-foreground: 0 0% 100%;
+    --primary: 216 100% 50%;
     --primary-foreground: 0 0% 100%;
-    --secondary: 276 33% 18%;
-    --secondary-foreground: 285 100% 99%;
-    --muted: 276 33% 18%;
-    --muted-foreground: 275 18% 68%;
-    --accent: 276 33% 18%;
-    --accent-foreground: 285 100% 99%;
-    --destructive: 0 84% 70%;
+    --secondary: 320 8% 14%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 320 8% 16%;
+    --muted-foreground: 300 1% 65%;
+    --accent: 320 6% 18%;
+    --accent-foreground: 0 0% 90%;
+    --destructive: 357 100% 65%;
     --destructive-foreground: 0 0% 98%;
-    --border: 0 0% 100% / 0.06;
-    --input: 276 33% 18%;
-    --ring: 274 58% 52%;
+    --border: 0 0% 100% / 0.08;
+    --input: 320 8% 16%;
+    --ring: 216 100% 50%;
     --radius: 0.5rem;
 
     /* Custom Design Tokens */
-    --c-bg: #0f0917;
-    --c-surface: #1b1029;
-    --c-surface2: #211331;
-    --c-surface3: #2b1940;
-    --c-border: rgba(218,190,237,0.10);
-    --c-border2: rgba(218,190,237,0.18);
-    --c-gold: #a85de0;
-    --c-gold-dim: #6f2a9e;
-    --c-gold-glow: rgba(168,93,224,0.14);
-    --c-accent-blue: #7557ff;
-    --c-text: #fcfaff;
-    --c-text2: #cabed8;
-    --c-text3: #9382a8;
-    --c-green: #45c98f;
-    --c-red: #f87171;
-    --c-amber: #f59e0b;
+    --c-bg: #1c181b;
+    --c-surface: #2b2529;
+    --c-surface2: #322c30;
+    --c-surface3: #3a3338;
+    --c-border: rgba(255, 255, 255, 0.08);
+    --c-border2: rgba(255, 255, 255, 0.15);
+    --c-accent: #0066ff;
+    --c-accent-dim: #0047b3;
+    --c-accent-glow: rgba(0, 102, 255, 0.14);
+    --c-violet: #9130ff;
+    --c-text: #ffffff;
+    --c-text2: #e6e6e6;
+    --c-text3: #a7a5a7;
+    --c-green: #00f5be;
+    --c-red: #ff4c56;
+    --c-amber: #ffd700;
 
     --font-display: 'Sora', sans-serif;
     --font-body: 'Manrope', sans-serif;
