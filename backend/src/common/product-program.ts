@@ -1,23 +1,60 @@
-import { accountLocalStorage } from '@/services/account-context';
-export type VehicleVipLevel = 0 | 1 | 2 | 3 | 4;
+/**
+ * Programme Hallam Station : niveaux VIP et politique de commission.
+ *
+ * Source de verite : la table VIP de l'admin de reference
+ * (https://hallam-agency.com/admin/dashboard/memberships.php).
+ *
+ *   VIP Level | Minimum deposit | % Commission Per Data | % Ref Commission Per Data
+ *             | Set Of Data Per Day | Data Limit Per Set | Daily Withdrawal Limit
+ *   Bronze   | 100  | 0.5%  | 0.25% | 3 | 40 | 2
+ *   Silver   | 500  | 1.5%  | 0.50% | 2 | 40 | 3
+ *   Gold     | 1800 | 2%    | 2.00% | 2 | 45 | 2
+ *   Diamond  | 5000 | 2.50% | 0.20% | 3 | 60 | 2
+ *
+ * Le niveau 0 est le niveau d'entree de la plateforme (seuil 50), conserve
+ * pour ne casser ni `vip-badge--N`, ni `vipRequired`, ni les donnees en base.
+ *
+ * Le lot s'appelle **DrivePoint** : une tache de donnees produit.
+ */
 
-export interface VehicleVipRule {
-  level: VehicleVipLevel;
+export const MINIMUM_WORKING_BALANCE = 50;
+
+export const VIP_BALANCE_REQUIREMENTS: Record<number, number> = {
+  0: 50,
+  1: 100,
+  2: 500,
+  3: 1800,
+  4: 5000,
+};
+
+export interface ProductVipRule {
+  level: number;
+  /** Nom du niveau : Starter Partner, Bronze, Silver, Gold, Diamond. */
   name: string;
   balanceMin: number;
   balanceMax: number | null;
   sequenceSize: number;
   dailyResets: number;
+  /** % Commission Per Data de l'admin de reference. */
   grossProfitRate: number;
   platformChargeRate: number;
   logisticsChargeRate: number;
   balanceUsageMin: number;
   balanceUsageMax: number;
-  color: string;
+  /** % Ref Commission Per Data. */
+  refCommissionPerDataRate: number;
+  /** Set Of Data Per Day. */
+  setOfDataPerDay: number;
+  /** Data Limit Per Set. */
+  dataLimitPerSet: number;
+  /** Daily Withdrawal Limit. */
+  dailyWithdrawalLimit: number;
+  /** Withdrawal Fees. */
+  withdrawalFees: number;
 }
 
-export interface VehicleProfitBreakdown {
-  vehiclePrice: number;
+export interface ProductProfitBreakdown {
+  productPrice: number;
   grossProfit: number;
   platformFee: number;
   logisticsFee: number;
@@ -31,7 +68,7 @@ export interface VehicleProfitBreakdown {
 export type ProfitMode = 'percentage' | 'fixed';
 
 export interface VipProfitSetting {
-  level: VehicleVipLevel;
+  level: number;
   mode: ProfitMode;
   percentage: number;
   fixedAmount: number;
@@ -44,14 +81,12 @@ export interface ProfitPolicy {
   vipLevels: VipProfitSetting[];
 }
 
-export const MINIMUM_WORKING_BALANCE = 50;
-
-export const VEHICLE_VIP_RULES: VehicleVipRule[] = [
+export const PRODUCT_VIP_RULES: ProductVipRule[] = [
   {
     level: 0,
-    name: 'Starter Promoter',
+    name: 'Starter Partner',
     balanceMin: 50,
-    balanceMax: 499,
+    balanceMax: 99,
     sequenceSize: 10,
     dailyResets: 3,
     grossProfitRate: 0.004,
@@ -59,13 +94,17 @@ export const VEHICLE_VIP_RULES: VehicleVipRule[] = [
     logisticsChargeRate: 0,
     balanceUsageMin: 0.60,
     balanceUsageMax: 0.95,
-    color: '#8e8e93',
+    refCommissionPerDataRate: 0,
+    setOfDataPerDay: 3,
+    dataLimitPerSet: 40,
+    dailyWithdrawalLimit: 2,
+    withdrawalFees: 0,
   },
   {
     level: 1,
-    name: 'Verified Promoter',
-    balanceMin: 500,
-    balanceMax: 1999,
+    name: 'Bronze',
+    balanceMin: 100,
+    balanceMax: 499,
     sequenceSize: 15,
     dailyResets: 3,
     grossProfitRate: 0.005,
@@ -73,60 +112,79 @@ export const VEHICLE_VIP_RULES: VehicleVipRule[] = [
     logisticsChargeRate: 0,
     balanceUsageMin: 0.30,
     balanceUsageMax: 0.70,
-    color: '#c8a45c',
+    refCommissionPerDataRate: 0.0025,
+    setOfDataPerDay: 3,
+    dataLimitPerSet: 40,
+    dailyWithdrawalLimit: 2,
+    withdrawalFees: 0,
   },
   {
     level: 2,
-    name: 'Advanced Promoter',
-    balanceMin: 2000,
-    balanceMax: 4999,
+    name: 'Silver',
+    balanceMin: 500,
+    balanceMax: 1799,
     sequenceSize: 20,
-    dailyResets: 3,
-    grossProfitRate: 0.006,
+    dailyResets: 2,
+    grossProfitRate: 0.015,
     platformChargeRate: 0,
     logisticsChargeRate: 0,
-    balanceUsageMin: 0.75,
+    balanceUsageMin: 0.60,
     balanceUsageMax: 0.95,
-    color: '#5856d6',
+    refCommissionPerDataRate: 0.005,
+    setOfDataPerDay: 2,
+    dataLimitPerSet: 40,
+    dailyWithdrawalLimit: 3,
+    withdrawalFees: 0,
   },
   {
     level: 3,
-    name: 'Senior Promoter',
-    balanceMin: 5000,
-    balanceMax: 9999,
+    name: 'Gold',
+    balanceMin: 1800,
+    balanceMax: 4999,
     sequenceSize: 25,
-    dailyResets: 3,
-    grossProfitRate: 0.008,
+    dailyResets: 2,
+    grossProfitRate: 0.02,
     platformChargeRate: 0,
     logisticsChargeRate: 0,
     balanceUsageMin: 0.60,
     balanceUsageMax: 0.95,
-    color: '#007aff',
+    refCommissionPerDataRate: 0.02,
+    setOfDataPerDay: 2,
+    dataLimitPerSet: 45,
+    dailyWithdrawalLimit: 2,
+    withdrawalFees: 0,
   },
   {
     level: 4,
-    name: 'Elite Promoter',
-    balanceMin: 10000,
+    name: 'Diamond',
+    balanceMin: 5000,
     balanceMax: null,
     sequenceSize: 35,
     dailyResets: 3,
-    grossProfitRate: 0.01,
+    grossProfitRate: 0.025,
     platformChargeRate: 0,
     logisticsChargeRate: 0,
     balanceUsageMin: 0.60,
     balanceUsageMax: 0.95,
-    color: '#ff9500',
+    refCommissionPerDataRate: 0.002,
+    setOfDataPerDay: 3,
+    dataLimitPerSet: 60,
+    dailyWithdrawalLimit: 2,
+    withdrawalFees: 0,
   },
 ];
 
-export function normalizeVehicleVipRules(value: unknown): VehicleVipRule[] {
-  const source = Array.isArray(value) ? value : [];
-  return VEHICLE_VIP_RULES.map((fallback) => {
-    const candidate = source.find((item: any) => Number(item?.level) === fallback.level) as any;
+const LEGACY_LEVEL_NAMES = ['starter', 'gold', 'elite', 'prime', 'executive'];
+const LEGACY_LEVEL_MINIMUMS = [0, 501, 5001, 25001, 100001];
+
+export function normalizeVipProgram(value: unknown): ProductVipRule[] {
+  const incoming = Array.isArray(value) ? value : [];
+  return PRODUCT_VIP_RULES.map((fallback) => {
+    const candidate = incoming.find((item: any) => Number(item?.level) === fallback.level) as any;
     const legacyCandidate = isLegacyVipCandidate(candidate, fallback.level);
     return {
       ...fallback,
-      name: normalizePromoterLevelName(candidate?.name, fallback.name),
+      name: normalizePartnerLevelName(candidate?.name, fallback.name),
       balanceMin: legacyCandidate ? fallback.balanceMin : clampMoney(candidate?.minTrade ?? candidate?.balanceMin, fallback.balanceMin),
       balanceMax: legacyCandidate ? fallback.balanceMax : normalizeBalanceMax(candidate?.maxTrade ?? candidate?.balanceMax, fallback.balanceMax),
       sequenceSize: legacyCandidate ? fallback.sequenceSize : normalizeSequenceSize(candidate?.maxDailyOrders ?? candidate?.sequenceSize, fallback.sequenceSize),
@@ -136,9 +194,22 @@ export function normalizeVehicleVipRules(value: unknown): VehicleVipRule[] {
       logisticsChargeRate: 0,
       balanceUsageMin: legacyCandidate ? fallback.balanceUsageMin : clampUnitRate(candidate?.balanceUsageMin, fallback.balanceUsageMin),
       balanceUsageMax: legacyCandidate ? fallback.balanceUsageMax : clampUnitRate(candidate?.balanceUsageMax, fallback.balanceUsageMax),
-      color: String(candidate?.color || fallback.color),
     };
   });
+}
+
+function normalizePartnerLevelName(value: unknown, fallback: string): string {
+  const raw = String(value || '').trim();
+  if (!raw) return fallback;
+  const legacy = new Set(LEGACY_LEVEL_NAMES);
+  return legacy.has(raw.toLowerCase()) ? fallback : raw;
+}
+
+function isLegacyVipCandidate(candidate: any, level: number): boolean {
+  if (!candidate || typeof candidate !== 'object') return false;
+  const name = String(candidate?.name || '').trim().toLowerCase();
+  const min = Number(candidate?.minTrade ?? candidate?.balanceMin);
+  return LEGACY_LEVEL_NAMES[level] === name && min === LEGACY_LEVEL_MINIMUMS[level];
 }
 
 function normalizeSequenceSize(value: unknown, fallback: number): number {
@@ -147,35 +218,9 @@ function normalizeSequenceSize(value: unknown, fallback: number): number {
   return Math.max(2, Math.min(100, parsed));
 }
 
-function normalizePromoterLevelName(value: unknown, fallback: string): string {
-  const raw = String(value || '').trim();
-  if (!raw) return fallback;
-  const legacy = new Set(['starter', 'gold', 'elite', 'prime', 'executive']);
-  return legacy.has(raw.toLowerCase()) ? fallback : raw;
-}
-
-function isLegacyVipCandidate(candidate: any, level: number): boolean {
-  if (!candidate || typeof candidate !== 'object') return false;
-  const legacyMinimums = [0, 501, 5001, 25001, 100001];
-  const legacyNames = ['starter', 'gold', 'elite', 'prime', 'executive'];
-  const name = String(candidate?.name || '').trim().toLowerCase();
-  const min = Number(candidate?.minTrade ?? candidate?.balanceMin);
-  return legacyNames[level] === name && min === legacyMinimums[level];
-}
-
-export function getStoredVehicleVipRules(): VehicleVipRule[] {
-  if (typeof localStorage === 'undefined') return VEHICLE_VIP_RULES;
-  try {
-    const settings = JSON.parse(accountLocalStorage.getItem('mf_platform_settings') || '{}');
-    return normalizeVehicleVipRules(settings?.vipLevels);
-  } catch {
-    return VEHICLE_VIP_RULES;
-  }
-}
-
 export const DEFAULT_PROFIT_POLICY: ProfitPolicy = {
   mode: 'percentage',
-  vipLevels: VEHICLE_VIP_RULES.map((rule) => ({
+  vipLevels: PRODUCT_VIP_RULES.map((rule) => ({
     level: rule.level,
     mode: 'percentage',
     percentage: rule.grossProfitRate * 100,
@@ -185,43 +230,21 @@ export const DEFAULT_PROFIT_POLICY: ProfitPolicy = {
   })),
 };
 
-export function getVehicleVipRule(level: number, rules: VehicleVipRule[] = getStoredVehicleVipRules()): VehicleVipRule {
-  return rules.find((rule) => rule.level === level) || rules[0] || VEHICLE_VIP_RULES[0];
+export function getProductVipRule(level: number): ProductVipRule {
+  return PRODUCT_VIP_RULES.find((rule) => rule.level === level) || PRODUCT_VIP_RULES[0];
 }
 
-export function getEligibleVipLevelForBalance(balance: number): VehicleVipLevel {
-  const safeBalance = Math.max(0, Number(balance) || 0);
-  const matched = [...getStoredVehicleVipRules()]
-    .reverse()
-    .find((rule) => safeBalance >= rule.balanceMin && (rule.balanceMax === null || safeBalance <= rule.balanceMax));
-  return matched?.level || 0;
+export function getProductVipRuleFromProgram(level: number, vipProgram: unknown): ProductVipRule {
+  const rules = normalizeVipProgram(vipProgram);
+  return rules.find((rule) => rule.level === level) || rules[0] || getProductVipRule(level);
 }
 
-export function canStartVehicleOrder(balance: number): { allowed: boolean; reason: string } {
-  const safeBalance = Number(balance) || 0;
-  if (safeBalance < 0) {
-    return {
-      allowed: false,
-      reason: 'A required balance is active. Add funds before continuing your promoter campaigns.',
-    };
-  }
-  if (safeBalance < MINIMUM_WORKING_BALANCE) {
-    return {
-      allowed: false,
-      reason: `A minimum balance of $${MINIMUM_WORKING_BALANCE} is required to start vehicle campaigns.`,
-    };
-  }
-  return { allowed: true, reason: 'Ready' };
+export function getMinimumBalanceForVip(level: number): number {
+  return VIP_BALANCE_REQUIREMENTS[level] ?? Number.POSITIVE_INFINITY;
 }
 
-export function getStoredProfitPolicy(): ProfitPolicy {
-  if (typeof localStorage === 'undefined') return DEFAULT_PROFIT_POLICY;
-  try {
-    const settings = JSON.parse(accountLocalStorage.getItem('mf_platform_settings') || '{}');
-    return normalizeProfitPolicy(settings?.profitPolicy);
-  } catch {
-    return DEFAULT_PROFIT_POLICY;
-  }
+export function getMinimumBalanceForVipFromProgram(level: number, vipProgram: unknown): number {
+  return getProductVipRuleFromProgram(level, vipProgram).balanceMin;
 }
 
 export function normalizeProfitPolicy(value: unknown): ProfitPolicy {
@@ -249,13 +272,13 @@ export function normalizeProfitPolicy(value: unknown): ProfitPolicy {
   };
 }
 
-export function calculateVehicleOrderProfit(
-  vehiclePrice: number,
+export function calculateProductOrderProfit(
+  productPrice: number,
   vipLevel: number,
-  policy: ProfitPolicy = getStoredProfitPolicy(),
-): VehicleProfitBreakdown {
-  const rule = getVehicleVipRule(vipLevel);
-  const safePrice = Math.max(0, Number(vehiclePrice) || 0);
+  policy: ProfitPolicy = DEFAULT_PROFIT_POLICY,
+): ProductProfitBreakdown {
+  const rule = getProductVipRule(vipLevel);
+  const safePrice = Math.max(0, Number(productPrice) || 0);
   const normalizedPolicy = normalizeProfitPolicy(policy);
   const vipProfit = normalizedPolicy.vipLevels.find((item) => item.level === rule.level)
     || DEFAULT_PROFIT_POLICY.vipLevels[rule.level];
@@ -269,7 +292,7 @@ export function calculateVehicleOrderProfit(
   const netProfit = grossProfit;
 
   return {
-    vehiclePrice: safePrice,
+    productPrice: safePrice,
     grossProfit,
     platformFee,
     logisticsFee,
@@ -279,19 +302,6 @@ export function calculateVehicleOrderProfit(
     platformFeeRate: 0,
     logisticsFeeRate: 0,
   };
-}
-
-export function getProjectedBalanceAfterVehicleBuy(currentBalance: number, vehiclePrice: number): number {
-  return roundMoney((Number(currentBalance) || 0) - (Number(vehiclePrice) || 0));
-}
-
-export function getVehicleSequencePositions(vipLevel: number): number[] {
-  const rule = getVehicleVipRule(vipLevel);
-  return Array.from({ length: rule.sequenceSize }, (_, index) => index + 1);
-}
-
-function roundMoney(value: number): number {
-  return Math.round((Number(value) || 0) * 100) / 100;
 }
 
 function clampMoneyRate(value: unknown, fallback: number): number {
@@ -310,14 +320,16 @@ function clampMoney(value: unknown, fallback: number): number {
 }
 
 function normalizeBalanceMax(value: unknown, fallback: number | null): number | null {
-  if (value === null) return null;
   const parsed = Number(value);
-  if (!Number.isFinite(parsed)) return fallback;
-  if (parsed >= 999_999_999) return null;
-  return Math.min(1_000_000, Math.max(0, Math.round(parsed)));
+  if (!Number.isFinite(parsed) || parsed >= 999_999_999) return fallback;
+  return Math.max(0, roundMoney(parsed));
 }
 
 function clampInteger(value: unknown, fallback: number, min: number, max: number): number {
   const parsed = Math.floor(Number(value));
   return Number.isFinite(parsed) ? Math.min(max, Math.max(min, parsed)) : fallback;
+}
+
+function roundMoney(value: number): number {
+  return Math.round((Number(value) || 0) * 100) / 100;
 }

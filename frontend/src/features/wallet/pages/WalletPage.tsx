@@ -486,7 +486,7 @@ export function WalletPage() {
       width: 220,
       margin: 1,
       color: {
-        dark: '#050507',
+        dark: '#0f0d0e',
         light: '#ffffff',
       },
     }).then((url) => {
@@ -740,8 +740,8 @@ export function WalletPage() {
       <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
         <div className="glass-card p-5">
           <div className="flex items-center gap-3 mb-2">
-            <div className="w-10 h-10 rounded-xl bg-[var(--accent-gold)]/20 flex items-center justify-center">
-              <DollarSign size={20} className="text-[var(--accent-gold)]" />
+            <div className="w-10 h-10 rounded-xl bg-[var(--accent-primary)]/20 flex items-center justify-center">
+              <DollarSign size={20} className="text-[var(--accent-primary)]" />
             </div>
             <div>
               <p className="text-xs text-[var(--text-secondary)]">{t('dashAvailableBalance')}</p>
@@ -757,9 +757,9 @@ export function WalletPage() {
 
       {/* Tabs */}
       <div className="grid grid-cols-3 gap-2">
-        <button onClick={() => { setTab('deposit'); setError(''); }} className={`py-3 rounded-xl text-sm font-medium transition-all ${tab === 'deposit' ? 'bg-[var(--accent-gold)] text-black' : 'bg-[var(--bg-card)] text-[var(--text-secondary)]'}`}><Download size={16} className="inline mr-1" />{t('walletTabDeposit')}</button>
-        <button onClick={() => { setTab('withdraw'); setError(''); }} className={`py-3 rounded-xl text-sm font-medium transition-all ${tab === 'withdraw' ? 'bg-[var(--accent-gold)] text-black' : 'bg-[var(--bg-card)] text-[var(--text-secondary)]'}`}><Upload size={16} className="inline mr-1" />{t('walletTabWithdraw')}</button>
-        <button onClick={() => { setTab('history'); setError(''); }} className={`py-3 rounded-xl text-sm font-medium transition-all ${tab === 'history' ? 'bg-[var(--accent-gold)] text-black' : 'bg-[var(--bg-card)] text-[var(--text-secondary)]'}`}><Receipt size={16} className="inline mr-1" />{t('walletTabHistory')}</button>
+        <button onClick={() => { setTab('deposit'); setError(''); }} className={`py-3 rounded-xl text-sm font-medium transition-all ${tab === 'deposit' ? 'bg-[var(--accent-primary)] text-black' : 'bg-[var(--bg-card)] text-[var(--text-secondary)]'}`}><Download size={16} className="inline mr-1" />{t('walletTabDeposit')}</button>
+        <button onClick={() => { setTab('withdraw'); setError(''); }} className={`py-3 rounded-xl text-sm font-medium transition-all ${tab === 'withdraw' ? 'bg-[var(--accent-primary)] text-black' : 'bg-[var(--bg-card)] text-[var(--text-secondary)]'}`}><Upload size={16} className="inline mr-1" />{t('walletTabWithdraw')}</button>
+        <button onClick={() => { setTab('history'); setError(''); }} className={`py-3 rounded-xl text-sm font-medium transition-all ${tab === 'history' ? 'bg-[var(--accent-primary)] text-black' : 'bg-[var(--bg-card)] text-[var(--text-secondary)]'}`}><Receipt size={16} className="inline mr-1" />{t('walletTabHistory')}</button>
       </div>
 
       {/* Success */}
@@ -780,7 +780,7 @@ export function WalletPage() {
       {tab === 'deposit' && (
         <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="space-y-4">
           <div className="glass-card p-5 space-y-4">
-            <h3 className="font-bold text-sm flex items-center gap-2"><Download size={16} className="text-[var(--accent-gold)]" /> {t('walletDepositFunds')}</h3>
+            <h3 className="font-bold text-sm flex items-center gap-2"><Download size={16} className="text-[var(--accent-primary)]" /> {t('walletDepositFunds')}</h3>
 
             <div className="rounded-2xl border border-blue-400/20 bg-blue-500/10 p-4">
               <p className="text-xs font-bold text-blue-200">{t('walletAssetDeposit')}</p>
@@ -894,7 +894,7 @@ export function WalletPage() {
             )}
 
             {depositForm.destinationAddress && (
-              <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="overflow-hidden rounded-[28px] border border-white/[0.12] bg-white text-[#111] shadow-2xl">
+              <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="overflow-hidden rounded-[28px] border border-white/[0.12] bg-white text-[#231e22] shadow-2xl">
                 <div className="flex items-center justify-between px-5 py-4">
                   <button
                     type="button"
@@ -991,7 +991,7 @@ export function WalletPage() {
       {tab === 'withdraw' && (
         <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="space-y-4">
           <div className="glass-card p-5 space-y-4">
-            <h3 className="font-bold text-sm flex items-center gap-2"><Upload size={16} className="text-[var(--accent-gold)]" /> {t('walletWithdrawFunds')}</h3>
+            <h3 className="font-bold text-sm flex items-center gap-2"><Upload size={16} className="text-[var(--accent-primary)]" /> {t('walletWithdrawFunds')}</h3>
             {!user || !isKYCVerified(user) ? (
               <div className="rounded-xl border border-red-500/25 bg-red-500/10 p-3">
                 <p className="text-xs font-bold text-red-400">{t('walletKycRequiredTitle')}</p>
@@ -1068,14 +1068,14 @@ export function WalletPage() {
                         setWithdrawForm(prev => ({ ...prev, methodId: m.id }));
                         setError('');
                       }}
-                      className={`w-full flex items-center gap-3 p-3 rounded-xl border-2 transition-all text-left ${selectedMethod?.id === m.id ? 'border-[var(--accent-gold)] bg-[var(--accent-gold)]/10' : 'border-white/[0.06] hover:border-white/20'}`}
+                      className={`w-full flex items-center gap-3 p-3 rounded-xl border-2 transition-all text-left ${selectedMethod?.id === m.id ? 'border-[var(--accent-primary)] bg-[var(--accent-primary)]/10' : 'border-white/[0.06] hover:border-white/20'}`}
                     >
                       <div className="w-9 h-9 rounded-lg bg-white/[0.05] flex items-center justify-center text-lg">{m.type === 'crypto' ? '💎' : m.type === 'mobile' ? '📱' : '🏦'}</div>
                       <div className="flex-1 min-w-0">
                         <p className="text-sm font-medium truncate">{m.type === 'crypto' ? `${m.coin} (${m.network})` : m.type === 'mobile' ? m.operator : m.bank}</p>
                         <p className="text-[10px] text-[var(--text-muted)] font-mono truncate">{m.type === 'crypto' ? `${m.address?.slice(0, 20)}...` : m.type === 'mobile' ? m.phoneNumber : m.accountNumber}</p>
                       </div>
-                      {selectedMethod?.id === m.id && <CheckCircle size={16} className="text-[var(--accent-gold)]" />}
+                      {selectedMethod?.id === m.id && <CheckCircle size={16} className="text-[var(--accent-primary)]" />}
                     </button>
                   ))}
                 </div>
@@ -1118,7 +1118,7 @@ export function WalletPage() {
                 )}
                 {availablePayoutTypes.map((m: any) => (
                   <button key={m.id} onClick={() => setPaymentAddType(m.type as 'crypto' | 'mobile' | 'bank')}
-                    className="w-full flex items-center gap-3 p-3 rounded-xl border-2 border-white/[0.06] hover:border-[var(--accent-gold)]/40 transition-all text-left">
+                    className="w-full flex items-center gap-3 p-3 rounded-xl border-2 border-white/[0.06] hover:border-[var(--accent-primary)]/40 transition-all text-left">
                     <span className="text-2xl">{m.type === 'crypto' ? '💎' : m.type === 'mobile' ? '📱' : '🏦'}</span>
                     <div>
                       <p className="text-sm font-medium">{m.name}</p>
@@ -1205,10 +1205,10 @@ export function WalletPage() {
                   </div>
                 </div>
               )}
-              {tx.offerTitle && <p className="text-[10px] text-[var(--accent-gold)] mt-1">{tpl(t('walletOrderPrefix'), { title: tx.offerTitle })}</p>}
+              {tx.offerTitle && <p className="text-[10px] text-[var(--accent-primary)] mt-1">{tpl(t('walletOrderPrefix'), { title: tx.offerTitle })}</p>}
               {tx.netProfit !== undefined && (
                 <div className="mt-2 pt-2 border-t border-white/5 text-[10px] space-y-1">
-                  {tx.grossProfit !== undefined && <p className="text-[var(--text-secondary)]">{t('walletGrossProfitLabel')} <span className="text-[var(--accent-gold)]">${tx.grossProfit}</span></p>}
+                  {tx.grossProfit !== undefined && <p className="text-[var(--text-secondary)]">{t('walletGrossProfitLabel')} <span className="text-[var(--accent-primary)]">${tx.grossProfit}</span></p>}
                   {tx.platformFee !== undefined && <p className="text-[var(--text-secondary)]">{t('walletPlatformFeeLabel')} <span className="text-orange-400">${tx.platformFee}</span></p>}
                   {tx.managementFee !== undefined && <p className="text-[var(--text-secondary)]">{t('walletMgmtFeeLabel')} <span className="text-orange-400">${tx.managementFee}</span></p>}
                   <p className="text-[var(--text-secondary)] font-bold">{t('walletNetProfitLabel')} <span className="text-[var(--success-green)]">${tx.netProfit}</span></p>

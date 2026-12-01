@@ -85,7 +85,7 @@ export default function TrainingPage() {
     {!status && !error && <p>{copy("Chargement…")}</p>}
     {status && !status.enabled && <p>{copy("Les formations ne sont pas encore disponibles.")}</p>}
     {status?.completed && <p>{copy("Votre formation est clôturée. Vous avez retrouvé votre compte personnel.")}</p>}
-    {session?.status === 'pending' && <section className="overflow-hidden rounded-2xl border border-violet-300/20 bg-gradient-to-br from-violet-500/10 via-[#1b1128] to-[#100b18] shadow-lg">
+    {session?.status === 'pending' && <section className="overflow-hidden rounded-2xl border border-violet-300/20 bg-gradient-to-br from-violet-500/10 via-[#2b2529] to-[#1c181b] shadow-lg">
       <div className="p-5 sm:p-6">
         <div className="mb-5 flex items-center gap-3">
           <div className="rounded-xl border border-violet-300/20 bg-violet-400/10 p-3 text-violet-200"><GraduationCap size={24} aria-hidden="true" /></div>
@@ -115,7 +115,7 @@ export default function TrainingPage() {
     </div>}
     {status?.enabled && status.eligible !== false && !session && mentors.length === 0 && <p>{copy("Aucun mentor disponible pour le moment.")}</p>}
     {status?.enabled && status.eligible !== false && !session && mentors.map(mentor => <article key={mentor.id} className="glass-card p-4 space-y-3">
-      <button className="text-lg font-bold text-[var(--accent-gold)]" onClick={() => setSelected(selected === mentor.id ? '' : mentor.id)}>{mentor.name}</button>
+      <button className="text-lg font-bold text-[var(--accent-primary)]" onClick={() => setSelected(selected === mentor.id ? '' : mentor.id)}>{mentor.name}</button>
       <p>{mentor.country} · {mentor.experienceYears} {copy("an(s) d’expérience")}</p><p className="text-yellow-300" aria-label={`${mentor.rating} étoiles`}>{[0, 1, 2, 3, 4].map(i => <span key={i}>{i + 0.5 <= mentor.rating ? '★' : '☆'}</span>)} <span className="text-xs text-white/60">{mentor.rating}/5</span></p>
       <p className="text-sm text-[var(--text-secondary)]">{mentor.trainees} {copy("filleul(s)")} · {mentor.occupied ? copy("Compte actuellement occupé") : copy("Compte disponible")}</p>
       {selected === mentor.id && <div className="border-t border-white/10 pt-3 space-y-3"><p>{copy("Compte")} {copy(mentor.accountLabel)}</p><button disabled={busy} className="btn-primary" onClick={() => run(() => trainingApi.request(mentor.id))}>{copy("Demander l’accès")}</button></div>}

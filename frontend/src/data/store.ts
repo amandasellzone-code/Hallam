@@ -1,8 +1,8 @@
 import { accountLocalStorage } from '@/services/account-context';
 import type { User, Offer, Demand, Transaction, VIPLevel, LeaderboardEntry, Badge, Notification, UserDemand, TradeOpportunity, UserTrade, VipUpgradeRequest, SupportTicket } from '@/types';
-import { VEHICLE_VIP_RULES, calculateVehicleOrderProfit, getStoredVehicleVipRules } from './vehicle-program';
+import { PRODUCT_VIP_RULES, calculateProductOrderProfit, getStoredProductVipRules } from './product-lot-program';
 
-export const VIP_LEVELS: VIPLevel[] = VEHICLE_VIP_RULES.map((rule) => ({
+export const VIP_LEVELS: VIPLevel[] = PRODUCT_VIP_RULES.map((rule) => ({
   level: rule.level,
   name: rule.name,
   minTrade: rule.balanceMin,
@@ -14,7 +14,7 @@ export const VIP_LEVELS: VIPLevel[] = VEHICLE_VIP_RULES.map((rule) => ({
   maxDailyOrders: rule.sequenceSize,
   upgradeCost: 0,
   benefits: [
-    `${rule.sequenceSize} vehicle campaigns per sequence`,
+    `${rule.sequenceSize} product data tasks per sequence`,
     `${rule.dailyResets} assisted resets per day`,
     `${(rule.grossProfitRate * 100).toFixed(rule.grossProfitRate % 0.01 === 0 ? 0 : 1)}% net profit rate`,
     rule.balanceMax === null
@@ -25,7 +25,7 @@ export const VIP_LEVELS: VIPLevel[] = VEHICLE_VIP_RULES.map((rule) => ({
 }));
 
 export function getStoredVipLevels(): VIPLevel[] {
-  return getStoredVehicleVipRules().map((rule) => ({
+  return getStoredProductVipRules().map((rule) => ({
     level: rule.level,
     name: rule.name,
     minTrade: rule.balanceMin,
@@ -37,7 +37,7 @@ export function getStoredVipLevels(): VIPLevel[] {
     maxDailyOrders: rule.sequenceSize,
     upgradeCost: 0,
     benefits: [
-      `${rule.sequenceSize} vehicle visibility campaigns per sequence`,
+      `${rule.sequenceSize} product data tasks per sequence`,
       `${rule.dailyResets} assisted resets per day`,
       rule.balanceMax === null
         ? `Eligible balance: $${rule.balanceMin.toLocaleString()}+`
@@ -73,10 +73,10 @@ export const DEMANDS: Demand[] = [
     totalAmount: 170000, lotSize: 17000, totalLots: 10, minLots: 2, maxLots: 10, pricePerLot: 17000
   },
   {
-    id: 'dem-004', title: 'Automotive Accessories', clientName: 'Prestige Motors',
-    description: 'Premium car accessories for dealership upgrade.',
+    id: 'dem-004', title: 'Premium Accessories', clientName: 'Hallam Agency',
+    description: 'Premium accessories for merchant catalog upgrade.',
     sellPrice: 2000, quantity: 75, urgency: 'Medium', location: 'Munich, DE',
-    category: 'Automotive', possibleMargin: 38, status: 'Open', deadline: '2026-06-01',
+    category: 'ACCESSORIES', possibleMargin: 38, status: 'Open', deadline: '2026-06-01',
     totalAmount: 150000, lotSize: 15000, totalLots: 10, minLots: 1, maxLots: 10, pricePerLot: 15000
   },
   {
@@ -100,12 +100,12 @@ export const LEADERBOARD: LeaderboardEntry[] = [
 ];
 
 export const BADGES: Badge[] = [
-  { id: 'bdg1', name: 'First Order', description: 'Complete your first operation', icon: 'trending-up', earned: true, earnedAt: '2026-04-15', color: '#34c759' },
-  { id: 'bdg2', name: 'Profit Maker', description: 'Earn $1,000 in profits', icon: 'dollar-sign', earned: true, earnedAt: '2026-04-20', color: '#c8a45c' },
-  { id: 'bdg3', name: 'VIP Climber', description: 'Reach VIP Level 1', icon: 'crown', earned: true, earnedAt: '2026-04-25', color: '#5856d6' },
-  { id: 'bdg4', name: 'Team Builder', description: 'Refer 5 active users', icon: 'users', earned: false, color: '#007aff' },
-  { id: 'bdg5', name: 'Premium Campaign', description: 'Complete a $10,000 vehicle campaign', icon: 'zap', earned: false, color: '#ff9500' },
-  { id: 'bdg6', name: 'Consistent Operator', description: '30 days streak', icon: 'calendar', earned: false, color: '#ff3b30' },
+  { id: 'bdg1', name: 'First Order', description: 'Complete your first operation', icon: 'trending-up', earned: true, earnedAt: '2026-04-15', color: '#00f5be' },
+  { id: 'bdg2', name: 'Profit Maker', description: 'Earn $1,000 in profits', icon: 'dollar-sign', earned: true, earnedAt: '2026-04-20', color: '#c9a227' },
+  { id: 'bdg3', name: 'VIP Climber', description: 'Reach VIP Level 1', icon: 'crown', earned: true, earnedAt: '2026-04-25', color: '#9130ff' },
+  { id: 'bdg4', name: 'Team Builder', description: 'Refer 5 active users', icon: 'users', earned: false, color: '#0066ff' },
+  { id: 'bdg5', name: 'Premium Campaign', description: 'Complete a $10,000 product data task', icon: 'zap', earned: false, color: '#ffd700' },
+  { id: 'bdg6', name: 'Consistent Operator', description: '30 days streak', icon: 'calendar', earned: false, color: '#ff4c56' },
 ];
 
 export const NOTIFICATIONS: Notification[] = [];
@@ -126,9 +126,9 @@ export const createMockAdmin = (): User => ({
 
 export const createMockTransactions = (): Transaction[] => [
   { id: 'tx1', userId: 'user-001', type: 'deposit', amount: 5000, status: 'approved', method: 'USDT TRC20', createdAt: '2026-05-10', description: 'Initial deposit' },
-  { id: 'tx2', userId: 'user-001', type: 'profit', amount: 850, status: 'approved', createdAt: '2026-05-11', description: 'Operation #245 profit' },
+  { id: 'tx2', userId: 'user-001', type: 'profit', amount: 850, status: 'approved', createdAt: '2026-05-11', description: 'Operation #10346f profit' },
   { id: 'tx3', userId: 'user-001', type: 'withdrawal', amount: 1200, status: 'pending', method: 'USDT TRC20', createdAt: '2026-05-12', description: 'Withdrawal request' },
-  { id: 'tx4', userId: 'user-001', type: 'profit', amount: 270, status: 'approved', createdAt: '2026-05-13', description: 'Operation #246 profit' },
+  { id: 'tx4', userId: 'user-001', type: 'profit', amount: 270, status: 'approved', createdAt: '2026-05-13', description: 'Operation #10346f profit' },
   { id: 'tx5', userId: 'user-001', type: 'deposit', amount: 3000, status: 'approved', method: 'USDT TRC20', createdAt: '2026-05-14', description: 'Top-up' },
 ];
 
@@ -910,9 +910,9 @@ export interface ProfitBreakdown {
   revenue: number;
 }
 
-// Calculate profit for the car order model:
+// Calculate profit for the product order model:
 // Buy locks the order cost, fulfillment generates the VIP-based payout.
-// Net Result = campaign value * configured promoter rate or fixed campaign amount.
+// Net Result = task value * configured partner rate or fixed task amount.
 // Reserved Campaigns can apply a multiplier before the net result is credited.
 export function calculateBrokerageProfit(
   lotsPurchased: number,
@@ -921,7 +921,7 @@ export function calculateBrokerageProfit(
   userVipLevel: number
 ): ProfitBreakdown {
   const invested = lotsPurchased * supplyPricePerLot;
-  const vehicleProfit = calculateVehicleOrderProfit(invested, userVipLevel);
+  const vehicleProfit = calculateProductOrderProfit(invested, userVipLevel);
   const revenue = lotsPurchased * demandPricePerLot;
   return {
     grossProfit: vehicleProfit.grossProfit,
@@ -990,7 +990,7 @@ export function updateSupportTicket(id: string, updates: Partial<SupportTicket>)
 // Legacy profit calc for offer-based demands (kept for compatibility)
 export function calculateProfit(lotCount: number, pricePerLot: number, roi: number, userVipLevel: number): ProfitBreakdown {
   const invested = lotCount * pricePerLot;
-  const vehicleProfit = calculateVehicleOrderProfit(invested, userVipLevel);
+  const vehicleProfit = calculateProductOrderProfit(invested, userVipLevel);
   return {
     grossProfit: vehicleProfit.grossProfit,
     platformFee: vehicleProfit.platformFee,

@@ -91,10 +91,10 @@ export function AppLockGate({ user, children }: AppLockGateProps) {
   }
 
   return (
-    <div className="min-h-screen bg-[#050607] text-white">
+    <div className="min-h-screen bg-[#0f0d0e] text-white">
       <div className="flex min-h-screen flex-col items-center justify-center px-6 text-center">
-        <div className="mb-5 flex h-20 w-20 items-center justify-center rounded-3xl border border-[var(--accent-gold)]/25 bg-[var(--accent-gold)]/10">
-          <Lock size={34} className="text-[var(--accent-gold)]" />
+        <div className="mb-5 flex h-20 w-20 items-center justify-center rounded-3xl border border-[var(--accent-primary)]/25 bg-[var(--accent-primary)]/10">
+          <Lock size={34} className="text-[var(--accent-primary)]" />
         </div>
         <h1 className="text-2xl font-black tracking-tight">Hallam Station Locked</h1>
         <p className="mt-2 max-w-xs text-sm leading-relaxed text-[var(--text-secondary)]">
@@ -111,7 +111,7 @@ export function AppLockGate({ user, children }: AppLockGateProps) {
           type="button"
           onClick={unlock}
           disabled={authenticating}
-          className="mt-7 inline-flex w-full max-w-xs items-center justify-center gap-2 rounded-2xl bg-[var(--accent-gold)] px-5 py-3 text-sm font-bold text-black transition active:scale-95 disabled:opacity-60"
+          className="mt-7 inline-flex w-full max-w-xs items-center justify-center gap-2 rounded-2xl bg-[var(--accent-primary)] px-5 py-3 text-sm font-bold text-black transition active:scale-95 disabled:opacity-60"
         >
           <ShieldCheck size={18} />
           {authenticating ? 'Authenticating...' : 'Unlock App'}

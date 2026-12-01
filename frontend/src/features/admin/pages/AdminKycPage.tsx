@@ -48,7 +48,7 @@ export function AdminKycPage({ kycRequests, error = '', onApprove, onReject, onR
     <div className="space-y-4">
       {/* Image Lightbox */}
       {previewImage && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 md:p-10" style={{ background: 'rgba(0,0,0,0.9)' }} onClick={() => setPreviewImage(null)}>
+        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 md:p-10" style={{ background: 'rgba(15, 13, 14, 0.9)' }} onClick={() => setPreviewImage(null)}>
           <div className="relative max-w-4xl max-h-[90vh] w-full flex items-center justify-center" onClick={e => e.stopPropagation()}>
             <img src={previewImage} alt="Preview" className="max-w-full max-h-[85vh] object-contain rounded-xl shadow-2xl" />
             <button onClick={() => setPreviewImage(null)} className="absolute -top-10 right-0 p-2 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors">
@@ -60,8 +60,8 @@ export function AdminKycPage({ kycRequests, error = '', onApprove, onReject, onR
 
       {/* Confirmation Modal */}
       {confirmModal.open && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4" style={{ background: 'rgba(0,0,0,0.8)' }} onClick={() => setConfirmModal({ open: false, id: '', action: 'approve', title: '' })}>
-          <div className="bg-[#1c1c1e] border border-white/[0.06] rounded-2xl p-6 w-full max-w-sm" onClick={e => e.stopPropagation()}>
+        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4" style={{ background: 'rgba(15, 13, 14, 0.8)' }} onClick={() => setConfirmModal({ open: false, id: '', action: 'approve', title: '' })}>
+          <div className="bg-[#262124] border border-white/[0.06] rounded-2xl p-6 w-full max-w-sm" onClick={e => e.stopPropagation()}>
             <div className="flex items-center gap-3 mb-4">
               <div className="w-10 h-10 rounded-full bg-orange-500/15 flex items-center justify-center">
                 <AlertTriangle size={20} className="text-orange-400" />
@@ -85,7 +85,7 @@ export function AdminKycPage({ kycRequests, error = '', onApprove, onReject, onR
         </div>
       )}
       <div className="flex items-center gap-4">
-        <select value={statusFilter} onChange={e => setStatusFilter(e.target.value)} className="px-3 py-2.5 text-sm bg-[#161618] border border-white/[0.06] rounded-lg text-white">
+        <select value={statusFilter} onChange={e => setStatusFilter(e.target.value)} className="px-3 py-2.5 text-sm bg-[#221d21] border border-white/[0.06] rounded-lg text-white">
           <option value="all">All ({kycRequests.length})</option>
           <option value="pending">Pending ({kycRequests.filter((k: any) => k.status === 'pending').length})</option>
           <option value="approved">Approved ({kycRequests.filter((k: any) => k.status === 'approved').length})</option>
@@ -95,7 +95,7 @@ export function AdminKycPage({ kycRequests, error = '', onApprove, onReject, onR
       </div>
 
       {filtered.length === 0 && (
-        <div className="bg-[#161618] border border-white/[0.06] rounded-xl p-8 text-center">
+        <div className="bg-[#221d21] border border-white/[0.06] rounded-xl p-8 text-center">
           <Shield size={40} className="mx-auto mb-3 text-[var(--text-muted)]" />
           <p className="text-sm text-[var(--text-secondary)]">No KYC requests found.</p>
         </div>
@@ -108,9 +108,9 @@ export function AdminKycPage({ kycRequests, error = '', onApprove, onReject, onR
         const up = kyc.uploads || {};
         const docLabel = dt === 'passport' ? 'Passport' : dt === 'drivers_license' ? "Driver's License" : dt === 'id_card' ? 'National ID Card' : dt;
         return (
-          <div key={kyc.id} className="bg-[#161618] border border-white/[0.06] rounded-xl p-5">
+          <div key={kyc.id} className="bg-[#221d21] border border-white/[0.06] rounded-xl p-5">
             <div className="flex items-center gap-3 mb-4">
-              <div className="w-11 h-11 rounded-full bg-[var(--accent-gold)]/15 flex items-center justify-center text-[var(--accent-gold)] font-bold text-sm">{String(kyc.userName || '?').charAt(0)}</div>
+              <div className="w-11 h-11 rounded-full bg-[var(--accent-primary)]/15 flex items-center justify-center text-[var(--accent-primary)] font-bold text-sm">{String(kyc.userName || '?').charAt(0)}</div>
               <div className="flex-1">
                 <p className="font-medium text-sm">{String(kyc.userName || 'Unknown')}</p>
                 <p className="text-xs text-[var(--text-muted)]">{String(kyc.email || 'No email')}</p>
@@ -134,7 +134,7 @@ export function AdminKycPage({ kycRequests, error = '', onApprove, onReject, onR
             </div>
 
             <div className="bg-white/[0.03] rounded-xl p-4 mb-3">
-              <p className="text-[10px] font-bold text-[var(--accent-gold)] uppercase tracking-wider mb-2 flex items-center gap-1"><UserIcon size={12} /> Personal Information</p>
+              <p className="text-[10px] font-bold text-[var(--accent-primary)] uppercase tracking-wider mb-2 flex items-center gap-1"><UserIcon size={12} /> Personal Information</p>
               <div className="grid grid-cols-2 md:grid-cols-3 gap-2 text-xs">
                 <div><span className="text-[var(--text-muted)]">Name:</span> <span className="text-white">{p.firstName || '-'} {p.lastName || '-'}</span></div>
                 <div><span className="text-[var(--text-muted)]">DOB:</span> <span className="text-white">{p.dob || '-'}</span></div>
@@ -145,7 +145,7 @@ export function AdminKycPage({ kycRequests, error = '', onApprove, onReject, onR
             </div>
 
             <div className="bg-white/[0.03] rounded-xl p-4 mb-3">
-              <p className="text-[10px] font-bold text-[var(--accent-gold)] uppercase tracking-wider mb-2 flex items-center gap-1"><MapPin size={12} /> Residential Address</p>
+              <p className="text-[10px] font-bold text-[var(--accent-primary)] uppercase tracking-wider mb-2 flex items-center gap-1"><MapPin size={12} /> Residential Address</p>
               <div className="grid grid-cols-2 md:grid-cols-3 gap-2 text-xs">
                 <div><span className="text-[var(--text-muted)]">Country:</span> <span className="text-white">{a.country || '-'}</span></div>
                 <div><span className="text-[var(--text-muted)]">City:</span> <span className="text-white">{a.city || '-'}</span></div>
@@ -155,7 +155,7 @@ export function AdminKycPage({ kycRequests, error = '', onApprove, onReject, onR
             </div>
 
             <div className="bg-white/[0.03] rounded-xl p-3 mb-3">
-              <p className="text-[10px] font-bold text-[var(--accent-gold)] uppercase tracking-wider mb-1 flex items-center gap-1"><FileText size={12} /> Document</p>
+              <p className="text-[10px] font-bold text-[var(--accent-primary)] uppercase tracking-wider mb-1 flex items-center gap-1"><FileText size={12} /> Document</p>
               <p className="text-xs text-white capitalize">{docLabel || 'Not specified'}</p>
             </div>
 

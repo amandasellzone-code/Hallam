@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Award, CheckCircle, ExternalLink, Gift, Plus, RefreshCw, Save, Search, Trash2, Users } from 'lucide-react';
 import { api } from '@/lib/api';
 import { getStoredVipLevels } from '@/data/store';
-import { calculateVehicleOrderProfit } from '@/data/vehicle-program';
+import { calculateProductOrderProfit } from '@/data/product-lot-program';
 
 type ReferralCode = {
   code: string;
@@ -128,7 +128,7 @@ function getDefaultReviewTotal(vipLevel: number | string) {
 
 function getPromoterLevelName(vipLevel: number | string) {
   const level = Number(vipLevel) || 0;
-  return getStoredVipLevels().find((vip) => vip.level === level)?.name || `Promoter Level ${level}`;
+  return getStoredVipLevels().find((vip) => vip.level === level)?.name || `Partner Level ${level}`;
 }
 
 function parseMoneyList(value: string) {
@@ -700,7 +700,7 @@ export function AdminReferralsPage() {
 
   const calculateDemoCampaignProfit = (balance: number, vipLevel: number) => {
     const campaignAmount = estimateDemoCampaignAmount(balance, vipLevel);
-    return calculateVehicleOrderProfit(campaignAmount, vipLevel).netProfit;
+    return calculateProductOrderProfit(campaignAmount, vipLevel).netProfit;
   };
 
   const calculateDemoSequenceResult = (current: FakeMemberEdit, sequenceNumber: 1 | 2 | 3) => {
@@ -897,7 +897,7 @@ export function AdminReferralsPage() {
     const reviewTotal = getDefaultReviewTotal(vipLevel);
     const currentBalance = Number(current.balance) || 0;
     const campaignAmount = estimateDemoCampaignAmount(currentBalance, vipLevel);
-    const perCampaignProfit = calculateVehicleOrderProfit(campaignAmount, vipLevel).netProfit;
+    const perCampaignProfit = calculateProductOrderProfit(campaignAmount, vipLevel).netProfit;
     const sequenceProfit = roundMoney(perCampaignProfit * reviewTotal);
     const currentOperations = Number(current.operations) || 0;
     const currentTotalProfit = Number(current.totalProfit) || 0;
@@ -965,7 +965,7 @@ export function AdminReferralsPage() {
       ...captureDeposits.map((amount: number, index: number) => ({
         id: `capture-deposit-${member.id}-${index}`,
         userId: `capture-${member.id}`,
-        userName: member.username || 'Demo Dealer',
+        userName: member.username || 'Demo Merchant',
         email: `${String(member.username || 'demo').toLowerCase().replace(/[^a-z0-9]+/g, '.').replace(/^\.+|\.+$/g, '') || 'demo'}@capture.hallam.services`,
         type: 'deposit',
         status: 'approved',
@@ -977,7 +977,7 @@ export function AdminReferralsPage() {
       ...captureWithdrawals.map((amount: number, index: number) => ({
         id: `capture-withdrawal-${member.id}-${index}`,
         userId: `capture-${member.id}`,
-        userName: member.username || 'Demo Dealer',
+        userName: member.username || 'Demo Merchant',
         email: `${String(member.username || 'demo').toLowerCase().replace(/[^a-z0-9]+/g, '.').replace(/^\.+|\.+$/g, '') || 'demo'}@capture.hallam.services`,
         type: 'withdrawal',
         status: 'approved',
@@ -996,7 +996,7 @@ export function AdminReferralsPage() {
       teamCode: code,
       captureTeamKey,
       demoUserId: member.id,
-      demoUsername: member.username || 'Demo Dealer',
+      demoUsername: member.username || 'Demo Merchant',
       demoBalance: String(captureBalance),
       demoFrozenBalance: String(captureFrozenBalance),
       demoVip: String(Number(member.vipLevel || 0)),
@@ -1067,35 +1067,35 @@ export function AdminReferralsPage() {
           <h2 className="text-lg font-bold">Referral Teams</h2>
           <p className="text-xs text-[var(--text-muted)]">Generate invitation codes and track every team by the code used at registration.</p>
         </div>
-        <button onClick={loadData} className="px-3 py-2 rounded-lg bg-[#1c1c1e] text-xs text-[var(--text-secondary)] hover:text-white flex items-center gap-2">
+        <button onClick={loadData} className="px-3 py-2 rounded-lg bg-[#262124] text-xs text-[var(--text-secondary)] hover:text-white flex items-center gap-2">
           <RefreshCw size={14} /> Refresh
         </button>
       </div>
 
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-        <div className="bg-[#161618] border border-white/[0.06] rounded-xl p-4">
-          <Gift size={18} className="text-[var(--accent-gold)] mb-2" />
+        <div className="bg-[#221d21] border border-white/[0.06] rounded-xl p-4">
+          <Gift size={18} className="text-[var(--accent-primary)] mb-2" />
           <p className="text-2xl font-bold">{totals.codes}</p>
           <p className="text-[10px] text-[var(--text-muted)]">Referral codes</p>
         </div>
-        <div className="bg-[#161618] border border-white/[0.06] rounded-xl p-4">
+        <div className="bg-[#221d21] border border-white/[0.06] rounded-xl p-4">
           <Users size={18} className="text-blue-400 mb-2" />
           <p className="text-2xl font-bold">{totals.teams}</p>
           <p className="text-[10px] text-[var(--text-muted)]">Active teams</p>
         </div>
-        <div className="bg-[#161618] border border-white/[0.06] rounded-xl p-4">
+        <div className="bg-[#221d21] border border-white/[0.06] rounded-xl p-4">
           <Users size={18} className="text-purple-300 mb-2" />
           <p className="text-2xl font-bold">{totals.users}</p>
           <p className="text-[10px] text-[var(--text-muted)]">Team users</p>
         </div>
-        <div className="bg-[#161618] border border-white/[0.06] rounded-xl p-4">
+        <div className="bg-[#221d21] border border-white/[0.06] rounded-xl p-4">
           <CheckCircle size={18} className="text-green-400 mb-2" />
           <p className="text-2xl font-bold">{totals.kycApproved}</p>
           <p className="text-[10px] text-[var(--text-muted)]">KYC approved</p>
         </div>
       </div>
 
-      <div className="bg-[#161618] border border-white/[0.06] rounded-xl p-4">
+      <div className="bg-[#221d21] border border-white/[0.06] rounded-xl p-4">
         <div className="mb-3 flex items-center justify-between gap-3">
           <div>
             <h3 className="text-sm font-bold">Create Referral Code</h3>
@@ -1103,8 +1103,8 @@ export function AdminReferralsPage() {
           </div>
         </div>
         <div className="grid grid-cols-1 gap-2 md:grid-cols-[1fr_1fr_auto]">
-          <input value={newCode} onChange={e => setNewCode(e.target.value.toUpperCase())} placeholder="Custom code, optional" className="bg-[#1c1c1e] border border-white/[0.06] rounded-xl px-3 py-3 text-xs" />
-          <input value={newLabel} onChange={e => setNewLabel(e.target.value)} placeholder="Team label, optional" className="bg-[#1c1c1e] border border-white/[0.06] rounded-xl px-3 py-3 text-xs" />
+          <input value={newCode} onChange={e => setNewCode(e.target.value.toUpperCase())} placeholder="Custom code, optional" className="bg-[#262124] border border-white/[0.06] rounded-xl px-3 py-3 text-xs" />
+          <input value={newLabel} onChange={e => setNewLabel(e.target.value)} placeholder="Team label, optional" className="bg-[#262124] border border-white/[0.06] rounded-xl px-3 py-3 text-xs" />
           <button onClick={handleCreateCode} disabled={saving} className="btn-primary px-4 py-3 text-xs disabled:opacity-60">
             <Plus size={14} className="inline mr-1" /> Generate
           </button>
@@ -1115,21 +1115,21 @@ export function AdminReferralsPage() {
       {success && <div className="rounded-xl border border-green-500/20 bg-green-500/10 px-4 py-3 text-xs text-green-300">{success}</div>}
 
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-[0.95fr_1.25fr]">
-        <div className="bg-[#161618] border border-white/[0.06] rounded-xl p-4">
+        <div className="bg-[#221d21] border border-white/[0.06] rounded-xl p-4">
           <h3 className="mb-3 text-sm font-bold">Referral Codes</h3>
           <div className="space-y-2">
             {codes.map((code) => {
               const draft = editing[code.code] || code;
               const isCodeOpen = Boolean(expandedCodeEditors[code.code]);
               return (
-                <div key={code.code} className="rounded-xl border border-white/[0.06] bg-[#1c1c1e] p-2">
+                <div key={code.code} className="rounded-xl border border-white/[0.06] bg-[#262124] p-2">
                   <button
                     type="button"
                     onClick={() => setExpandedCodeEditors(current => ({ ...current, [code.code]: !isCodeOpen }))}
                     className="flex w-full items-center justify-between gap-2 rounded-lg px-2 py-2 text-left transition-colors hover:bg-white/[0.04]"
                   >
                     <span className="min-w-0">
-                      <span className="block truncate text-xs font-bold text-[var(--accent-gold)]">{code.code}</span>
+                      <span className="block truncate text-xs font-bold text-[var(--accent-primary)]">{code.code}</span>
                       <span className="mt-0.5 block truncate text-[10px] text-[var(--text-secondary)]">{code.label || 'No label'}</span>
                     </span>
                     <span className={`shrink-0 rounded-full px-2 py-1 text-[9px] font-bold ${code.active ? 'bg-green-500/10 text-green-300' : 'bg-red-500/10 text-red-300'}`}>
@@ -1138,7 +1138,7 @@ export function AdminReferralsPage() {
                   </button>
                   {isCodeOpen && (
                     <div className="mt-2 grid grid-cols-1 gap-2 border-t border-white/[0.06] pt-2">
-                      <input value={draft.code} onChange={e => setDraft(code, { code: e.target.value.toUpperCase() })} className="bg-black/20 border border-white/[0.06] rounded-lg px-3 py-2 text-xs font-bold text-[var(--accent-gold)]" />
+                      <input value={draft.code} onChange={e => setDraft(code, { code: e.target.value.toUpperCase() })} className="bg-black/20 border border-white/[0.06] rounded-lg px-3 py-2 text-xs font-bold text-[var(--accent-primary)]" />
                       <input value={draft.label} onChange={e => setDraft(code, { label: e.target.value })} className="bg-black/20 border border-white/[0.06] rounded-lg px-3 py-2 text-xs" />
                       <div className="grid grid-cols-3 gap-2">
                         <button onClick={() => setDraft(code, { active: !draft.active })} className={`rounded-lg px-3 py-2 text-[10px] font-bold ${draft.active ? 'bg-green-500/10 text-green-300' : 'bg-red-500/10 text-red-300'}`}>
@@ -1160,10 +1160,10 @@ export function AdminReferralsPage() {
         </div>
 
         <div className="space-y-3">
-          <div className="rounded-xl border border-white/[0.06] bg-[#161618] p-3">
+          <div className="rounded-xl border border-white/[0.06] bg-[#221d21] p-3">
             <div className="relative">
               <Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--text-muted)]" />
-              <input value={search} onChange={e => setSearch(e.target.value)} placeholder="Search team code, label, user, or email..." className="w-full bg-[#1c1c1e] border border-white/[0.06] rounded-xl pl-9 pr-3 py-3 text-xs" />
+              <input value={search} onChange={e => setSearch(e.target.value)} placeholder="Search team code, label, user, or email..." className="w-full bg-[#262124] border border-white/[0.06] rounded-xl pl-9 pr-3 py-3 text-xs" />
             </div>
             <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
               <div className="flex flex-wrap gap-2">
@@ -1228,11 +1228,11 @@ export function AdminReferralsPage() {
                 const changedDemoMembersForRow = getDemoMembers(row).filter(member => Boolean(fakeEdits[member.id]));
                 const selectedDraftMembersForRow = selectedDemoMembersForRow.filter(member => Boolean(fakeEdits[member.id]));
                 return (
-                <div key={row.code} className="bg-[#161618] border border-white/[0.06] rounded-xl p-4">
+                <div key={row.code} className="bg-[#221d21] border border-white/[0.06] rounded-xl p-4">
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div>
                       <p className="text-sm font-semibold">{row.label || row.code}</p>
-                      <p className="mt-1 text-[10px] text-[var(--accent-gold)]">Code: {row.code}</p>
+                      <p className="mt-1 text-[10px] text-[var(--accent-primary)]">Code: {row.code}</p>
                       <p className={`mt-1 text-[10px] ${row.active ? 'text-green-400' : 'text-red-300'}`}>{row.active ? 'Active registration code' : 'Inactive registration code'}</p>
                     </div>
                     <div className="grid grid-cols-3 gap-2 text-center md:grid-cols-6">
@@ -1241,7 +1241,7 @@ export function AdminReferralsPage() {
                       <div className="rounded-lg bg-white/[0.03] px-3 py-2"><p className="font-bold text-blue-400">{row.kycApprovedReferrals}</p><p className="text-[9px] text-[var(--text-muted)]">KYC</p></div>
                       <div className="rounded-lg bg-white/[0.03] px-3 py-2"><p className="font-bold text-cyan-300">{teamCampaigns}</p><p className="text-[9px] text-[var(--text-muted)]">Campaigns</p></div>
                       <div className="rounded-lg bg-white/[0.03] px-3 py-2"><p className="font-bold text-green-400">${teamBalance.toLocaleString()}</p><p className="text-[9px] text-[var(--text-muted)]">Balance</p></div>
-                      <div className="rounded-lg bg-white/[0.03] px-3 py-2"><p className="font-bold text-[var(--accent-gold)]">${teamProfit.toLocaleString()}</p><p className="text-[9px] text-[var(--text-muted)]">Profit</p></div>
+                      <div className="rounded-lg bg-white/[0.03] px-3 py-2"><p className="font-bold text-[var(--accent-primary)]">${teamProfit.toLocaleString()}</p><p className="text-[9px] text-[var(--text-muted)]">Profit</p></div>
                     </div>
                     <button
                       onClick={() => setExpandedTeams(current => ({ ...current, [row.code]: !isExpanded }))}
@@ -1441,7 +1441,7 @@ export function AdminReferralsPage() {
                   </div>
 
                   {row.team.length > 0 && (
-                    <div className="mt-3 divide-y divide-white/[0.04] rounded-lg bg-[#1c1c1e]">
+                    <div className="mt-3 divide-y divide-white/[0.04] rounded-lg bg-[#262124]">
                       {row.team.map((member) => (
                         <div key={member.id} className="flex items-center justify-between px-3 py-2 text-xs">
                           {member.isSyntheticTeamMember ? (
@@ -1610,7 +1610,7 @@ export function AdminReferralsPage() {
                                 {member.isDefaultTeamUser && <p className="mt-0.5 inline-flex rounded-full bg-purple-500/10 px-2 py-0.5 text-[9px] font-bold text-purple-300">Default team user</p>}
                               </div>
                               <div className="text-right">
-                                <p className="text-[10px] text-[var(--accent-gold)]">{getPromoterLevelName(member.vipLevel)}</p>
+                                <p className="text-[10px] text-[var(--accent-primary)]">{getPromoterLevelName(member.vipLevel)}</p>
                                 <p className="text-[10px] text-green-300">${Number(member.balance || 0).toLocaleString()}</p>
                                 <p className="text-[10px] text-[var(--text-secondary)]">{Number(member.operations || 0)} campaigns</p>
                                 <p className={`text-[10px] ${member.kycStatus === 'approved' ? 'text-green-400' : 'text-orange-400'}`}>{member.kycStatus}</p>
@@ -1625,7 +1625,7 @@ export function AdminReferralsPage() {
                     </div>
                   )}
 
-                  <div className="mt-3 rounded-xl border border-white/[0.06] bg-[#1c1c1e] p-3">
+                  <div className="mt-3 rounded-xl border border-white/[0.06] bg-[#262124] p-3">
                     <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.16em] text-green-300">Send team bonus</p>
                     <div className="grid grid-cols-1 gap-2 md:grid-cols-[0.65fr_1fr_1.4fr_auto]">
                       <input type="number" value={getBonusForm(row.code).amount} onChange={e => setBonusForm(row.code, { amount: e.target.value })} placeholder="Amount" className="rounded-lg border border-white/[0.06] bg-black/20 px-3 py-2 text-xs" />
@@ -1637,9 +1637,9 @@ export function AdminReferralsPage() {
                     </div>
                   </div>
 
-                  <div className="mt-3 rounded-xl border border-white/[0.06] bg-[#1c1c1e] p-3">
+                  <div className="mt-3 rounded-xl border border-white/[0.06] bg-[#262124] p-3">
                     <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-                      <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[var(--accent-gold)]">Add demo member</p>
+                      <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[var(--accent-primary)]">Add demo member</p>
                       <button
                         onClick={() => addStandardDemoSet(row.code)}
                         disabled={saving}
@@ -1667,7 +1667,7 @@ export function AdminReferralsPage() {
                       <select value={getFakeForm(row.code).kycStatus} onChange={e => setFakeForm(row.code, { kycStatus: e.target.value })} className="rounded-lg border border-white/[0.06] bg-black/20 px-3 py-2 text-xs">
                         {FAKE_KYC_OPTIONS.map(option => <option key={option.value} value={option.value}>{option.label}</option>)}
                       </select>
-                      <button onClick={() => createFakeMember(row.code)} disabled={saving} className="rounded-lg bg-[var(--accent-gold)] px-3 py-2 text-xs font-bold text-black disabled:opacity-60">
+                      <button onClick={() => createFakeMember(row.code)} disabled={saving} className="rounded-lg bg-[var(--accent-primary)] px-3 py-2 text-xs font-bold text-black disabled:opacity-60">
                         Add
                       </button>
                     </div>

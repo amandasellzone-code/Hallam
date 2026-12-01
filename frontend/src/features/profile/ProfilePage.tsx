@@ -120,12 +120,12 @@ export default function ProfilePage() {
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        className="relative overflow-hidden rounded-2xl border border-[var(--accent-gold)]/20 bg-gradient-to-br from-[#1d1b16] via-[var(--bg-card)] to-[var(--bg-secondary)] p-5 shadow-[0_18px_45px_rgba(0,0,0,0.25)]"
+        className="relative overflow-hidden rounded-2xl border border-[var(--accent-primary)]/20 bg-gradient-to-br from-[#262124] via-[var(--bg-card)] to-[var(--bg-secondary)] p-5 shadow-[0_18px_45px_rgba(15, 13, 14, 0.25)]"
       >
-        <div className="absolute inset-x-0 top-0 h-20 bg-[radial-gradient(circle_at_top,rgba(243,196,83,0.22),transparent_62%)]" />
+        <div className="absolute inset-x-0 top-0 h-20 bg-[radial-gradient(circle_at_top,rgba(255, 215, 0, 0.22),transparent_62%)]" />
 
         <div className="relative flex items-center gap-4">
-          <div className="w-20 h-20 shrink-0 rounded-2xl border border-white/10 gold-gradient p-0.5 shadow-lg shadow-black/25">
+          <div className="w-20 h-20 shrink-0 rounded-2xl border border-white/10 accent-gradient p-0.5 shadow-lg shadow-black/25">
             <div className="w-full h-full rounded-[14px] bg-black/20 flex items-center justify-center text-black font-bold text-2xl overflow-hidden">
               {user?.avatar ? (
                 <img src={user.avatar} alt="Avatar" className="w-full h-full object-cover" />
@@ -142,14 +142,14 @@ export default function ProfilePage() {
                 <p className="truncate text-xs text-[var(--text-secondary)]">{user?.email}</p>
               </div>
 
-              <div className="shrink-0 rounded-full border border-[var(--accent-gold)]/25 bg-[var(--accent-gold)]/10 px-2.5 py-1 text-[11px] font-semibold text-[var(--accent-gold)]">
+              <div className="shrink-0 rounded-full border border-[var(--accent-primary)]/25 bg-[var(--accent-primary)]/10 px-2.5 py-1 text-[11px] font-semibold text-[var(--accent-primary)]">
                 {currentVip.name}
               </div>
             </div>
 
             <div className="mt-3 flex flex-wrap items-center gap-2">
               <span className="inline-flex items-center gap-1 rounded-full bg-white/5 px-2.5 py-1 text-[11px] text-[var(--text-secondary)]">
-                <Crown size={13} className="text-[var(--accent-gold)]" />
+                <Crown size={13} className="text-[var(--accent-primary)]" />
                 {currentVip.name}
               </span>
 
@@ -176,10 +176,10 @@ export default function ProfilePage() {
         className="grid grid-cols-2 gap-3"
       >
         <div className={`glass-card p-3 ${isNegativeBalance ? 'border-red-500/25 bg-red-500/[0.04]' : ''}`}>
-          <div className={`mb-2 flex h-8 w-8 items-center justify-center rounded-lg ${isNegativeBalance ? 'bg-red-500/10 text-red-300' : 'bg-[var(--accent-gold)]/10 text-[var(--accent-gold)]'}`}>
+          <div className={`mb-2 flex h-8 w-8 items-center justify-center rounded-lg ${isNegativeBalance ? 'bg-red-500/10 text-red-300' : 'bg-[var(--accent-primary)]/10 text-[var(--accent-primary)]'}`}>
             <Wallet size={16} />
           </div>
-          <p className={`text-lg font-bold ${isNegativeBalance ? 'text-red-300' : 'gold-text-gradient'}`}>
+          <p className={`text-lg font-bold ${isNegativeBalance ? 'text-red-300' : 'accent-text-gradient'}`}>
             ${balance.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
           </p>
           <p className="text-[10px] text-[var(--text-secondary)]">{isNegativeBalance ? 'Required balance' : t('balance')}</p>
@@ -259,7 +259,7 @@ export default function ProfilePage() {
             icon: UserIcon,
             label: t('editProfile'),
             path: '/edit-profile',
-            color: 'var(--accent-gold)',
+            color: 'var(--accent-primary)',
           },
           {
             icon: Shield,
@@ -282,20 +282,20 @@ export default function ProfilePage() {
             icon: Award,
             label: t('certificate'),
             path: '/certificate',
-            color: 'var(--accent-gold)',
+            color: 'var(--accent-primary)',
           },
           {
             icon: Users,
             label: 'Team',
             value: `${teamCount}`,
             path: '/team',
-            color: 'var(--accent-gold)',
+            color: 'var(--accent-primary)',
           },
           {
             icon: Receipt,
             label: t('referralCode'),
             value: copiedReferral ? 'Copied' : user?.referralCode || 'N/A',
-            color: 'var(--accent-gold)',
+            color: 'var(--accent-primary)',
             action: copyReferralCode,
             trailingIcon: Copy,
           },
@@ -309,7 +309,7 @@ export default function ProfilePage() {
             icon: FileText,
             label: t('revenueRules'),
             path: '/revenue-rules',
-            color: 'var(--accent-gold)',
+            color: 'var(--accent-primary)',
           },
         ].map((item, i) => (
           <button
@@ -332,7 +332,7 @@ export default function ProfilePage() {
             )}
 
             {item.path && <ChevronRight size={16} className="text-[var(--text-muted)]" />}
-            {item.trailingIcon && <item.trailingIcon size={16} className="text-[var(--accent-gold)]" />}
+            {item.trailingIcon && <item.trailingIcon size={16} className="text-[var(--accent-primary)]" />}
           </button>
         ))}
       </motion.div>

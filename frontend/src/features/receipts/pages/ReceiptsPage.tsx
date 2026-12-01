@@ -21,7 +21,7 @@ export function ReceiptsPage() {
   const activeUrl = useMemo(() => mode === 'platform' ? buildPlatformCaptureUrl() : buildReceiptLabUrl(), [frameKey, mode]);
 
   return (
-    <div className="min-h-screen bg-[#08060d] text-white">
+    <div className="min-h-screen bg-[#141114] text-white">
       <div className="mx-auto flex min-h-screen max-w-7xl flex-col px-4 py-4 md:px-6">
         <header className="mb-4 flex flex-col gap-3 rounded-3xl border border-white/10 bg-white/[0.04] p-4 md:flex-row md:items-center md:justify-between">
           <div className="flex items-start gap-3">
@@ -69,12 +69,12 @@ export function ReceiptsPage() {
           </a>
         </div>
 
-        <section className="relative flex-1 overflow-hidden rounded-3xl border border-white/10 bg-[#111018] shadow-2xl">
+        <section className="relative flex-1 overflow-hidden rounded-3xl border border-white/10 bg-[#1c181b] shadow-2xl">
           <iframe
             key={`platform-${frameKey}`}
             src={activeUrl}
             title="Hallam Station platform captures"
-            className="h-[calc(100vh-190px)] min-h-[520px] w-full border-0 bg-[#0B1120]"
+            className="h-[calc(100vh-190px)] min-h-[520px] w-full border-0 bg-[#161215]"
             allow="clipboard-read; clipboard-write; fullscreen"
           />
         </section>

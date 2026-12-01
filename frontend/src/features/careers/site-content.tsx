@@ -4,18 +4,18 @@ import { useTranslation } from '@/hooks/useTranslation';
 
 // One catalogue supplies the public defaults, editor labels and both languages.
 export const siteFields = [
-  ['Accueil', 'homeEyebrow', 'Sur-titre', 'HALLAM · AUTOMOTIVE & PEOPLE', 'HALLAM · AUTOMOBILE & TALENTS'],
-  ['Accueil', 'homeTitle', 'Titre principal', 'Automotive ambition.', 'L’automobile avance.'],
+  ['Accueil', 'homeEyebrow', 'Sur-titre', 'HALLAM · DATA & PEOPLE', 'HALLAM · DONNEES & TALENTS'],
+  ['Accueil', 'homeTitle', 'Titre principal', 'Product ambition.', 'Le produit avance.'],
   ['Accueil', 'homeAccent', 'Titre en italique', 'Powered by people.', 'Avec les bonnes personnes.'],
-  ['Accueil', 'homeBody', 'Introduction', 'Hallam Station brings together people with an interest in automotive promotion. Explore our activity, discover the roles on offer and find your way to contribute.', 'Hallam Station réunit des talents autour de la promotion automobile. Découvrez notre activité, les missions proposées et la manière dont vous pouvez y contribuer.'],
+  ['Accueil', 'homeBody', 'Introduction', 'Hallam Station brings together people with an interest in product data promotion. Explore our activity, discover the roles on offer and find your way to contribute.', 'Hallam Station réunit des talents autour de la promotion automobile. Découvrez notre activité, les missions proposées et la manière dont vous pouvez y contribuer.'],
   ['Accueil', 'homeButton', 'Bouton vers les offres', 'Explore careers', 'Découvrir les offres'],
   ['Accueil', 'homeSecondary', 'Bouton vers la plateforme', 'Access the platform', 'Accéder à la plateforme'],
   ['Accueil', 'homeImage', 'Image — URL HTTPS ou /images/', '/images/login-showroom.jpg', '/images/login-showroom.jpg'],
   ['Activité', 'aboutEyebrow', 'Sur-titre', 'WHAT WE DO', 'NOTRE ACTIVITÉ'],
-  ['Activité', 'aboutTitle', 'Titre', 'Bring clarity to automotive promotion.', 'Donner du sens à la promotion automobile.'],
-  ['Activité', 'aboutBody', 'Présentation', 'Behind a vehicle is a story worth presenting clearly. Hallam Station focuses on organised promotional activity, accurate information and professional communication around vehicles and dealerships.', 'Derrière un véhicule, il y a des informations à rendre claires et une présentation à soigner. Hallam Station s’intéresse à la visibilité des véhicules, à l’organisation des activités de promotion et à la qualité des échanges autour des concessions.'],
+  ['Activité', 'aboutTitle', 'Titre', 'Bring clarity to product data promotion.', 'Donner du sens à la promotion des données produit.'],
+  ['Activité', 'aboutBody', 'Présentation', 'Behind a product is a story worth presenting clearly. Hallam Station focuses on organised promotional activity, accurate information and professional communication around vehicles and dealerships.', 'Derrière un véhicule, il y a des informations à rendre claires et une présentation à soigner. Hallam Station s’intéresse à la visibilité des véhicules, à l’organisation des activités de promotion et à la qualité des échanges autour des concessions.'],
   ['Activité', 'aboutDetail', 'Complément', 'Our public website introduces our activity and recruitment opportunities. Our platform gives registered users access to their workspace.', 'Notre site public présente notre activité et nos opportunités de recrutement. La plateforme permet aux utilisateurs inscrits d’accéder à leur espace de travail.'],
-  ['Activité', 'valueOneTitle', 'Pilier 1 — titre', 'Understand the vehicle.', 'Comprendre le véhicule.'],
+  ['Activité', 'valueOneTitle', 'Pilier 1 — titre', 'Understand the product.', 'Comprendre le produit.'],
   ['Activité', 'valueOneBody', 'Pilier 1 — texte', 'Read the brief, check the information provided and pay attention to the details that make a presentation useful.', 'Lire les instructions, examiner les informations disponibles et prêter attention aux détails qui rendent une présentation utile.'],
   ['Activité', 'valueTwoTitle', 'Pilier 2 — titre', 'Communicate with care.', 'Communiquer avec soin.'],
   ['Activité', 'valueTwoBody', 'Pilier 2 — texte', 'Use clear language, follow the agreed guidelines and build professional exchanges around the task.', 'Employer un langage clair, suivre les consignes convenues et entretenir des échanges professionnels autour de la mission.'],
@@ -24,7 +24,7 @@ export const siteFields = [
   ['Entreprise', 'companyEyebrow', 'Sur-titre', 'A CLEARER CONNECTION', 'FAISONS CONNAISSANCE'],
   ['Entreprise', 'companyTitle', 'Titre', 'Start with a conversation.', 'Tout commence par un échange.'],
   ['Entreprise', 'companyBody', 'Texte', 'Want to understand a role or discuss your experience? Contact our recruitment team with the title of the opportunity that interests you. For an application, use the dedicated form so your information stays attached to the right role.', 'Vous souhaitez comprendre un poste ou présenter votre expérience ? Contactez notre équipe de recrutement en indiquant l’offre qui vous intéresse. Pour candidater, utilisez le formulaire dédié afin que vos informations restent associées au bon poste.'],
-  ['Entreprise', 'companySignature', 'Signature', 'Automotive promotion. Professional communication. People who care.', 'Promotion automobile. Communication professionnelle. Talents engagés.'],
+  ['Entreprise', 'companySignature', 'Signature', 'Product data promotion. Professional communication. People who care.', 'Promotion de donnees produit. Communication professionnelle. Talents engagés.'],
   ['Carrières', 'careersEyebrow', 'Sur-titre', 'CAREERS AT HALLAM', 'CARRIÈRES CHEZ HALLAM'],
   ['Carrières', 'careersTitle', 'Titre principal', 'Your next chapter.', 'Votre prochain chapitre.'],
   ['Carrières', 'careersAccent', 'Titre en italique', 'Starts with you.', 'Commence ici.'],
@@ -59,7 +59,7 @@ export const siteFields = [
   ['FAQ', 'faqFourQuestion', 'Question 4', 'How can I follow up?', 'Comment suivre ma candidature ?'],
   ['FAQ', 'faqFourAnswer', 'Réponse 4', 'Keep the private reference displayed after submission. Use the application status link on the confirmation page, or email hr@hallam.services with that reference. Keep it confidential.', 'Conservez la référence personnelle affichée après l’envoi. Utilisez le lien de suivi de la page de confirmation ou écrivez à hr@hallam.services avec cette référence. Gardez-la confidentielle.'],
   ['À propos', 'aboutCompanyTitle', 'Titre de la présentation', 'About Hallam Station.', 'À propos de Hallam Station.'],
-  ['À propos', 'aboutCompanyBody', 'Présentation de votre entreprise', 'Hallam Station is a workspace focused on automotive promotion and professional communication. Our website presents our activity and recruitment opportunities.', 'Hallam Station est un espace de travail consacré à la promotion automobile et à la communication professionnelle. Notre site présente notre activité et nos opportunités de recrutement.'],
+  ['À propos', 'aboutCompanyBody', 'Présentation de votre entreprise', 'Hallam Station is a workspace focused on product data promotion and professional communication. Our website presents our activity and recruitment opportunities.', 'Hallam Station est un espace de travail consacré à la promotion automobile et à la communication professionnelle. Notre site présente notre activité et nos opportunités de recrutement.'],
   ['Contact et adresse', 'contactEmail', 'Email public (les candidatures restent envoyées aux RH)', 'hr@hallam.services', 'hr@hallam.services'],
   ['Contact et adresse', 'contactAddress', 'Adresse postale — facultative', '12 East Clifford Place, Bronx, NY 10453, United States\n5th floor, office 10', '12 East Clifford Place, Bronx, NY 10453, États-Unis\n5e étage, bureau 10'],
   ['Contact et adresse', 'contactPhone', 'Téléphone public — facultatif', '', ''],
@@ -71,7 +71,7 @@ export const siteFields = [
   ['Pied de page', 'footerEyebrow', 'Sur-titre', 'THE NEXT CHAPTER STARTS WITH YOU', 'LE PROCHAIN CHAPITRE COMMENCE AVEC VOUS'],
   ['Pied de page', 'footerTitle', 'Invitation', 'Let’s move', 'Avançons'],
   ['Pied de page', 'footerAccent', 'Invitation en italique', 'forward.', 'ensemble.'],
-  ['Pied de page', 'footerBody', 'Signature', 'Automotive promotion. Human connections.', 'Promotion automobile. Relations humaines.'],
+  ['Pied de page', 'footerBody', 'Signature', 'Product data promotion. Human connections.', 'Promotion de donnees produit. Relations humaines.'],
 ] as const;
 export type SiteKey = typeof siteFields[number][1];
 export type SiteContent = { en: Record<string, string>; fr: Record<string, string> };

@@ -103,12 +103,12 @@ export function AdminWalletsDisplay({ type, onSelect }: { type: string; onSelect
         Select {type === 'crypto' ? 'Asset / Network' : type === 'bank' ? 'Bank Account' : 'Mobile Account'} *
       </label>
       {wallets.map(w => (
-        <div key={w.id} className={`p-3 rounded-xl border transition-all ${selectedId === w.id ? 'border-[var(--accent-gold)] bg-[var(--accent-gold)]/5' : 'border-white/[0.03] bg-white/[0.02]'}`}>
+        <div key={w.id} className={`p-3 rounded-xl border transition-all ${selectedId === w.id ? 'border-[var(--accent-primary)] bg-[var(--accent-primary)]/5' : 'border-white/[0.03] bg-white/[0.02]'}`}>
           <div className="flex items-center justify-between mb-1">
             <span className="text-xs font-bold">{w.label || 'Unnamed'}</span>
             <button
               onClick={() => { setSelectedId(w.id); onSelect?.(w); }}
-              className={`text-[10px] px-2 py-0.5 rounded-full font-medium ${selectedId === w.id ? 'bg-[var(--accent-gold)] text-black' : 'bg-white/5 text-[var(--text-muted)] hover:text-white'}`}
+              className={`text-[10px] px-2 py-0.5 rounded-full font-medium ${selectedId === w.id ? 'bg-[var(--accent-primary)] text-black' : 'bg-white/5 text-[var(--text-muted)] hover:text-white'}`}
             >
               {selectedId === w.id ? 'Selected' : 'Select'}
             </button>
@@ -118,9 +118,9 @@ export function AdminWalletsDisplay({ type, onSelect }: { type: string; onSelect
               <div className="flex items-center gap-2 text-[10px] text-[var(--text-muted)] mb-1">
                 <span>{w.coin}</span><span>|</span><span>{w.network}</span>
               </div>
-              <div className="flex items-center gap-2 bg-[#161618] rounded-lg p-1.5">
+              <div className="flex items-center gap-2 bg-[#221d21] rounded-lg p-1.5">
                 <code className="flex-1 text-[10px] font-mono text-[var(--text-muted)] truncate">{w.address}</code>
-                <button onClick={() => copyToClipboard(w.address)} className="p-1 rounded bg-[var(--accent-gold)]/10 text-[var(--accent-gold)] hover:bg-[var(--accent-gold)]/20 transition-colors" title="Copy">
+                <button onClick={() => copyToClipboard(w.address)} className="p-1 rounded bg-[var(--accent-primary)]/10 text-[var(--accent-primary)] hover:bg-[var(--accent-primary)]/20 transition-colors" title="Copy">
                   <Copy size={12} />
                 </button>
               </div>
@@ -131,7 +131,7 @@ export function AdminWalletsDisplay({ type, onSelect }: { type: string; onSelect
               <div>Operator: <span className="text-white">{w.operator || w.bankName || '-'}</span></div>
               <div className="flex items-center gap-2">
                 Number: <span className="text-white">{w.phoneNumber || w.accountNumber || '-'}</span>
-                <button onClick={() => copyToClipboard(w.phoneNumber || w.accountNumber || '')} className="p-0.5 rounded bg-[var(--accent-gold)]/10 text-[var(--accent-gold)]"><Copy size={10} /></button>
+                <button onClick={() => copyToClipboard(w.phoneNumber || w.accountNumber || '')} className="p-0.5 rounded bg-[var(--accent-primary)]/10 text-[var(--accent-primary)]"><Copy size={10} /></button>
               </div>
               <div>Name: <span className="text-white">{w.accountName || '-'}</span></div>
               <div>Country: <span className="text-white">{w.country || '-'}</span></div>
@@ -142,12 +142,12 @@ export function AdminWalletsDisplay({ type, onSelect }: { type: string; onSelect
               <div>Bank: <span className="text-white">{w.bank || w.bankName || '-'}</span></div>
               <div className="flex items-center gap-2">
                 Account: <span className="text-white">{w.accountNumber || '-'}</span>
-                <button onClick={() => copyToClipboard(w.accountNumber || '')} className="p-0.5 rounded bg-[var(--accent-gold)]/10 text-[var(--accent-gold)]"><Copy size={10} /></button>
+                <button onClick={() => copyToClipboard(w.accountNumber || '')} className="p-0.5 rounded bg-[var(--accent-primary)]/10 text-[var(--accent-primary)]"><Copy size={10} /></button>
               </div>
               {(w.iban || w.swiftCode) && (
                 <div className="flex items-center gap-2">
                   {w.iban ? 'IBAN' : 'SWIFT'}: <span className="text-white">{w.iban || w.swiftCode}</span>
-                  <button onClick={() => copyToClipboard(w.iban || w.swiftCode || '')} className="p-0.5 rounded bg-[var(--accent-gold)]/10 text-[var(--accent-gold)]"><Copy size={10} /></button>
+                  <button onClick={() => copyToClipboard(w.iban || w.swiftCode || '')} className="p-0.5 rounded bg-[var(--accent-primary)]/10 text-[var(--accent-primary)]"><Copy size={10} /></button>
                 </div>
               )}
               <div>Holder: <span className="text-white">{w.accountName || '-'}</span></div>

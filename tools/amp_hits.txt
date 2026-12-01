@@ -1,0 +1,83 @@
+﻿   65 | Car,
+  863 | const [activeTab, setActiveTab] = useState<'info' | 'finance' | 'team' | 'vehicle' | 'notify'>('info');
+  913 | category: 'Car',
+ 1111 | setAssignedOrderError(error instanceof Error ? error.message : 'Unable to load assigned vehicle campaigns');
+ 1637 | if (activeTab !== 'vehicle') return;
+ 1685 | .filter(car => assignedCatalogVipFilter === 'all' || Number(car.demand.vipRequired || 0) === Number(assignedCatalogVipFilter))
+ 1687 | .filter(car => {
+ 1695 | car.demand.title,
+ 1697 | car.demand.category,
+ 1699 | car.demand.country,
+ 1701 | car.demand.clientName,
+ 1703 | car.supplyOffers?.[0]?.supplierName,
+ 1713 | .map(car => {
+ 1715 | const marketPrice = Number(car.demand.pricePerLot) || 0;
+ 1723 | id: car.id,
+ 1725 | title: car.demand.title.replace(/\s*—\s*Order #\d+$/i, ''),
+ 1727 | category: car.demand.category,
+ 1729 | image: car.demand.image || '',
+ 1731 | sourceUrl: car.demand.sourceUrl || car.demand.companyRefs?.website || '',
+ 1741 | vipRequired: Number(car.demand.vipRequired || 0),
+ 1767 | category: candidate.category || 'Car',
+ 1799 | setAssignedOrderError('Car title is required.');
+ 1807 | setAssignedOrderError('Car order price must be greater than zero.');
+ 1833 | category: 'Car',
+ 1853 | setAssignedOrderError(error instanceof Error ? error.message : 'Car order assignment failed.');
+ 1863 | if (!confirm('Cancel this assigned vehicle campaign?')) return;
+ 2023 | { id: 'vehicle', label: 'ðŸš˜ Orders' },
+ 2273 | {activeTab === 'vehicle' && (
+ 2283 | <h4 className="text-sm font-bold flex items-center gap-2"><Car size={16} className="text-[var(--accent-primary)]" /> Assign Priority Listing</h4>
+ 2373 | placeholder="Search vehicles from Campaign Catalog..."
+ 2431 | No catalog car matches this filter.
+ 2445 | <label className="text-[10px] text-[var(--text-muted)] mb-1 block">Car title *</label>
+ 2477 | <label className="text-[10px] text-[var(--text-muted)] mb-1 block">Car ID</label>
+ 2517 | <p className="py-4 text-center text-xs text-[var(--text-muted)]">No assigned vehicle campaigns yet.</p>
+ 3501 | const handleDeleteCar = (car: TradeOpportunity) => {
+ 3503 | if (!confirm('Remove this car from the active promoter catalog? Existing completed records remain unchanged.')) return;
+ 3509 | if (car.id.startsWith('admin-')) {
+ 3511 | vehicleCatalog = deleteAdminProductRecord(car.id.replace(/^admin-/, '').replace(/-lot-\d+.*$/, ''));
+ 3515 | hiddenVehicleIds = hideProductRecord(car.id);
+ 3547 | .filter(car => {
+ 3553 | return [car.demand.title, car.demand.category, car.demand.country, car.demand.clientName]
+ 3575 | <p className="text-xs text-[var(--text-muted)]">Manage the live car catalog used by user order sequences and dashboard inventory.</p>
+ 3583 | <Plus size={13} className="mr-1 inline" /> Add Car
+ 3587 | <span data-version={catalogVersion} className="rounded-full bg-[var(--accent-primary)]/10 px-3 py-1 text-xs font-bold text-[var(--accent-primary)]">{catalogCars.leng
+ 3599 | placeholder="Search catalog by car, category, country, or source..."
+ 3615 | <Car size={18} className="mt-0.5 text-blue-400" />
+ 3619 | <p className="text-sm font-bold text-blue-300">Current model: ordered car sequences</p>
+ 3641 | <h3 className="text-sm font-bold">Live Car Catalog</h3>
+ 3643 | <p className="text-[10px] text-[var(--text-muted)]">Visible dealer inventory pool used by My Promoter Reviews and assignment tools.</p>
+ 3653 | {filteredCars.map(car => (
+ 3655 | <div key={car.id} className="overflow-hidden rounded-xl border border-white/[0.06] bg-[#1c181b]">
+ 3659 | <img src={car.demand.image || '/images/login-showroom.jpg'} alt={car.demand.title} className="h-full w-full object-cover" onError={e => { (e.target as HTMLImageEleme
+ 3665 | <p className="line-clamp-2 text-xs font-bold text-white">{car.demand.title}</p>
+ 3667 | <p className="mt-1 text-[10px] text-[var(--text-muted)]">{car.demand.category} | VIP{car.demand.vipRequired}</p>
+ 3669 | <p className="mt-1 text-[10px] font-bold text-[var(--accent-primary)]">${Number(car.demand.pricePerLot || 0).toLocaleString()}</p>
+ 3673 | <button onClick={() => setEditingCar(car)} className="rounded-lg bg-blue-500/10 px-2 py-1.5 text-[10px] font-bold text-blue-300 hover:bg-blue-500/15">Edit</button>
+ 3675 | <button onClick={() => toggleDashboardCar(car.id)} className={`rounded-lg px-2 py-1.5 text-[10px] font-bold ${dashboardVehicleIds.includes(car.id) ? 'bg-green-500/15
+ 3681 | <button onClick={() => handleDeleteCar(car)} className={`rounded-lg px-2 py-1.5 text-[10px] font-bold ${car.id.startsWith('admin-') ? 'bg-red-500/10 text-red-300 hov
+ 3701 | car={Object.keys(editingCar).length ? editingCar : null}
+ 3719 | function carRecordFromTrade(car: TradeOpportunity | null): AdminProductRecord {
+ 3721 | const title = car?.demand?.title || '';
+ 3735 | const rawId = car?.id?.replace(/^admin-/, '').replace(/-lot-\d+.*$/, '') || '';
+ 3737 | const rawDealership = String(car?.demand?.companyRefs?.businessReg || '').trim();
+ 3739 | const dealership = rawDealership && !/official|verified|source/i.test(rawDealership)
+ 3757 | category: car?.demand?.category || 'Luxury Car',
+ 3759 | country: car?.demand?.country || '',
+ 3761 | basePrice: Number(car?.supplyOffers?.[0]?.pricePerLot || car?.demand?.pricePerLot || 0),
+ 3763 | vipRequired: Number(car?.demand?.vipRequired || 0),
+ 3765 | image: car?.demand?.image || '/images/login-showroom.jpg',
+ 3767 | sourceUrl: car?.demand?.sourceUrl || car?.demand?.companyRefs?.website || '',
+ 3769 | sourceLabel: car?.supplyOffers?.[0]?.supplierName || car?.demand?.companyRefs?.businessReg || 'Verified source',
+ 3771 | dealership,
+ 3779 | function CarCatalogEditModal({ car, onSave, onClose }: { car: TradeOpportunity | null; onSave: (record: AdminProductRecord) => void; onClose: () => void }) {
+ 3781 | const initial = carRecordFromTrade(car);
+ 3797 | category: initial.category || 'Luxury Car',
+ 3809 | dealership: initial.dealership || 'Non défini',
+ 3919 | <h3 className="text-base font-black">{car ? 'Edit Car' : 'Add Car'}</h3>
+ 3921 | <p className="text-[10px] text-[var(--text-muted)]">Saved cars are used by dashboard, assignment tools, and user order distribution.</p>
+ 3945 | <div className="sm:col-span-2"><label className="mb-1 block text-[10px] text-[var(--text-muted)]">Dealership</label><input value={form.dealership || ''} onChange={e 
+ 3953 | <label className="mb-1 block text-[10px] text-[var(--text-muted)]">Car image *</label>
+ 3959 | <img src={form.image || '/images/login-showroom.jpg'} alt="Car preview" className="h-full w-full object-cover" onError={e => { (e.target as HTMLImageElement).src = '
+ 3977 | <p className="text-[10px] text-[var(--text-muted)]">Upload the car photo here. The system stores it with this catalog entry; no image path is required.</p>
+ 3991 | <button onClick={submit} className="flex-1 rounded-xl bg-[var(--accent-primary)] px-4 py-3 text-xs font-black text-black hover:opacity-90">Save Car</button>

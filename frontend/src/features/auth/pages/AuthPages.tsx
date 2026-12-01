@@ -7,7 +7,7 @@ import {
   AlertTriangle, CheckCircle, ChevronRight, Crown, DollarSign, Eye, EyeOff, Globe, Headphones, Lock, Mail,
   Shield, Smartphone, User as UserIcon, Wallet, Zap,
 } from 'lucide-react';
-import { getVehicleCatalog } from '@/data/vehicle-catalog';
+import { getProductCatalog } from '@/data/product-lot-catalog';
 import { api } from '@/lib/api';
 import { validatePassword } from '@/data/store';
 import { useApp } from '@/hooks/useApp';
@@ -94,7 +94,7 @@ export function FloatingParticles({ count }: { count: number }) {
       {particles.map((p, i) => (
         <motion.div
           key={i}
-          className="absolute w-1 h-1 bg-[var(--accent-gold)] rounded-full"
+          className="absolute w-1 h-1 bg-[var(--accent-primary)] rounded-full"
           style={{ left: p.left, top: p.top }}
           animate={{ y: [0, -30, 0], opacity: [0.2, 0.8, 0.2] }}
           transition={{ duration: p.duration, repeat: Infinity, delay: p.delay }}
@@ -111,7 +111,7 @@ export function SecurityTicker() {
   const { t } = useTranslation();
   const text = t('authSecurityTicker');
   return (
-    <div className="bg-[#4d176f] border-b border-white/10 py-1.5 overflow-hidden whitespace-nowrap">
+    <div className="bg-[#10346f] border-b border-white/10 py-1.5 overflow-hidden whitespace-nowrap">
       <div className="animate-ticker inline-flex">
         <span className="text-[11px] text-white/80 px-4">{text}</span>
         <span className="text-[11px] text-white/80 px-4">{text}</span>
@@ -129,10 +129,10 @@ export function LandingPage() {
   const navigate = useNavigate();
   const { t } = useTranslation();
 
-  const featuredCars = getVehicleCatalog()
-    .filter(car => car.demand.vipRequired >= 3 || /Bentley|Rolls-Royce|Ferrari|Lamborghini|McLaren|Porsche|Mercedes/i.test(car.demand.title))
-    .filter((car, index, items) => {
-      const modelKey = car.demand.title.replace(/\s+Lot\s+\d+$/i, '').replace(/^\d+\s+/, '');
+  const featuredCars = getProductCatalog()
+    .filter(product => product.demand.vipRequired >= 2 || ['WATCHES', 'JEWELRIES'].includes(String(product.demand.category || '').toUpperCase()))
+    .filter((product, index, items) => {
+      const modelKey = product.demand.title.replace(/\s+DrivePoint\s+\d+$/i, '').replace(/^\d+\s+/, '');
       return items.findIndex(item => item.demand.title.replace(/\s+Lot\s+\d+$/i, '').replace(/^\d+\s+/, '') === modelKey) === index;
     })
     .slice(0, 4);
@@ -159,11 +159,11 @@ export function LandingPage() {
         <div className="absolute inset-0">
           <img
             src={LANDING_HERO_IMAGE}
-            alt="Luxury digital car dealer showroom with a tech executive presenting a futuristic vehicle"
+            alt="Hallam Station partner workspace with a merchant product catalogue"
             className="w-full h-full object-cover opacity-75"
             onError={e => { (e.target as HTMLImageElement).src = LANDING_HERO_FALLBACK_IMAGE; }}
           />
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(168,93,224,0.18),transparent_32%),linear-gradient(180deg,rgba(16,7,25,0.32)_0%,rgba(15,7,24,0.68)_48%,var(--bg-primary)_100%)]" />
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(0, 102, 255, 0.18),transparent_32%),linear-gradient(180deg,rgba(35, 30, 34, 0.32)_0%,rgba(35, 30, 34, 0.68)_48%,var(--bg-primary)_100%)]" />
         </div>
 
         {/* Floating particles */}
@@ -180,8 +180,8 @@ export function LandingPage() {
             transition={{ duration: 0.6 }}
             className="flex items-center justify-center gap-3 mb-6"
           >
-            <img src="/images/hallam-logo.svg" alt="Hallam" className="h-12 w-auto drop-shadow-[0_0_28px_rgba(228,196,103,0.45)]" />
-            <span className="text-4xl font-black tracking-tight gold-text-gradient">Hallam</span>
+            <img src="/images/hallam-logo.svg" alt="Hallam" className="h-12 w-auto drop-shadow-[0_0_28px_rgba(255, 215, 0, 0.45)]" />
+            <span className="text-4xl font-black tracking-tight accent-text-gradient">Hallam</span>
           </motion.div>
 
           <motion.h1
@@ -191,7 +191,7 @@ export function LandingPage() {
             className="text-5xl md:text-7xl font-black text-white mb-5 leading-[0.9] tracking-tight"
           >
             {t('authHeroLine1')}
-            <span className="block gold-text-gradient">{t('authHeroLine2')}</span>
+            <span className="block accent-text-gradient">{t('authHeroLine2')}</span>
           </motion.h1>
 
           <motion.p
@@ -207,14 +207,14 @@ export function LandingPage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.3 }}
-            className="glass-card glass-card--gold p-4 mb-8 inline-flex items-center gap-4"
+            className="glass-card glass-card--accent p-4 mb-8 inline-flex items-center gap-4"
           >
             <div className="w-10 h-10 rounded-full bg-[var(--success-green)]/20 flex items-center justify-center">
               <DollarSign size={18} className="text-[var(--success-green)]" />
             </div>
             <div className="text-left">
               <p className="text-sm text-[var(--text-secondary)]">{t('authDealerVisibilityVolume')}</p>
-              <p className="text-xl font-bold gold-text-gradient">$75.5M+</p>
+              <p className="text-xl font-bold accent-text-gradient">$75.5M+</p>
             </div>
           </motion.div>
 
@@ -246,7 +246,7 @@ export function LandingPage() {
               transition={{ delay: i * 0.1 }}
               className="glass-card p-4 text-center"
             >
-              <p className="text-2xl font-bold gold-text-gradient">{stat.value}</p>
+              <p className="text-2xl font-bold accent-text-gradient">{stat.value}</p>
               <p className="text-xs text-[var(--text-secondary)] mt-1">{stat.label}</p>
             </motion.div>
           ))}
@@ -261,7 +261,7 @@ export function LandingPage() {
           viewport={{ once: true }}
           className="text-lg font-bold text-center mb-4"
         >
-          {t('authPremiumPrefix')} <span className="gold-text-gradient">{t('authDealerReputation')}</span> {t('authPreviewSuffix')}
+          {t('authPremiumPrefix')} <span className="accent-text-gradient">{t('authDealerReputation')}</span> {t('authPreviewSuffix')}
         </motion.h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {/* Video */}
@@ -272,11 +272,11 @@ export function LandingPage() {
             className="glass-card overflow-hidden"
           >
             <div className="relative aspect-[9/16] max-h-[400px] bg-gradient-to-b from-[var(--bg-secondary)] to-black overflow-hidden">
-              <img src={PREVIEW_SHOWROOM_IMAGE} alt="Hallam Station car desk preview" className="w-full h-full object-cover opacity-80" onError={e => { (e.target as HTMLImageElement).src = '/images/login-showroom.jpg'; }} />
+              <img src={PREVIEW_SHOWROOM_IMAGE} alt="Hallam Station partner desk preview" className="w-full h-full object-cover opacity-80" onError={e => { (e.target as HTMLImageElement).src = '/images/login-showroom.jpg'; }} />
               <div className="absolute inset-0 flex items-center justify-center">
                 <div className="text-center">
-                  <div className="w-16 h-16 rounded-full bg-[var(--accent-gold)]/20 flex items-center justify-center mx-auto mb-3 animate-pulse-glow">
-                    <Zap size={28} className="text-[var(--accent-gold)]" />
+                  <div className="w-16 h-16 rounded-full bg-[var(--accent-primary)]/20 flex items-center justify-center mx-auto mb-3 animate-pulse-glow">
+                    <Zap size={28} className="text-[var(--accent-primary)]" />
                   </div>
                   <p className="text-sm font-semibold">{t('authDealerWorkflowPreview')}</p>
                   <p className="text-xs text-[var(--text-secondary)] mt-1">{t('authStructuredRatingActivity')}</p>
@@ -294,7 +294,7 @@ export function LandingPage() {
           >
             <div className="flex items-center justify-between mb-3">
               <h3 className="font-bold text-sm">{t('authFeaturedCampaigns')}</h3>
-              <button onClick={() => navigate('/register')} className="text-[10px] text-[var(--accent-gold)] hover:underline">
+              <button onClick={() => navigate('/register')} className="text-[10px] text-[var(--accent-primary)] hover:underline">
                 {t('authViewAll')}
               </button>
             </div>
@@ -311,18 +311,18 @@ export function LandingPage() {
                 >
                   <img src={trade.demand.image || '/images/login-showroom.jpg'} alt={trade.demand.title} className="w-14 h-14 rounded-lg object-cover flex-shrink-0" onError={e => { (e.target as HTMLImageElement).src = '/images/login-showroom.jpg'; }} />
                   <div className="flex-1 min-w-0">
-                    <h4 className="text-xs font-semibold truncate group-hover:text-[var(--accent-gold)] transition-colors">{trade.demand.title}</h4>
+                    <h4 className="text-xs font-semibold truncate group-hover:text-[var(--accent-primary)] transition-colors">{trade.demand.title}</h4>
                     <div className="flex items-center gap-2 mt-1">
                       <span className="text-[10px] text-[var(--success-green)]">{t('authRatingReady')}</span>
                       <span className="text-[10px] text-[var(--text-muted)]">|</span>
                       <span className="text-[10px] text-[var(--text-muted)]">{trade.demand.category}</span>
                     </div>
                     <div className="flex items-center gap-1 mt-0.5">
-                      <span className="text-[9px] px-1.5 py-0.5 rounded bg-[var(--accent-gold)]/10 text-[var(--accent-gold)]">VIP{trade.demand.vipRequired}+</span>
+                      <span className="text-[9px] px-1.5 py-0.5 rounded bg-[var(--accent-primary)]/10 text-[var(--accent-primary)]">VIP{trade.demand.vipRequired}+</span>
                       <span className="text-[9px] text-[var(--text-muted)]">{t('authOfficialSource')}</span>
                     </div>
                   </div>
-                  <ChevronRight size={14} className="text-[var(--text-muted)] group-hover:text-[var(--accent-gold)] transition-colors flex-shrink-0" />
+                  <ChevronRight size={14} className="text-[var(--text-muted)] group-hover:text-[var(--accent-primary)] transition-colors flex-shrink-0" />
                 </motion.div>
               ))}
             </div>
@@ -341,7 +341,7 @@ export function LandingPage() {
           viewport={{ once: true }}
           className="text-xl font-bold text-center mb-6"
         >
-          {t('authWhyChoosePrefix')} <span className="gold-text-gradient">Hallam Station</span>
+          {t('authWhyChoosePrefix')} <span className="accent-text-gradient">Hallam Station</span>
         </motion.h2>
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {features.map((feat, i) => (
@@ -351,10 +351,10 @@ export function LandingPage() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: i * 0.1 }}
-              className="glass-card p-4 hover:border-[var(--accent-gold)]/30 transition-all cursor-default"
+              className="glass-card p-4 hover:border-[var(--accent-primary)]/30 transition-all cursor-default"
             >
-              <div className="w-10 h-10 rounded-xl bg-[var(--accent-gold)]/10 flex items-center justify-center mb-3">
-                <feat.icon size={20} className="text-[var(--accent-gold)]" />
+              <div className="w-10 h-10 rounded-xl bg-[var(--accent-primary)]/10 flex items-center justify-center mb-3">
+                <feat.icon size={20} className="text-[var(--accent-primary)]" />
               </div>
               <h3 className="text-sm font-semibold mb-1">{feat.title}</h3>
               <p className="text-xs text-[var(--text-secondary)] leading-relaxed">{feat.desc}</p>
@@ -388,7 +388,7 @@ export function LandingPage() {
         <div className="text-center">
           <div className="flex items-center justify-center gap-2 mb-3">
             <img src="/images/hallam-logo.svg" alt="Hallam" className="h-4 w-auto" />
-            <span className="font-bold gold-text-gradient">Hallam</span>
+            <span className="font-bold accent-text-gradient">Hallam</span>
           </div>
           <p className="text-xs text-[var(--text-secondary)]">{t('authFooterTagline')}</p>
           <div className="flex items-center justify-center gap-4 mt-4">
@@ -409,11 +409,11 @@ export function LandingPage() {
 function AuthVisualPanel() {
   const { t } = useTranslation();
   return (
-    <div className="relative hidden min-h-[720px] overflow-hidden rounded-[28px] border border-[var(--border-gold)] bg-[#120a1c] shadow-[0_30px_90px_rgba(6,2,10,0.58)] lg:block">
+    <div className="relative hidden min-h-[720px] overflow-hidden rounded-[28px] border border-[var(--border-accent)] bg-[#1c181b] shadow-[0_30px_90px_rgba(15, 13, 14, 0.58)] lg:block">
       <img src={AUTH_SHOWROOM_IMAGE} alt="Luxury Hallam Station showroom" className="absolute inset-0 h-full w-full object-cover opacity-80" onError={e => { (e.target as HTMLImageElement).src = '/images/login-showroom.jpg'; }} />
-      <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,0.12)_0%,rgba(0,0,0,0.78)_100%)]" />
+      <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(15, 13, 14, 0.12)_0%,rgba(15, 13, 14, 0.78)_100%)]" />
       <div className="absolute inset-x-6 bottom-6 rounded-[28px] border border-white/10 bg-black/45 p-6 backdrop-blur-xl">
-        <p className="text-[11px] font-black uppercase tracking-[0.28em] text-[var(--gold-300)]">{t('dashVisibilityCenter')}</p>
+        <p className="text-[11px] font-black uppercase tracking-[0.28em] text-[var(--accent-cyan)]">{t('dashVisibilityCenter')}</p>
         <h2 className="mt-2 text-4xl font-black leading-none text-white">{t('authVisualPanelTitle')}</h2>
         <p className="mt-3 text-sm leading-relaxed text-white/70">{t('authVisualPanelDesc')}</p>
       </div>
@@ -427,8 +427,8 @@ function AuthFrame({ children, compact = false }: { children: React.ReactNode; c
       <SecurityTicker />
       <div className="relative min-h-[calc(100vh-34px)] px-5 py-6 md:px-8 lg:px-10">
         <img src={AUTH_SHOWROOM_IMAGE} alt="" className="absolute inset-0 h-full w-full object-cover opacity-25 lg:hidden" onError={e => { (e.target as HTMLImageElement).style.display = 'none'; }} />
-        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(5,6,8,0.58),rgba(5,6,8,0.94))] lg:hidden" />
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_10%,rgba(168,93,224,0.2),transparent_32%),radial-gradient(circle_at_90%_10%,rgba(71,199,196,0.1),transparent_28%)]" />
+        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(15, 13, 14, 0.58),rgba(15, 13, 14, 0.94))] lg:hidden" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_10%,rgba(0, 102, 255, 0.2),transparent_32%),radial-gradient(circle_at_90%_10%,rgba(0, 245, 190, 0.1),transparent_28%)]" />
         <div className="relative z-10 mb-4 flex justify-end">
           <LanguageSwitcher />
         </div>
@@ -437,7 +437,7 @@ function AuthFrame({ children, compact = false }: { children: React.ReactNode; c
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
-            className={`mx-auto w-full max-w-md rounded-[26px] border border-[#d9b7ef]/15 bg-[linear-gradient(145deg,rgba(39,23,57,0.96),rgba(17,9,26,0.99))] ${compact ? 'p-5 md:p-6' : 'p-6 md:p-8'} shadow-[0_28px_90px_rgba(6,2,10,0.5),inset_0_1px_0_rgba(255,255,255,0.055)]`}
+            className={`mx-auto w-full max-w-md rounded-[26px] border border-[#06daf6]/15 bg-[linear-gradient(145deg,rgba(35, 30, 34, 0.96),rgba(35, 30, 34, 0.99))] ${compact ? 'p-5 md:p-6' : 'p-6 md:p-8'} shadow-[0_28px_90px_rgba(15, 13, 14, 0.5),inset_0_1px_0_rgba(255,255,255,0.055)]`}
           >
             {children}
           </motion.div>
@@ -473,9 +473,9 @@ export function LoginPage() {
   return (
     <AuthFrame>
           <div className="text-center mb-8">
-            <img src="/images/hallam-logo.svg" alt="Hallam" className="h-14 w-auto mx-auto mb-5 drop-shadow-[0_0_30px_rgba(228,196,103,0.42)]" />
+            <img src="/images/hallam-logo.svg" alt="Hallam" className="h-14 w-auto mx-auto mb-5 drop-shadow-[0_0_30px_rgba(255, 215, 0, 0.42)]" />
             
-            <p className="text-[10px] font-black uppercase tracking-[0.28em] text-[var(--gold-300)]">{t('authVehiclePromoterAccess')}</p>
+            <p className="text-[10px] font-black uppercase tracking-[0.28em] text-[var(--accent-cyan)]">{t('authVehiclePromoterAccess')}</p>
             <h1 className="mt-2 text-4xl font-black leading-none tracking-tight text-white">{t('authWelcomeBack')}</h1>
               <p className="text-base text-[var(--text-secondary)] mt-3 leading-relaxed">{t('authSignInDesc')}</p>
           </div>
@@ -484,7 +484,7 @@ export function LoginPage() {
             <div>
               <label className="text-[11px] font-bold uppercase tracking-[0.16em] text-[var(--text-secondary)] mb-2 block">{t('authUsernameEmailLabel')}</label>
               <div className="relative">
-                <UserIcon size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-[var(--gold-300)]" />
+                <UserIcon size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-[var(--accent-cyan)]" />
                 <input
                   type="text"
                   autoCapitalize="none"
@@ -500,7 +500,7 @@ export function LoginPage() {
             <div>
               <label className="text-[11px] font-bold uppercase tracking-[0.16em] text-[var(--text-secondary)] mb-2 block">{t('authPasswordLabel')}</label>
               <div className="relative">
-                <Lock size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-[var(--gold-300)]" />
+                <Lock size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-[var(--accent-cyan)]" />
                 <input
                   type={showPassword ? 'text' : 'password'}
                   value={form.password}
@@ -526,7 +526,7 @@ export function LoginPage() {
                     {/suspended/i.test(error) && (
                       <a
                         href="mailto:official@hallam.services?subject=Account%20Suspended%20Support"
-                        className="mt-2 inline-block text-[var(--accent-gold)] hover:underline"
+                        className="mt-2 inline-block text-[var(--accent-primary)] hover:underline"
                       >
                         {t('authContactCustomerService')}
                       </a>
@@ -541,10 +541,10 @@ export function LoginPage() {
             </button>
 
             <div className="flex items-center justify-between text-sm">
-              <button onClick={() => navigate('/forgot')} className="text-[var(--accent-gold)] hover:underline text-xs">
+              <button onClick={() => navigate('/forgot')} className="text-[var(--accent-primary)] hover:underline text-xs">
                 {t('authForgotPassword')}
               </button>
-              <button onClick={() => navigate('/register')} className="text-[var(--accent-gold)] hover:underline text-xs">
+              <button onClick={() => navigate('/register')} className="text-[var(--accent-primary)] hover:underline text-xs">
                 {t('authCreateAccount')}
               </button>
             </div>
@@ -610,8 +610,8 @@ export function ForgotPasswordPage() {
             <LanguageSwitcher />
           </div>
           <div className="text-center mb-6">
-            <img src="/images/hallam-logo.svg" alt="Hallam" className="h-10 w-auto mx-auto mb-3 drop-shadow-[0_0_15px_rgba(200,164,92,0.4)]" />
-            <h1 className="text-2xl font-bold gold-text-gradient">{t('authResetPasswordTitle')}</h1>
+            <img src="/images/hallam-logo.svg" alt="Hallam" className="h-10 w-auto mx-auto mb-3 drop-shadow-[0_0_15px_rgba(201, 162, 39, 0.4)]" />
+            <h1 className="text-2xl font-bold accent-text-gradient">{t('authResetPasswordTitle')}</h1>
             <p className="text-sm text-[var(--text-secondary)] mt-1">{t('authResetPasswordDesc')}</p>
           </div>
 
@@ -639,7 +639,7 @@ export function ForgotPasswordPage() {
                 <input value={form.twoFactorCode} onChange={e => setForm({ ...form, twoFactorCode: e.target.value })} placeholder="123456" className="w-full px-4 py-3 text-sm" />
               </div>
             )}
-            <div className="rounded-xl border border-[var(--accent-gold)]/20 bg-[var(--accent-gold)]/5 p-3">
+            <div className="rounded-xl border border-[var(--accent-primary)]/20 bg-[var(--accent-primary)]/5 p-3">
               <p className="text-[10px] text-[var(--text-secondary)]">{t('authResetSecurityNote')}</p>
             </div>
             {error && <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="text-xs text-red-400 flex items-center gap-1"><AlertTriangle size={12} /> {error}</motion.p>}
@@ -647,7 +647,7 @@ export function ForgotPasswordPage() {
             <button onClick={handleReset} disabled={loading} className="btn-primary w-full mt-2 disabled:opacity-60">
               {loading ? t('authSending') : needsTwoFactor ? t('authResetWith2fa') : t('authSendConfirmationEmail')}
             </button>
-            <button onClick={() => navigate('/login')} className="w-full text-center text-sm text-[var(--text-secondary)] hover:text-[var(--accent-gold)] transition-colors py-2">
+            <button onClick={() => navigate('/login')} className="w-full text-center text-sm text-[var(--text-secondary)] hover:text-[var(--accent-primary)] transition-colors py-2">
               {t('authReturnToLogin')}
             </button>
             <p className="text-center text-[10px] text-[var(--text-muted)]">{t('authCopyright')}</p>
@@ -715,9 +715,9 @@ export function RegisterPage() {
   return (
     <AuthFrame compact>
           <div className="text-center mb-6">
-            <img src="/images/hallam-logo.svg" alt="Hallam" className="h-12 w-auto mx-auto mb-4 drop-shadow-[0_0_30px_rgba(228,196,103,0.42)]" />
+            <img src="/images/hallam-logo.svg" alt="Hallam" className="h-12 w-auto mx-auto mb-4 drop-shadow-[0_0_30px_rgba(255, 215, 0, 0.42)]" />
             
-            <p className="text-[10px] font-black uppercase tracking-[0.24em] text-[var(--gold-300)]">{t('authStartProfile')}</p>
+            <p className="text-[10px] font-black uppercase tracking-[0.24em] text-[var(--accent-cyan)]">{t('authStartProfile')}</p>
             <h1 className="mt-2 text-4xl font-black leading-none tracking-tight text-white">{t('authCreateAccount')}</h1>
             <p className="text-base text-[var(--text-secondary)] mt-3 leading-relaxed">{t('authRegisterDesc')}</p>
           </div>
@@ -767,7 +767,7 @@ export function RegisterPage() {
                 <div className="mt-2">
                   <div className="flex gap-1 mb-1">
                     {[1, 2, 3, 4, 5].map(level => (
-                      <div key={level} className={`h-1 flex-1 rounded-full transition-colors ${level <= passwordStrength ? passwordStrength >= 4 ? 'bg-green-500' : passwordStrength >= 3 ? 'bg-[var(--accent-gold)]' : 'bg-red-500' : 'bg-[var(--bg-input)]'}`} />
+                      <div key={level} className={`h-1 flex-1 rounded-full transition-colors ${level <= passwordStrength ? passwordStrength >= 4 ? 'bg-green-500' : passwordStrength >= 3 ? 'bg-[var(--accent-primary)]' : 'bg-red-500' : 'bg-[var(--bg-input)]'}`} />
                     ))}
                   </div>
                   <p className="text-[10px] text-[var(--text-secondary)] mb-1">
@@ -824,14 +824,14 @@ export function RegisterPage() {
                   setAgreed(e.target.checked);
                   if (e.target.checked && error === t('authErrAgreeTerms')) setError('');
                 }}
-                className="mt-0.5 h-5 w-5 flex-shrink-0 accent-[var(--accent-gold)]"
+                className="mt-0.5 h-5 w-5 flex-shrink-0 accent-[var(--accent-primary)]"
                 aria-label={t('authAgreeAriaLabel')}
               />
               <span className="text-xs text-[var(--text-secondary)] leading-relaxed">
                 {t('authAgreePrefix')}{' '}
-                <button type="button" onClick={e => { e.preventDefault(); navigate('/terms-of-service'); }} className="text-[var(--accent-gold)] hover:underline">{t('authTermsOfService')}</button>
+                <button type="button" onClick={e => { e.preventDefault(); navigate('/terms-of-service'); }} className="text-[var(--accent-primary)] hover:underline">{t('authTermsOfService')}</button>
                 {' '}{t('authAgreeAnd')}{' '}
-                <button type="button" onClick={e => { e.preventDefault(); navigate('/privacy-policy'); }} className="text-[var(--accent-gold)] hover:underline">{t('authPrivacyPolicy')}</button>
+                <button type="button" onClick={e => { e.preventDefault(); navigate('/privacy-policy'); }} className="text-[var(--accent-primary)] hover:underline">{t('authPrivacyPolicy')}</button>
               </span>
             </label>
 
@@ -851,7 +851,7 @@ export function RegisterPage() {
               {t('authCreateAccount')}
             </button>
 
-            <button onClick={() => navigate('/login')} className="w-full text-center text-sm text-[var(--text-secondary)] hover:text-[var(--accent-gold)] transition-colors py-2">
+            <button onClick={() => navigate('/login')} className="w-full text-center text-sm text-[var(--text-secondary)] hover:text-[var(--accent-primary)] transition-colors py-2">
               {t('authReturnToLogin')}
             </button>
             <p className="text-center text-[10px] text-[var(--text-muted)]">{t('authCopyright')}</p>
@@ -881,7 +881,7 @@ export function RegistrationSuccessPage() {
           <div className="w-16 h-16 rounded-full bg-green-500/15 flex items-center justify-center mx-auto mb-4">
             <CheckCircle size={30} className="text-green-400" />
           </div>
-          <h1 className="text-2xl font-bold gold-text-gradient">{t('authRegistrationReceived')}</h1>
+          <h1 className="text-2xl font-bold accent-text-gradient">{t('authRegistrationReceived')}</h1>
           <p className="mt-3 text-sm leading-relaxed text-[var(--text-secondary)]">
             {t('authRegistrationReceivedDesc')}
           </p>

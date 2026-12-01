@@ -1,17 +1,55 @@
 // Hallam Agency 725 Scraped Products Catalog
-export interface HallamProduct {
-  id: number;
-  externalId: number;
+//
+// Donnees reprises telles quelles de l'admin de reference
+// (https://hallam-agency.com/admin/dashboard/products.php) : 725 produits.
+// Le catalogue ne contient QUE des produits : aucun modele vehicule.
+//
+// La forme de stockage est brute (identifiants et prix en chaine, cle
+// `image_url`). `HALLAM_PRODUCTS` expose la forme normalisee utilisee par
+// l'application : `imageUrl` et `vipRequired` (derive de la categorie).
+
+/** Forme brute, telle que capturee dans l'admin de reference. */
+export interface HallamProductRecord {
+  id: string;
   name: string;
-  price: number;
+  price: string;
+  category: string;
+  description: string;
+  image_url: string;
+}
+
+/** Forme normalisee, exposee a l'application. */
+export interface HallamProduct {
+  id: string;
+  name: string;
+  price: string;
   category: string;
   description: string;
   imageUrl: string;
+  /** Niveau VIP requis, derive de la categorie du produit. */
   vipRequired: number;
 }
 
-export const HALLAM_PRODUCTS: HallamProduct[] = [
-  {
+/**
+ * Niveau VIP requis par categorie.
+ * 0 : FURNITURES, APPAREL, SHOES, ACCESSORIES
+ * 1 : ELECTRONICS, JEWELRIES
+ * 2 : WATCHES
+ * Une categorie vide reste accessible a tous les niveaux.
+ */
+export function getProductCategoryVipRequired(category: string): number {
+  switch (String(category || '').trim().toUpperCase()) {
+    case 'ELECTRONICS':
+    case 'JEWELRIES':
+      return 1;
+    case 'WATCHES':
+      return 2;
+    default:
+      return 0;
+  }
+}
+
+const HALLAM_PRODUCT_RECORDS: HallamProductRecord[] = [  {
     "id": "845",
     "name": "FRIHETEN",
     "price": "804000",
@@ -5813,12 +5851,24 @@ export const HALLAM_PRODUCTS: HallamProduct[] = [
   }
 ];
 
-export function getProductById(id: number): HallamProduct | undefined {
-  return HALLAM_PRODUCTS.find(p => p.id === id || p.externalId === id);
+/** Les 725 produits de l'admin de reference, normalises. */
+export const HALLAM_PRODUCTS: HallamProduct[] = HALLAM_PRODUCT_RECORDS.map((record) => ({
+  id: record.id,
+  name: record.name,
+  price: record.price,
+  category: record.category,
+  description: record.description,
+  imageUrl: record.image_url,
+  vipRequired: getProductCategoryVipRequired(record.category),
+}));
+
+export function getProductById(id: string | number): HallamProduct | undefined {
+  const key = String(id);
+  return HALLAM_PRODUCTS.find((product) => product.id === key);
 }
 
 export function getRandomProduct(vipLevel: number = 1): HallamProduct {
-  const filtered = HALLAM_PRODUCTS.filter(p => p.vipRequired <= vipLevel);
+  const filtered = HALLAM_PRODUCTS.filter((product) => product.vipRequired <= vipLevel);
   const list = filtered.length > 0 ? filtered : HALLAM_PRODUCTS;
   const index = Math.floor(Math.random() * list.length);
   return list[index];

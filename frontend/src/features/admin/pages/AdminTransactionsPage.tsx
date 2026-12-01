@@ -227,9 +227,9 @@ export function AdminTransactionsPage() {
   ];
 
   const renderTable = (data: MFTransaction[]) => {
-    if (data.length === 0) return <div className="bg-[#161618] border border-white/[0.06] rounded-xl p-8 text-center text-sm text-[var(--text-muted)]">No transactions found.</div>;
+    if (data.length === 0) return <div className="bg-[#221d21] border border-white/[0.06] rounded-xl p-8 text-center text-sm text-[var(--text-muted)]">No transactions found.</div>;
     return (
-      <div className="bg-[#161618] border border-white/[0.06] rounded-xl overflow-hidden">
+      <div className="bg-[#221d21] border border-white/[0.06] rounded-xl overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full">
             <thead>
@@ -242,14 +242,14 @@ export function AdminTransactionsPage() {
                 <tr key={tx.id} className="border-b border-white/[0.03] hover:bg-white/[0.02] transition-colors">
                   <td className="px-4 py-3">
                     <div className="flex items-center gap-2">
-                      <div className="w-8 h-8 rounded-full bg-[var(--accent-gold)]/15 flex items-center justify-center text-[var(--accent-gold)] font-bold text-xs">{String(tx.userName || '?').charAt(0)}</div>
+                      <div className="w-8 h-8 rounded-full bg-[var(--accent-primary)]/15 flex items-center justify-center text-[var(--accent-primary)] font-bold text-xs">{String(tx.userName || '?').charAt(0)}</div>
                       <div><p className="text-sm font-medium">{tx.userName}</p><p className="text-[10px] text-[var(--text-muted)]">{tx.email}</p></div>
                     </div>
                   </td>
                   <td className="px-4 py-3">
-                    <span className="text-[10px] px-2 py-0.5 rounded-full bg-[var(--accent-gold)]/15 text-[var(--accent-gold)] capitalize">{tx.type === 'demand_payment' ? 'Order Payment' : tx.type}</span>
+                    <span className="text-[10px] px-2 py-0.5 rounded-full bg-[var(--accent-primary)]/15 text-[var(--accent-primary)] capitalize">{tx.type === 'demand_payment' ? 'Order Payment' : tx.type}</span>
                   </td>
-                  <td className="px-4 py-3 text-xs">{tx.description}{tx.offerTitle && <p className="text-[10px] text-[var(--accent-gold)] mt-1">Order: {tx.offerTitle}</p>}</td>
+                  <td className="px-4 py-3 text-xs">{tx.description}{tx.offerTitle && <p className="text-[10px] text-[var(--accent-primary)] mt-1">Order: {tx.offerTitle}</p>}</td>
                   <td className="px-4 py-3 text-sm font-bold">${(tx.amount ?? 0).toLocaleString('en-US', { minimumFractionDigits: 2 })}</td>
                   <td className="px-4 py-3"><span className={`text-[10px] px-2 py-0.5 rounded-full ${tx.status === 'approved' ? 'bg-green-500/15 text-green-400' : tx.status === 'rejected' ? 'bg-red-500/15 text-red-400' : 'bg-orange-500/15 text-orange-400'}`}>{tx.status}</span></td>
                   <td className="px-4 py-3">
@@ -258,7 +258,7 @@ export function AdminTransactionsPage() {
                         <p className="text-[10px] font-semibold text-green-400">TxID saved</p>
                         <p className="truncate font-mono text-[10px] text-[var(--text-muted)]">{tx.txHash}</p>
                       </div>
-                    ) : tx.proofImage ? <button onClick={() => setPreviewImage(tx.proofImage!)} className="text-xs text-[var(--accent-gold)] hover:underline flex items-center gap-1"><ImageIcon size={12} /> View Proof</button>
+                    ) : tx.proofImage ? <button onClick={() => setPreviewImage(tx.proofImage!)} className="text-xs text-[var(--accent-primary)] hover:underline flex items-center gap-1"><ImageIcon size={12} /> View Proof</button>
                     : tx.methodDetails ? <p className="text-[10px] text-[var(--text-muted)]">{tx.method}</p> : <span className="text-xs text-[var(--text-muted)]">-</span>}
                   </td>
                   <td className="px-4 py-3">
@@ -282,7 +282,7 @@ export function AdminTransactionsPage() {
     <div className="space-y-4">
       {/* Image Lightbox */}
       {previewImage && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 md:p-10" style={{ background: 'rgba(0,0,0,0.9)' }} onClick={() => setPreviewImage(null)}>
+        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 md:p-10" style={{ background: 'rgba(15, 13, 14, 0.9)' }} onClick={() => setPreviewImage(null)}>
           <div className="relative max-w-4xl max-h-[90vh] w-full flex items-center justify-center" onClick={e => e.stopPropagation()}>
             <img src={previewImage} alt="Proof" className="max-w-full max-h-[85vh] object-contain rounded-xl shadow-2xl" />
             <button onClick={() => setPreviewImage(null)} className="absolute -top-10 right-0 p-2 rounded-full bg-white/10 hover:bg-white/20 text-white"><X size={20} /></button>
@@ -292,8 +292,8 @@ export function AdminTransactionsPage() {
 
       {/* Reject Confirmation Modal */}
       {rejectModal.tx && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4" style={{ background: 'rgba(0,0,0,0.8)' }} onClick={() => setRejectModal({ tx: null })}>
-          <motion.div initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="bg-[#161618] border border-white/[0.06] rounded-2xl p-6 w-full max-w-md" onClick={e => e.stopPropagation()}>
+        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4" style={{ background: 'rgba(15, 13, 14, 0.8)' }} onClick={() => setRejectModal({ tx: null })}>
+          <motion.div initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="bg-[#221d21] border border-white/[0.06] rounded-2xl p-6 w-full max-w-md" onClick={e => e.stopPropagation()}>
             <div className="flex items-center gap-3 mb-4">
               <div className="w-10 h-10 rounded-full bg-red-500/15 flex items-center justify-center"><X size={20} className="text-red-400" /></div>
               <h3 className="text-lg font-bold">Reject Transaction</h3>
@@ -318,7 +318,7 @@ export function AdminTransactionsPage() {
       )}
 
       <div className="flex gap-2">
-        {tabs.map(t => <button key={t.id} onClick={() => setActiveTab(t.id)} className={`px-4 py-2 rounded-xl text-sm font-medium transition-all ${activeTab === t.id ? 'bg-[var(--accent-gold)] text-black' : 'bg-white/[0.05] text-[var(--text-secondary)] hover:bg-white/[0.08]'}`}>{t.label}</button>)}
+        {tabs.map(t => <button key={t.id} onClick={() => setActiveTab(t.id)} className={`px-4 py-2 rounded-xl text-sm font-medium transition-all ${activeTab === t.id ? 'bg-[var(--accent-primary)] text-black' : 'bg-white/[0.05] text-[var(--text-secondary)] hover:bg-white/[0.08]'}`}>{t.label}</button>)}
         <button onClick={refresh} disabled={txLoading} className="ml-auto px-4 py-2 rounded-xl text-sm font-medium bg-white/[0.05] text-[var(--text-secondary)] hover:bg-white/[0.08] flex items-center gap-1 disabled:opacity-60"><RefreshCw size={14} className={txLoading ? 'animate-spin' : ''} /> {txLoading ? 'Syncing' : 'Refresh'}</button>
       </div>
       {txError && (
@@ -346,8 +346,8 @@ export function AdminTransactionsPage() {
 
       {/* Approve Modal */}
       {approveModal.tx && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4" style={{ background: 'rgba(0,0,0,0.8)' }} onClick={() => setApproveModal({ tx: null, usdAmount: '', txHash: '' })}>
-          <motion.div initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="bg-[#161618] border border-white/[0.06] rounded-2xl p-6 w-full max-w-md" onClick={e => e.stopPropagation()}>
+        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4" style={{ background: 'rgba(15, 13, 14, 0.8)' }} onClick={() => setApproveModal({ tx: null, usdAmount: '', txHash: '' })}>
+          <motion.div initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="bg-[#221d21] border border-white/[0.06] rounded-2xl p-6 w-full max-w-md" onClick={e => e.stopPropagation()}>
             <div className="flex items-center gap-3 mb-4">
               <div className="w-10 h-10 rounded-full bg-green-500/15 flex items-center justify-center"><CheckCircle size={20} className="text-green-400" /></div>
               <h3 className="text-lg font-bold">Approve {approveModal.tx.type === 'deposit' ? 'Deposit' : approveModal.tx.type === 'withdrawal' ? 'Withdrawal' : 'Order Payment'}</h3>

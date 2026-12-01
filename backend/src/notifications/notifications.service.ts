@@ -68,7 +68,7 @@ export class NotificationsService {
       userId,
       type: 'success',
       title: 'Welcome to Hallam Station',
-      message: `Welcome ${username || 'there'} to Hallam Station, the digital reputation and visibility platform for automotive dealerships. Complete KYC to activate Vehicle Promoter reviews, VIP access, and withdrawals.`,
+      message: `Welcome ${username || 'there'} to Hallam Station, the digital reputation and visibility platform for merchants. Complete KYC to activate Vehicle Partner reviews, VIP access, and withdrawals.`,
       metadata: { action: 'complete_kyc' },
     });
   }

@@ -119,7 +119,7 @@ export default function EditProfilePage() {
 
       <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="glass-card p-6 text-center">
         <div className="relative w-24 h-24 mx-auto mb-4">
-          <div className="w-24 h-24 rounded-full gold-gradient flex items-center justify-center text-black font-bold text-3xl overflow-hidden">
+          <div className="w-24 h-24 rounded-full accent-gradient flex items-center justify-center text-black font-bold text-3xl overflow-hidden">
             {avatar ? (
               <img src={avatar} alt="Avatar" className="w-full h-full object-cover" />
             ) : (
@@ -129,7 +129,7 @@ export default function EditProfilePage() {
           <button
             type="button"
             onClick={() => handleNativeAvatarUpload(CameraSource.Prompt)}
-            className="absolute bottom-0 right-0 w-8 h-8 rounded-full bg-[var(--accent-gold)] flex items-center justify-center cursor-pointer shadow-lg hover:opacity-90 transition-opacity"
+            className="absolute bottom-0 right-0 w-8 h-8 rounded-full bg-[var(--accent-primary)] flex items-center justify-center cursor-pointer shadow-lg hover:opacity-90 transition-opacity"
             aria-label="Change profile photo"
           >
             <Camera size={14} className="text-black" />
@@ -158,7 +158,7 @@ export default function EditProfilePage() {
               <p className="text-xs text-[var(--text-secondary)]">{t('email')}</p>
               <p className="truncate text-sm font-medium">{user?.email}</p>
             </div>
-            <Lock size={16} className="text-[var(--accent-gold)]" />
+            <Lock size={16} className="text-[var(--accent-primary)]" />
           </div>
           <p className="mt-2 text-[10px] text-[var(--text-muted)]">Email changes require security verification.</p>
         </div>
@@ -169,7 +169,7 @@ export default function EditProfilePage() {
               <p className="text-xs text-[var(--text-secondary)]">{t('phone')}</p>
               <p className="truncate text-sm font-medium">{user?.phone || t('notSet')}</p>
             </div>
-            <Shield size={16} className="text-[var(--accent-gold)]" />
+            <Shield size={16} className="text-[var(--accent-primary)]" />
           </div>
           <p className="mt-2 text-[10px] text-[var(--text-muted)]">Phone number is managed through KYC/security verification.</p>
         </div>

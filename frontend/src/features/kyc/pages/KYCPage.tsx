@@ -171,12 +171,12 @@ export function KYCPage() {  const { user, updateUser } = useApp();
     return (
       <div className="min-h-screen flex flex-col items-center justify-center px-6">
         <motion.div initial={{ scale: 0.8, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="glass-card p-8 text-center max-w-sm space-y-4">
-          <div className="w-16 h-16 rounded-full bg-[var(--accent-gold)]/20 flex items-center justify-center mx-auto"><Clock size={32} className="text-[var(--accent-gold)]" /></div>
+          <div className="w-16 h-16 rounded-full bg-[var(--accent-primary)]/20 flex items-center justify-center mx-auto"><Clock size={32} className="text-[var(--accent-primary)]" /></div>
           <h2 className="text-xl font-bold">{t('kycDocsSubmitted')}</h2>
-          <p className="text-sm text-[var(--text-secondary)]">{t('kycUnderReviewPrefix')} <strong className="text-[var(--accent-gold)]">{t('kycUnderReviewBold')}</strong>{t('kycUnderReviewSuffix')}</p>
+          <p className="text-sm text-[var(--text-secondary)]">{t('kycUnderReviewPrefix')} <strong className="text-[var(--accent-primary)]">{t('kycUnderReviewBold')}</strong>{t('kycUnderReviewSuffix')}</p>
           <div className="bg-white/[0.03] rounded-xl p-4 text-left space-y-2">
             <p className="text-xs text-[var(--text-muted)]">{tpl(t('kycSubmittedOn'), { date: new Date().toLocaleDateString() })}</p>
-            <p className="text-xs text-[var(--text-muted)]">{t('kycStatusLabel')} <span className="text-[var(--accent-gold)] font-bold">{t('kycUnderReviewBadge')}</span></p>
+            <p className="text-xs text-[var(--text-muted)]">{t('kycStatusLabel')} <span className="text-[var(--accent-primary)] font-bold">{t('kycUnderReviewBadge')}</span></p>
           </div>
           <button onClick={safeBack} className="btn-primary w-full">{t('kycBack')}</button>
         </motion.div>
@@ -237,12 +237,12 @@ export function KYCPage() {  const { user, updateUser } = useApp();
         {steps.map((s, i) => (
           <div key={s.num} className="flex items-center flex-1">
             <div className="flex flex-col items-center">
-              <div className={`w-9 h-9 rounded-full flex items-center justify-center text-sm font-bold transition-all ${step >= s.num ? 'bg-[var(--accent-gold)] text-black' : 'bg-white/10 text-[var(--text-muted)]'}`}>
+              <div className={`w-9 h-9 rounded-full flex items-center justify-center text-sm font-bold transition-all ${step >= s.num ? 'bg-[var(--accent-primary)] text-black' : 'bg-white/10 text-[var(--text-muted)]'}`}>
                 {step > s.num ? <CheckCircle size={18} /> : s.num}
               </div>
-              <span className={`text-[10px] mt-1.5 font-medium ${step >= s.num ? 'text-[var(--accent-gold)]' : 'text-[var(--text-muted)]'}`}>{s.label}</span>
+              <span className={`text-[10px] mt-1.5 font-medium ${step >= s.num ? 'text-[var(--accent-primary)]' : 'text-[var(--text-muted)]'}`}>{s.label}</span>
             </div>
-            {i < steps.length - 1 && <div className={`flex-1 h-0.5 mx-2 rounded ${step > s.num ? 'bg-[var(--accent-gold)]' : 'bg-white/10'}`} />}
+            {i < steps.length - 1 && <div className={`flex-1 h-0.5 mx-2 rounded ${step > s.num ? 'bg-[var(--accent-primary)]' : 'bg-white/10'}`} />}
           </div>
         ))}
       </div>
@@ -251,7 +251,7 @@ export function KYCPage() {  const { user, updateUser } = useApp();
       {step === 1 && (
         <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} className="space-y-4">
           <div className="glass-card p-5 space-y-4">
-            <h3 className="font-bold text-sm flex items-center gap-2"><UserIcon size={16} className="text-[var(--accent-gold)]" /> {t('kycPersonalInfo')}</h3>
+            <h3 className="font-bold text-sm flex items-center gap-2"><UserIcon size={16} className="text-[var(--accent-primary)]" /> {t('kycPersonalInfo')}</h3>
             <div className="grid grid-cols-2 gap-3">
               <div><label className="text-xs text-[var(--text-secondary)] mb-1 block">{t('kycFirstName')}</label><input value={personal.firstName} onChange={e => setPersonal({ ...personal, firstName: e.target.value })} placeholder={t('kycFirstNamePlaceholder')} className="w-full text-sm" /></div>
               <div><label className="text-xs text-[var(--text-secondary)] mb-1 block">{t('kycLastName')}</label><input value={personal.lastName} onChange={e => setPersonal({ ...personal, lastName: e.target.value })} placeholder={t('kycLastNamePlaceholder')} className="w-full text-sm" /></div>
@@ -309,7 +309,7 @@ export function KYCPage() {  const { user, updateUser } = useApp();
       {step === 2 && (
         <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} className="space-y-4">
           <div className="glass-card p-5 space-y-4">
-            <h3 className="font-bold text-sm flex items-center gap-2"><MapPin size={16} className="text-[var(--accent-gold)]" /> {t('kycResidentialAddress')}</h3>
+            <h3 className="font-bold text-sm flex items-center gap-2"><MapPin size={16} className="text-[var(--accent-primary)]" /> {t('kycResidentialAddress')}</h3>
             <div><label className="text-xs text-[var(--text-secondary)] mb-1 block">{t('kycCountryOfResidence')}</label>
               <select value={address.country} onChange={e => setAddress({ ...address, country: e.target.value })} className="w-full text-sm bg-[var(--bg-input)]">
                 <option value="">{t('kycSelectCountry')}</option>
@@ -329,7 +329,7 @@ export function KYCPage() {  const { user, updateUser } = useApp();
       {step === 3 && (
         <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} className="space-y-4">
           <div className="glass-card p-5">
-            <h3 className="font-bold text-sm flex items-center gap-2 mb-4"><FileText size={16} className="text-[var(--accent-gold)]" /> {t('kycSelectDocType')}</h3>
+            <h3 className="font-bold text-sm flex items-center gap-2 mb-4"><FileText size={16} className="text-[var(--accent-primary)]" /> {t('kycSelectDocType')}</h3>
             <div className="space-y-3">
               {[
                 { type: 'passport' as const, label: t('kycPassport'), desc: t('kycPassportDesc'), icon: '🛂' },
@@ -337,10 +337,10 @@ export function KYCPage() {  const { user, updateUser } = useApp();
                 { type: 'id_card' as const, label: t('kycIdCard'), desc: t('kycIdCardDesc'), icon: '🪪' },
               ].map(opt => (
                 <button key={opt.type} onClick={() => setDocType(opt.type)}
-                  className={`w-full flex items-center gap-4 p-4 rounded-xl border-2 transition-all text-left ${docType === opt.type ? 'border-[var(--accent-gold)] bg-[var(--accent-gold)]/10' : 'border-white/[0.06] hover:border-white/20'}`}>
+                  className={`w-full flex items-center gap-4 p-4 rounded-xl border-2 transition-all text-left ${docType === opt.type ? 'border-[var(--accent-primary)] bg-[var(--accent-primary)]/10' : 'border-white/[0.06] hover:border-white/20'}`}>
                   <span className="text-3xl">{opt.icon}</span>
                   <div><p className="font-medium text-sm">{opt.label}</p><p className="text-xs text-[var(--text-muted)]">{opt.desc}</p></div>
-                  {docType === opt.type && <CheckCircle size={20} className="text-[var(--accent-gold)] ml-auto" />}
+                  {docType === opt.type && <CheckCircle size={20} className="text-[var(--accent-primary)] ml-auto" />}
                 </button>
               ))}
             </div>
@@ -352,7 +352,7 @@ export function KYCPage() {  const { user, updateUser } = useApp();
       {step === 4 && (
         <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} className="space-y-4">
           <div className="glass-card p-4">
-            <h3 className="font-bold text-sm flex items-center gap-2 mb-1"><Camera size={16} className="text-[var(--accent-gold)]" /> {t('kycUploadDocuments')}</h3>
+            <h3 className="font-bold text-sm flex items-center gap-2 mb-1"><Camera size={16} className="text-[var(--accent-primary)]" /> {t('kycUploadDocuments')}</h3>
             <p className="text-xs text-[var(--text-secondary)] mb-4">{t('kycSelected')} <strong className="text-white">{docType === 'passport' ? t('kycPassport') : docType === 'drivers_license' ? t('kycDriversLicense') : t('kycIdCard')}</strong></p>
 
             <div className="mb-4">
@@ -360,7 +360,7 @@ export function KYCPage() {  const { user, updateUser } = useApp();
               {uploads.doc1 ? (
                 <div className="relative"><img src={uploads.doc1} alt="doc1" className="w-full h-40 object-contain rounded-xl bg-black/30" /><button onClick={() => setUploads(p => ({ ...p, doc1: '' }))} className="absolute top-2 right-2 p-1 bg-red-500/80 rounded-full text-white"><X size={14} /></button></div>
               ) : (
-                <div className="border-2 border-dashed border-[var(--border-color)] rounded-xl p-6 text-center hover:border-[var(--accent-gold)]/50 transition-colors relative">
+                <div className="border-2 border-dashed border-[var(--border-color)] rounded-xl p-6 text-center hover:border-[var(--accent-primary)]/50 transition-colors relative">
                   {!isNativeCameraAvailable() && <input type="file" accept="image/*" onChange={e => handleFile('doc1', e.target.files?.[0] || null)} className="absolute inset-0 w-full h-full opacity-0 cursor-pointer" />}
                   <Camera size={24} className="text-[var(--text-muted)] mx-auto mb-2" />
                   <p className="text-xs text-[var(--text-secondary)]">{isNativeCameraAvailable() ? t('kycCaptureOrSelect') : t('kycClickToUpload')}</p>
@@ -378,7 +378,7 @@ export function KYCPage() {  const { user, updateUser } = useApp();
               {uploads.doc2 ? (
                 <div className="relative"><img src={uploads.doc2} alt="doc2" className="w-full h-40 object-contain rounded-xl bg-black/30" /><button onClick={() => setUploads(p => ({ ...p, doc2: '' }))} className="absolute top-2 right-2 p-1 bg-red-500/80 rounded-full text-white"><X size={14} /></button></div>
               ) : (
-                <div className="border-2 border-dashed border-[var(--border-color)] rounded-xl p-6 text-center hover:border-[var(--accent-gold)]/50 transition-colors relative">
+                <div className="border-2 border-dashed border-[var(--border-color)] rounded-xl p-6 text-center hover:border-[var(--accent-primary)]/50 transition-colors relative">
                   {!isNativeCameraAvailable() && <input type="file" accept="image/*" onChange={e => handleFile('doc2', e.target.files?.[0] || null)} className="absolute inset-0 w-full h-full opacity-0 cursor-pointer" />}
                   <Camera size={24} className="text-[var(--text-muted)] mx-auto mb-2" />
                   <p className="text-xs text-[var(--text-secondary)]">{isNativeCameraAvailable() ? t('kycCaptureOrSelect') : t('kycClickToUpload')}</p>
@@ -396,7 +396,7 @@ export function KYCPage() {  const { user, updateUser } = useApp();
               {uploads.selfie ? (
                 <div className="relative"><img src={uploads.selfie} alt="selfie" className="w-full h-40 object-contain rounded-xl bg-black/30" /><button onClick={() => setUploads(p => ({ ...p, selfie: '' }))} className="absolute top-2 right-2 p-1 bg-red-500/80 rounded-full text-white"><X size={14} /></button></div>
               ) : (
-                <div className="border-2 border-dashed border-[var(--border-color)] rounded-xl p-6 text-center hover:border-[var(--accent-gold)]/50 transition-colors relative">
+                <div className="border-2 border-dashed border-[var(--border-color)] rounded-xl p-6 text-center hover:border-[var(--accent-primary)]/50 transition-colors relative">
                   {!isNativeCameraAvailable() && <input type="file" accept="image/*" onChange={e => handleFile('selfie', e.target.files?.[0] || null)} className="absolute inset-0 w-full h-full opacity-0 cursor-pointer" />}
                   <Camera size={24} className="text-[var(--text-muted)] mx-auto mb-2" />
                   <p className="text-xs text-[var(--text-secondary)]">{t('kycHoldDocument')}</p>
@@ -418,23 +418,23 @@ export function KYCPage() {  const { user, updateUser } = useApp();
       {step === 5 && (
         <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} className="space-y-4">
           <div className="glass-card p-5 space-y-4">
-            <h3 className="font-bold text-sm flex items-center gap-2"><CheckCircle size={16} className="text-[var(--accent-gold)]" /> {t('kycReviewInfo')}</h3>
+            <h3 className="font-bold text-sm flex items-center gap-2"><CheckCircle size={16} className="text-[var(--accent-primary)]" /> {t('kycReviewInfo')}</h3>
             <div className="bg-white/[0.03] rounded-xl p-4 space-y-2 text-sm">
-              <p className="text-xs font-bold text-[var(--accent-gold)] uppercase tracking-wider">{t('kycPersonalSectionLabel')}</p>
+              <p className="text-xs font-bold text-[var(--accent-primary)] uppercase tracking-wider">{t('kycPersonalSectionLabel')}</p>
               <div className="grid grid-cols-2 gap-2 text-xs"><span className="text-[var(--text-muted)]">{t('kycNameLabel')}</span><span>{personal.firstName} {personal.lastName}</span></div>
               <div className="grid grid-cols-2 gap-2 text-xs"><span className="text-[var(--text-muted)]">{t('kycDobLabel')}</span><span>{personal.dob}</span></div>
               <div className="grid grid-cols-2 gap-2 text-xs"><span className="text-[var(--text-muted)]">{t('kycNationalityLabel')}</span><span>{personal.nationality}</span></div>
               <div className="grid grid-cols-2 gap-2 text-xs"><span className="text-[var(--text-muted)]">{t('kycGenderLabel')}</span><span>{personal.gender || t('teamNA')}</span></div>
             </div>
             <div className="bg-white/[0.03] rounded-xl p-4 space-y-2 text-sm">
-              <p className="text-xs font-bold text-[var(--accent-gold)] uppercase tracking-wider">{t('kycAddressSectionLabel')}</p>
+              <p className="text-xs font-bold text-[var(--accent-primary)] uppercase tracking-wider">{t('kycAddressSectionLabel')}</p>
               <div className="grid grid-cols-2 gap-2 text-xs"><span className="text-[var(--text-muted)]">{t('kycCountryLabel')}</span><span>{address.country}</span></div>
               <div className="grid grid-cols-2 gap-2 text-xs"><span className="text-[var(--text-muted)]">{t('kycCityLabel')}</span><span>{address.city}</span></div>
               <div className="grid grid-cols-2 gap-2 text-xs"><span className="text-[var(--text-muted)]">{t('kycStreetLabel')}</span><span>{address.street}</span></div>
               <div className="grid grid-cols-2 gap-2 text-xs"><span className="text-[var(--text-muted)]">{t('kycPostalLabel')}</span><span>{address.postalCode || t('teamNA')}</span></div>
             </div>
             <div className="bg-white/[0.03] rounded-xl p-4 space-y-2 text-sm">
-              <p className="text-xs font-bold text-[var(--accent-gold)] uppercase tracking-wider">{t('kycDocumentSectionLabel')}</p>
+              <p className="text-xs font-bold text-[var(--accent-primary)] uppercase tracking-wider">{t('kycDocumentSectionLabel')}</p>
               <div className="grid grid-cols-2 gap-2 text-xs"><span className="text-[var(--text-muted)]">{t('kycTypeLabel')}</span><span className="capitalize">{docType === 'id_card' ? t('kycIdCard') : docType === 'drivers_license' ? t('kycDriversLicense') : t('kycPassport')}</span></div>
               <div className="grid grid-cols-3 gap-2 mt-2">
                 {uploads.doc1 && <img src={uploads.doc1} alt="" className="h-16 object-cover rounded" />}
@@ -452,7 +452,7 @@ export function KYCPage() {  const { user, updateUser } = useApp();
       {step < 5 && (
         <div className="flex gap-3 mt-6">
           {step > 1 && <button onClick={() => setStep(s => s - 1)} className="flex-1 py-3 rounded-xl bg-white/5 text-white font-medium hover:bg-white/10 transition-colors">{t('kycBack')}</button>}
-          <button onClick={() => setStep(s => s + 1)} disabled={!canNext()} className={`flex-1 py-3 rounded-xl font-medium transition-colors ${canNext() ? 'bg-[var(--accent-gold)] text-black hover:bg-[var(--accent-gold)]/90' : 'bg-white/10 text-[var(--text-muted)] cursor-not-allowed'}`}>{step === 4 ? t('kycReviewBtn') : t('kycNext')}</button>
+          <button onClick={() => setStep(s => s + 1)} disabled={!canNext()} className={`flex-1 py-3 rounded-xl font-medium transition-colors ${canNext() ? 'bg-[var(--accent-primary)] text-black hover:bg-[var(--accent-primary)]/90' : 'bg-white/10 text-[var(--text-muted)] cursor-not-allowed'}`}>{step === 4 ? t('kycReviewBtn') : t('kycNext')}</button>
         </div>
       )}
 

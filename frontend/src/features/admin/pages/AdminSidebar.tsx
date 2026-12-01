@@ -12,9 +12,9 @@ export default function AdminSidebar() {
   ];
 
   return (
-    <nav className="w-48 bg-[#1c1c1e] p-4 space-y-1 border-r border-white/[0.06] h-screen">
+    <nav className="w-48 bg-[#262124] p-4 space-y-1 border-r border-white/[0.06] h-screen">
       <div className="mb-4 px-2">
-        <span className="text-xs font-bold text-[var(--accent-gold)] uppercase tracking-wider">Menu</span>
+        <span className="text-xs font-bold text-[var(--accent-primary)] uppercase tracking-wider">Menu</span>
       </div>
       {links.map(link => {
         const isActive = location.pathname === link.to;
@@ -24,7 +24,7 @@ export default function AdminSidebar() {
             to={link.to}
             className={`flex items-center gap-2 px-3 py-2 rounded-lg text-sm transition-colors ${
               isActive 
-                ? 'bg-[var(--accent-gold)]/15 text-[var(--accent-gold)]' 
+                ? 'bg-[var(--accent-primary)]/15 text-[var(--accent-primary)]' 
                 : 'text-[var(--text-secondary)] hover:bg-white/5 hover:text-white'
             }`}
           >

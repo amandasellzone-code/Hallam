@@ -25,8 +25,8 @@ export default function TrainingLoginPage() {
       setError(e instanceof Error ? e.message : copy('The training access code could not be accepted.'));
     } finally { setBusy(false); }
   };
-  return <main className="min-h-screen bg-[#0b0710] px-4 py-10 text-white">
-    <section className="mx-auto max-w-md rounded-2xl border border-violet-300/20 bg-[#171021] p-6 shadow-2xl">
+  return <main className="min-h-screen bg-[#161215] px-4 py-10 text-white">
+    <section className="mx-auto max-w-md rounded-2xl border border-violet-300/20 bg-[#2b2529] p-6 shadow-2xl">
       <div className="mb-6 flex items-center gap-3"><div className="rounded-xl bg-violet-500/15 p-3 text-violet-200"><GraduationCap size={26} /></div><div><h1 className="text-xl font-bold">{copy('Training sign-in')}</h1><p className="text-sm text-white/60">{copy('Use the access code issued after your mentor approved your request.')}</p></div></div>
       {error && <p role="alert" className="mb-4 rounded-xl bg-red-500/10 p-3 text-sm text-red-300">{error}</p>}
       <form onSubmit={submit} className="space-y-4">

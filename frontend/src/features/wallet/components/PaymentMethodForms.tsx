@@ -17,51 +17,51 @@ export function PaymentMethodEditForm({ method, onSave, onCancel, onDelete }: { 
   const [form, setForm] = useState({ ...method });
 
   return (
-    <div className="glass-card p-4 border border-[var(--accent-gold)]/30">
+    <div className="glass-card p-4 border border-[var(--accent-primary)]/30">
       <div className="flex items-center justify-between mb-3">
-        <span className="text-xs font-bold text-[var(--accent-gold)]">{tpl(t('pmEditPrefix'), { type: getPaymentTypeLabel(method.type, t) })}</span>
+        <span className="text-xs font-bold text-[var(--accent-primary)]">{tpl(t('pmEditPrefix'), { type: getPaymentTypeLabel(method.type, t) })}</span>
         <button onClick={onCancel} className="text-[10px] text-[var(--text-muted)] hover:text-white">{t('walletClose')}</button>
       </div>
       <div className="space-y-2 mb-3">
-        <div><label className="text-[10px] text-[var(--text-muted)]">{t('pmLabel')}</label><input type="text" value={form.label || ''} onChange={e => setForm({ ...form, label: e.target.value })} className="w-full bg-[#161618] border border-white/[0.06] rounded-lg px-3 py-2 text-xs" /></div>
+        <div><label className="text-[10px] text-[var(--text-muted)]">{t('pmLabel')}</label><input type="text" value={form.label || ''} onChange={e => setForm({ ...form, label: e.target.value })} className="w-full bg-[#221d21] border border-white/[0.06] rounded-lg px-3 py-2 text-xs" /></div>
         {method.type === 'crypto' && (
           <>
             <div className="grid grid-cols-2 gap-2">
-              <div><label className="text-[10px] text-[var(--text-muted)]">{t('pmCoin')}</label><select value={form.coin || ''} onChange={e => setForm({ ...form, coin: e.target.value, network: '' })} className="w-full bg-[#161618] border border-white/[0.06] rounded-lg px-3 py-2 text-xs"><option value="">{t('pmSelect')}</option>{CRYPTO_COINS.map(c => <option key={c.symbol} value={c.symbol}>{c.symbol}</option>)}</select></div>
-              <div><label className="text-[10px] text-[var(--text-muted)]">{t('pmNetwork')}</label><select value={form.network || ''} onChange={e => setForm({ ...form, network: e.target.value })} className="w-full bg-[#161618] border border-white/[0.06] rounded-lg px-3 py-2 text-xs" disabled={!form.coin}><option value="">{t('pmSelect')}</option>{form.coin && CRYPTO_COINS.find(c => c.symbol === form.coin)?.networks.map((n: any) => (
+              <div><label className="text-[10px] text-[var(--text-muted)]">{t('pmCoin')}</label><select value={form.coin || ''} onChange={e => setForm({ ...form, coin: e.target.value, network: '' })} className="w-full bg-[#221d21] border border-white/[0.06] rounded-lg px-3 py-2 text-xs"><option value="">{t('pmSelect')}</option>{CRYPTO_COINS.map(c => <option key={c.symbol} value={c.symbol}>{c.symbol}</option>)}</select></div>
+              <div><label className="text-[10px] text-[var(--text-muted)]">{t('pmNetwork')}</label><select value={form.network || ''} onChange={e => setForm({ ...form, network: e.target.value })} className="w-full bg-[#221d21] border border-white/[0.06] rounded-lg px-3 py-2 text-xs" disabled={!form.coin}><option value="">{t('pmSelect')}</option>{form.coin && CRYPTO_COINS.find(c => c.symbol === form.coin)?.networks.map((n: any) => (
           <option key={n.id} value={n.name}>{n.name}</option>
         ))}</select></div>
             </div>
-            <div><label className="text-[10px] text-[var(--text-muted)]">{t('pmWalletAddress')}</label><input type="text" value={form.address || ''} onChange={e => setForm({ ...form, address: e.target.value })} className="w-full bg-[#161618] border border-white/[0.06] rounded-lg px-3 py-2 text-xs" /></div>
+            <div><label className="text-[10px] text-[var(--text-muted)]">{t('pmWalletAddress')}</label><input type="text" value={form.address || ''} onChange={e => setForm({ ...form, address: e.target.value })} className="w-full bg-[#221d21] border border-white/[0.06] rounded-lg px-3 py-2 text-xs" /></div>
           </>
         )}
         {method.type === 'mobile' && (
           <>
             <div className="grid grid-cols-2 gap-2">
-              <div><label className="text-[10px] text-[var(--text-muted)]">{t('pmOperator')}</label><input type="text" value={form.operator || ''} onChange={e => setForm({ ...form, operator: e.target.value })} className="w-full bg-[#161618] border border-white/[0.06] rounded-lg px-3 py-2 text-xs" /></div>
-              <div><label className="text-[10px] text-[var(--text-muted)]">{t('pmPhoneNumber')}</label><input type="text" value={form.phoneNumber || ''} onChange={e => setForm({ ...form, phoneNumber: e.target.value })} className="w-full bg-[#161618] border border-white/[0.06] rounded-lg px-3 py-2 text-xs" /></div>
+              <div><label className="text-[10px] text-[var(--text-muted)]">{t('pmOperator')}</label><input type="text" value={form.operator || ''} onChange={e => setForm({ ...form, operator: e.target.value })} className="w-full bg-[#221d21] border border-white/[0.06] rounded-lg px-3 py-2 text-xs" /></div>
+              <div><label className="text-[10px] text-[var(--text-muted)]">{t('pmPhoneNumber')}</label><input type="text" value={form.phoneNumber || ''} onChange={e => setForm({ ...form, phoneNumber: e.target.value })} className="w-full bg-[#221d21] border border-white/[0.06] rounded-lg px-3 py-2 text-xs" /></div>
             </div>
             <div className="grid grid-cols-2 gap-2">
-              <div><label className="text-[10px] text-[var(--text-muted)]">{t('pmAccountName')}</label><input type="text" value={form.accountName || ''} onChange={e => setForm({ ...form, accountName: e.target.value })} className="w-full bg-[#161618] border border-white/[0.06] rounded-lg px-3 py-2 text-xs" /></div>
-              <div><label className="text-[10px] text-[var(--text-muted)]">{t('pmCountry')}</label><input type="text" value={form.country || ''} onChange={e => setForm({ ...form, country: e.target.value })} className="w-full bg-[#161618] border border-white/[0.06] rounded-lg px-3 py-2 text-xs" /></div>
+              <div><label className="text-[10px] text-[var(--text-muted)]">{t('pmAccountName')}</label><input type="text" value={form.accountName || ''} onChange={e => setForm({ ...form, accountName: e.target.value })} className="w-full bg-[#221d21] border border-white/[0.06] rounded-lg px-3 py-2 text-xs" /></div>
+              <div><label className="text-[10px] text-[var(--text-muted)]">{t('pmCountry')}</label><input type="text" value={form.country || ''} onChange={e => setForm({ ...form, country: e.target.value })} className="w-full bg-[#221d21] border border-white/[0.06] rounded-lg px-3 py-2 text-xs" /></div>
             </div>
           </>
         )}
         {method.type === 'bank' && (
           <>
             <div className="grid grid-cols-2 gap-2">
-              <div><label className="text-[10px] text-[var(--text-muted)]">{t('pmBankName')}</label><input type="text" value={form.bank || ''} onChange={e => setForm({ ...form, bank: e.target.value })} className="w-full bg-[#161618] border border-white/[0.06] rounded-lg px-3 py-2 text-xs" /></div>
-              <div><label className="text-[10px] text-[var(--text-muted)]">{t('pmAccountNumber')}</label><input type="text" value={form.accountNumber || ''} onChange={e => setForm({ ...form, accountNumber: e.target.value })} className="w-full bg-[#161618] border border-white/[0.06] rounded-lg px-3 py-2 text-xs" /></div>
+              <div><label className="text-[10px] text-[var(--text-muted)]">{t('pmBankName')}</label><input type="text" value={form.bank || ''} onChange={e => setForm({ ...form, bank: e.target.value })} className="w-full bg-[#221d21] border border-white/[0.06] rounded-lg px-3 py-2 text-xs" /></div>
+              <div><label className="text-[10px] text-[var(--text-muted)]">{t('pmAccountNumber')}</label><input type="text" value={form.accountNumber || ''} onChange={e => setForm({ ...form, accountNumber: e.target.value })} className="w-full bg-[#221d21] border border-white/[0.06] rounded-lg px-3 py-2 text-xs" /></div>
             </div>
             <div className="grid grid-cols-2 gap-2">
-              <div><label className="text-[10px] text-[var(--text-muted)]">{t('pmIbanSwift')}</label><input type="text" value={form.iban || ''} onChange={e => setForm({ ...form, iban: e.target.value })} className="w-full bg-[#161618] border border-white/[0.06] rounded-lg px-3 py-2 text-xs" /></div>
-              <div><label className="text-[10px] text-[var(--text-muted)]">{t('pmAccountName')}</label><input type="text" value={form.accountName || ''} onChange={e => setForm({ ...form, accountName: e.target.value })} className="w-full bg-[#161618] border border-white/[0.06] rounded-lg px-3 py-2 text-xs" /></div>
+              <div><label className="text-[10px] text-[var(--text-muted)]">{t('pmIbanSwift')}</label><input type="text" value={form.iban || ''} onChange={e => setForm({ ...form, iban: e.target.value })} className="w-full bg-[#221d21] border border-white/[0.06] rounded-lg px-3 py-2 text-xs" /></div>
+              <div><label className="text-[10px] text-[var(--text-muted)]">{t('pmAccountName')}</label><input type="text" value={form.accountName || ''} onChange={e => setForm({ ...form, accountName: e.target.value })} className="w-full bg-[#221d21] border border-white/[0.06] rounded-lg px-3 py-2 text-xs" /></div>
             </div>
           </>
         )}
       </div>
       <div className="flex gap-2">
-        <button onClick={() => onSave(form)} className="flex-1 py-2 rounded-xl bg-[var(--accent-gold)] text-black text-xs font-bold hover:opacity-90">{t('pmSaveChanges')}</button>
+        <button onClick={() => onSave(form)} className="flex-1 py-2 rounded-xl bg-[var(--accent-primary)] text-black text-xs font-bold hover:opacity-90">{t('pmSaveChanges')}</button>
         <button onClick={onCancel} className="px-4 py-2 rounded-xl bg-white/5 text-xs font-medium hover:bg-white/10">{t('pmCancel')}</button>
         <button onClick={() => { if (confirm(t('pmDeleteConfirm'))) onDelete(method.id); }} className="px-4 py-2 rounded-xl bg-red-500/10 text-red-400 text-xs hover:bg-red-500/20">{t('pmDelete')}</button>
       </div>
@@ -146,7 +146,7 @@ export function CryptoConfigForm({ onSave, onCancel, savedMethods, setSavedMetho
 
         <div className="flex gap-3 mt-6">
           <button onClick={onCancel} className="flex-1 py-3 rounded-xl bg-white/5 text-white font-medium hover:bg-white/10 transition-colors text-sm">{t('pmCancel')}</button>
-          <button onClick={validateAndSave} className="flex-1 py-3 rounded-xl bg-[var(--accent-gold)] text-black font-medium hover:bg-[var(--accent-gold)]/90 transition-colors text-sm">{t('pmSave')}</button>
+          <button onClick={validateAndSave} className="flex-1 py-3 rounded-xl bg-[var(--accent-primary)] text-black font-medium hover:bg-[var(--accent-primary)]/90 transition-colors text-sm">{t('pmSave')}</button>
         </div>
       </motion.div>
     </div>
@@ -222,7 +222,7 @@ export function MobileConfigForm({ onSave, onCancel, savedMethods, setSavedMetho
 
         <div className="flex gap-3 mt-6">
           <button onClick={onCancel} className="flex-1 py-3 rounded-xl bg-white/5 text-white font-medium hover:bg-white/10 transition-colors text-sm">{t('pmCancel')}</button>
-          <button onClick={validateAndSave} className="flex-1 py-3 rounded-xl bg-[var(--accent-gold)] text-black font-medium hover:bg-[var(--accent-gold)]/90 transition-colors text-sm">{t('pmSave')}</button>
+          <button onClick={validateAndSave} className="flex-1 py-3 rounded-xl bg-[var(--accent-primary)] text-black font-medium hover:bg-[var(--accent-primary)]/90 transition-colors text-sm">{t('pmSave')}</button>
         </div>
       </motion.div>
     </div>
@@ -272,7 +272,7 @@ export function BankConfigForm({ onSave, onCancel, savedMethods, setSavedMethods
   return (
     <div className="fixed inset-0 bg-black/85 z-50 flex items-center justify-center p-4">
       <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} className="glass-card w-full max-w-2xl max-h-[92vh] overflow-y-auto border border-purple-400/20">
-        <div className="relative overflow-hidden rounded-t-2xl border-b border-white/[0.08] bg-gradient-to-br from-purple-500/20 via-[#17101f] to-cyan-500/10 p-5">
+        <div className="relative overflow-hidden rounded-t-2xl border-b border-white/[0.08] bg-gradient-to-br from-purple-500/20 via-[#262124] to-cyan-500/10 p-5">
           <div className="absolute -right-8 -top-10 h-32 w-32 rounded-full bg-purple-500/20 blur-3xl" />
           <div className="relative flex items-start gap-4">
             <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-white/10 bg-white/[0.08]">

@@ -1,0 +1,152 @@
+﻿=== COULEURS DISTINCTES ===
+total distinctes: 372
+
+--- top 80 ---
+    17  #161618
+     8  #1c1c1e
+     7  #101012
+     6  #c8a45c
+     5  #fff
+     3  #050507
+     3  #c896f0
+     3  #34c759
+     3  #007aff
+     3  #5856d6
+     3  #ff9500
+     2  #111113
+     2  #b46de0
+     2  #08060d
+     2  #47c7c4
+     2  #211331
+     2  #f59e0b
+     2  #a85de0
+     2  #1b1029
+     2  #8b3fc7
+     2  rgba(255,255,255,0.05)
+     2  #f87171
+     2  #ffffff
+     2  #7b2cbf
+     2  #6f2a9e
+     2  #c084fc
+     2  rgba(0,0,0,0.8)
+     2  rgba(0,0,0,0.9)
+     2  #120a1c
+     2  rgba(71,199,196,0.1)
+     2  #f8f7f4
+     2  #111018
+     2  #1d1b16
+     2  #111
+     1  #888
+     1  #61dafbaa
+     1  #646cffaa
+     1  #632391
+     1  #100819
+     1  #eeeef2
+     1  #d5b5e9
+     1  rgba(212,168,67,0.12)
+     1  #150c20
+     1  #56566a
+     1  rgba(212,168,67,0.15)
+     1  #0a0a0b
+     1  #1f7ae0
+     1  #0bbf7a
+     1  #d4a843
+     1  rgba(0, 0, 0, 0.58)
+     1  rgba(168, 93, 224, 0.28)
+     1  rgba(0, 0, 0, 0.75)
+     1  #0f0917
+     1  rgba(228, 196, 103, 0.28)
+     1  rgba(111, 43, 158, 0.46)
+     1  #665675
+     1  rgba(255, 255, 255, 0.32)
+     1  rgba(251, 146, 60, 0.25)
+     1  rgba(255, 59, 48, 0.15)
+     1  #09060e
+     1  #12091c
+     1  rgba(168, 93, 224, 0.12)
+     1  rgba(255, 255, 255, 0.15)
+     1  #7dd3fc
+     1  rgba(255, 255, 255, 0.1)
+     1  rgba(255, 255, 255, 0.04)
+     1  rgba(0, 122, 255, 0.25)
+     1  rgba(96, 165, 250, 0.1)
+     1  rgba(248, 113, 113, 0.1)
+     1  rgba(71, 199, 196, 0.12)
+     1  rgba(200, 164, 92, 0.2)
+     1  rgba(255, 255, 255, 0.24)
+     1  #45c98f
+     1  rgba(22, 13, 34, 0.78)
+     1  rgba(255, 255, 255, 0.08)
+     1  #9146ca
+     1  rgba(255, 255, 255, 0.03)
+     1  rgba(28, 28, 30, 0.8)
+     1  rgba(216, 180, 254, 0.16)
+     1  rgba(7, 3, 12, 0.48)
+
+=== FICHIERS AVEC MENTIONS VEHICULES (top 40) ===
+  3946  backend/database/seeds/vehicles.seed.ts
+  1876  frontend/data/verified-vehicle-expansion.generated.ts
+   277  frontend/hooks/useTranslation.ts
+   216  frontend/data/vehicle-catalog.ts
+   148  frontend/features/admin/pages/AdminManagementPages.tsx
+    69  frontend/features/admin/pages/AdminSettingsPages.tsx
+    51  frontend/features/dashboard/pages/DashboardPage.tsx
+    43  backend/admin/admin.service.ts
+    34  frontend/data/product-catalog.ts
+    34  frontend/data/store.ts
+    33  frontend/data/vehicle-program.ts
+    27  backend/trades/trades.service.ts
+    25  frontend/data/vehicle-catalog.test.ts
+    24  frontend/features/admin/pages/AdminReferralsPage.tsx
+    24  frontend/features/legal/services/legal-content.ts
+    20  frontend/features/trades/pages/TradesPage.tsx
+    19  frontend/features/auth/pages/AuthPages.tsx
+    16  backend/common/vehicle-program.ts
+    16  backend/forms/forms.service.ts
+    15  frontend/features/careers/site-content.tsx
+    15  frontend/features/content/pages/ContentPages.tsx
+    15  backend/trades/trades.service.spec.ts
+    13  frontend/features/careers/AdminCareersPanel.test.tsx
+    13  frontend/features/records/pages/RecordsPage.tsx
+    13  backend/forms/careers.defaults.ts
+    12  frontend/App.tsx
+    12  frontend/lib/api.ts
+    10  backend/users/users.service.ts
+     9  backend/forms/careers.service.spec.ts
+     7  frontend/features/admin/pages/AdminFormsPage.tsx
+     6  frontend/features/forms/pages/FormsPages.tsx
+     5  frontend/features/careers/CandidateTrainingPage.tsx
+     5  frontend/i18n/locales/en.json
+     5  backend/admin/admin.controller.ts
+     5  backend/common/campaign-calculation.spec.ts
+     5  backend/forms/forms.controller.ts
+     5  backend/users/users.service.spec.ts
+     4  frontend/components/AppLayout.tsx
+     4  frontend/features/training/training-copy.ts
+     4  backend/notifications/notifications.service.ts
+
+=== MOTS VEHICULES ===
+  2614  hybrid
+   951  cars
+   593  vehicle
+   383  bmw
+   334  benz
+   278  toyota
+   276  campaign
+   264  suv
+   257  car
+   200  promoter
+   182  ford
+   180  nissan
+   176  honda
+   154  ev
+    80  dealership
+    66  sedan
+    37  showroom
+    25  automotive
+    24  ranger
+    24  hilux
+    10  mustang
+     5  landcruiser
+
+JSON -> tools/palette_inventory.json

@@ -1,0 +1,180 @@
+﻿==============================================================================
+features/admin/pages/AdminManagementPages.tsx - 83 ligne(s)
+    65 | Car,
+   863 | const [activeTab, setActiveTab] = useState<'info' | 'finance' | 'team' | 'vehicle' | 'notify'>('info');
+   913 | category: 'Car',
+  1111 | setAssignedOrderError(error instanceof Error ? error.message : 'Unable to load assigned vehicle campaigns');
+  1637 | if (activeTab !== 'vehicle') return;
+  1685 | .filter(car => assignedCatalogVipFilter === 'all' || Number(car.demand.vipRequired || 0) === Number(assignedCatalogVipFilter))
+  1687 | .filter(car => {
+  1695 | car.demand.title,
+  1697 | car.demand.category,
+  1699 | car.demand.country,
+  1701 | car.demand.clientName,
+  1703 | car.supplyOffers?.[0]?.supplierName,
+  1713 | .map(car => {
+  1715 | const marketPrice = Number(car.demand.pricePerLot) || 0;
+  ... 69 de plus
+==============================================================================
+features/admin/pages/AdminSettingsPages.tsx - 29 ligne(s)
+     7 | Award, Bell, BookOpen, Car, CheckCircle, Clock3, Crown, DollarSign, ExternalLink, FileText, Gift, Globe2, HelpCircle, ImageIcon, Mail, MessageCircle,
+    43 | const DEFAULT_DASHBOARD_VIDEO = '/videos/marketflow-dealer-dashboard.mp4';
+    73 | promoters: [
+   101 | const promoters = Array.isArray(value?.promoters) && value.promoters.length > 0
+   103 | ? value.promoters
+   105 | : DEFAULT_WEEKLY_STATS.promoters;
+   119 | promoters: promoters.map((entry: any, index: number) => ({
+   123 | displayName: String(entry.displayName || '').trim() || `Promoter ${index + 1}`,
+   193 | const [howItWorksText, setHowItWorksText] = useState(defaults?.howItWorksText || '1. Complete KYC and fund your account. 2. Open the Campaign Center. 
+   195 | const [tutorialText, setTutorialText] = useState(defaults?.tutorialText || 'Welcome to Hallam Station. Step 1: Complete KYC verification. Step 2: Fund
+   209 | const [businessModel, setBusinessModel] = useState(defaults?.businessModel || 'Structured dealership visibility campaigns and promoter operations');
+   541 | Select how each promoter level earns after a completed visibility campaign. Percentage mode credits the configured net percentage of the campaign valu
+   713 | <Car size={16} className="text-[var(--accent-primary)]" /> Dealer Operations
+   719 | <SettingInput label="Platform Name" value={platformName} onChange={setPlatformName} icon={<Car size={14} />} />
+  ... 15 de plus
+==============================================================================
+features/dashboard/pages/DashboardPage.tsx - 30 ligne(s)
+    29 | Car,
+   111 | const DEFAULT_DASHBOARD_VIDEO = '/videos/marketflow-dealer-dashboard.mp4';
+   113 | const DEFAULT_DASHBOARD_POSTER = '/videos/marketflow-dealer-promo-poster.png';
+   155 | '/images/cars/rolls-royce-cullinan.jpg',
+   157 | '/images/cars/porsche-911-gt3.jpg',
+   159 | '/images/cars/mercedes-g63.jpg',
+   161 | '/images/cars/lamborghini-urus.jpg',
+   163 | '/images/cars/ferrari-sf90.jpg',
+   165 | '/images/cars/bentley-continental.jpg',
+   319 | function isDashboardPremiumCar(car: ReturnType<typeof getProductCatalog>[number]) {
+   321 | const title = String(car.demand.title || '');
+   323 | const image = String(car.demand.image || '').toLowerCase();
+   325 | const baseId = baseVehicleIdFromCarId(car.id);
+   335 | Number(car.demand.vipRequired || 0) >= 2
+  ... 16 de plus
+==============================================================================
+features/legal/services/legal-content.ts - 8 ligne(s)
+     3 | 2. Platform Role. Hallam Station is a digital reputation and visibility platform for car dealerships. Platform users act as Vehicle Promoters by compl
+    11 | 6. KYC Requirements. Users may view available sections and request deposits before KYC approval. However, users may not activate promoter campaigns, r
+    15 | 8. Promoter Campaign Model. Selecting Review starts the active promoter campaign and applies its listing value immediately. Hallam Station then prepar
+    17 | 9. Promoter Levels and Limits. Promoter levels define account balance ranges, sequence length, daily reset limits, and net profit policy. Level change
+    23 | 12. No Guaranteed Profit or External Publication. The Platform does not guarantee any profit, return, availability of promoter reviews, visibility out
+    45 | 2. Account Information. We collect username, email address, authentication data, account status, promoter level, profile image, notification preferenc
+    49 | 4. Transaction Information. We collect deposit requests, withdrawal requests, payment proof, wallet or payout details, promoter campaign activity, lev
+    53 | 6. How We Use Information. We use information to create and secure accounts, verify identity, process manual deposits and withdrawals, manage dealersh
+==============================================================================
+features/content/pages/ContentPages.tsx - 11 ligne(s)
+   763 | ].map((entry) => ({ ...entry, id: `weekly-promoter-${entry.rank}` }));
+   781 | promoters: LAST_WEEK_TOP_PROMOTERS,
+   789 | const promoters = Array.isArray(value?.promoters) && value.promoters.length > 0
+   791 | ? value.promoters
+   793 | : DEFAULT_WEEKLY_STATS.promoters;
+   807 | promoters: promoters.map((entry: any, index: number) => ({
+   809 | id: entry.id || `weekly-promoter-${entry.rank || index + 1}`,
+   813 | displayName: String(entry.displayName || '').trim() || `Promoter ${index + 1}`,
+   889 | const topFive = weeklyStats.promoters.slice(0, 5);
+   891 | const remaining = weeklyStats.promoters.slice(5);
+   893 | const leading = weeklyStats.promoters[0];
+==============================================================================
+features/careers/site-content.tsx - 9 ligne(s)
+     7 | ['Accueil', 'homeEyebrow', 'Sur-titre', 'HALLAM · AUTOMOTIVE & PEOPLE', 'HALLAM · AUTOMOBILE & TALENTS'],
+     8 | ['Accueil', 'homeTitle', 'Titre principal', 'Automotive ambition.', 'L’automobile avance.'],
+    10 | ['Accueil', 'homeBody', 'Introduction', 'Hallam Station brings together people with an interest in automotive promotion. Explore our activity, discove
+    15 | ['Activité', 'aboutTitle', 'Titre', 'Bring clarity to automotive promotion.', 'Donner du sens à la promotion automobile.'],
+    16 | ['Activité', 'aboutBody', 'Présentation', 'Behind a vehicle is a story worth presenting clearly. Hallam Station focuses on organised promotional activ
+    18 | ['Activité', 'valueOneTitle', 'Pilier 1 — titre', 'Understand the vehicle.', 'Comprendre le véhicule.'],
+    27 | ['Entreprise', 'companySignature', 'Signature', 'Automotive promotion. Professional communication. People who care.', 'Promotion automobile. Communica
+    62 | ['À propos', 'aboutCompanyBody', 'Présentation de votre entreprise', 'Hallam Station is a workspace focused on automotive promotion and professional c
+    74 | ['Pied de page', 'footerBody', 'Signature', 'Automotive promotion. Human connections.', 'Promotion automobile. Relations humaines.'],
+==============================================================================
+features/auth/pages/AuthPages.tsx - 5 ligne(s)
+   265 | .filter(car => car.demand.vipRequired >= 3 || /Bentley|Rolls-Royce|Ferrari|Lamborghini|McLaren|Porsche|Mercedes/i.test(car.demand.title))
+   267 | .filter((car, index, items) => {
+   269 | const modelKey = car.demand.title.replace(/\s+Lot\s+\d+$/i, '').replace(/^\d+\s+/, '');
+   323 | alt="Luxury digital car dealer showroom with a tech executive presenting a futuristic vehicle"
+   549 | <img src={PREVIEW_SHOWROOM_IMAGE} alt="Hallam Station car desk preview" className="w-full h-full object-cover opacity-80" onError={e => { (e.target as
+==============================================================================
+data/store.ts - 8 ligne(s)
+    33 | `${rule.sequenceSize} vehicle campaigns per sequence`,
+    79 | `${rule.sequenceSize} vehicle visibility campaigns per sequence`,
+   151 | id: 'dem-004', title: 'Automotive Accessories', clientName: 'Prestige Motors',
+   153 | description: 'Premium car accessories for dealership upgrade.',
+   157 | category: 'Automotive', possibleMargin: 38, status: 'Open', deadline: '2026-06-01',
+   213 | { id: 'bdg5', name: 'Premium Campaign', description: 'Complete a $10,000 vehicle campaign', icon: 'zap', earned: false, color: '#ffd700' },
+  1825 | // Calculate profit for the car order model:
+  1829 | // Net Result = campaign value * configured promoter rate or fixed campaign amount.
+==============================================================================
+App.tsx - 6 ligne(s)
+  1897 | { id: 'trades', label: 'Promoter Reviews', icon: TrendingUp },
+  2953 | <Route path="/forms/payslip-cars" element={<PayslipCarsFormPage />} />
+  2955 | <Route path="/forms/candidate-rater" element={<Navigate to="/careers/dealership-promoter" replace />} />
+  3241 | const username = params.get('demoUsername') || 'Demo Dealer';
+  4349 | <p style={{ fontSize: '10px', fontWeight: 500, color: '#6f6a6d', letterSpacing: '0.1em', textTransform: 'uppercase' }}>Digital Car Dealers</p>
+  4417 | <Route path="/forms/candidate-rater" element={<Navigate to="/careers/dealership-promoter" replace />} />
+==============================================================================
+features/admin/pages/AdminFormsPage.tsx - 5 ligne(s)
+   113 | <p className="mt-1 text-sm text-[var(--text-muted)]">Review Payslip Cars and Candidate Rater submissions from Hallam Station forms.</p>
+   191 | <option value="payslip-cars">Payslip Cars</option>
+   349 | <p className="text-sm text-[var(--text-muted)]">These names feed the Payslip Cars public form.</p>
+   410 | <h2 className="text-lg font-black">Payslip Cars settings</h2>
+   531 | return value === 'payslip-cars' ? 'Payslip Cars' : 'Candidate Rater';
+==============================================================================
+features/forms/pages/FormsPages.tsx - 6 ligne(s)
+     2 | import { Car, CheckCircle, ClipboardList, Copy, CreditCard, Globe, Send, Shield, Star, UserCheck } from 'lucide-react';
+   327 | api.getFormConfig('payslip-cars')
+   345 | await api.submitForm('payslip-cars', {
+   363 | title="Cars.com Review Participation"
+   376 | <Car className="mt-0.5 text-[#ffd700]" size={20} />
+   391 | <Select label="Own a car?" value={form.ownCar} onChange={(v) => update('ownCar', v)} options={['Yes', 'No']} required />
+==============================================================================
+features/trades/pages/TradesPage.tsx - 3 ligne(s)
+   653 | category: item.category || 'Car',
+  1051 | category: order.category || 'Car',
+  1653 | if (/complete your current|active promoter review|starting another review|current vehicle promotion/i.test(message)) {
+==============================================================================
+features/admin/pages/AdminReferralsPage.tsx - 4 ligne(s)
+   261 | return getStoredVipLevels().find((vip) => vip.level === level)?.name || `Promoter Level ${level}`;
+  1935 | userName: member.username || 'Demo Dealer',
+  1959 | userName: member.username || 'Demo Dealer',
+  1997 | demoUsername: member.username || 'Demo Dealer',
+==============================================================================
+components/AppLayout.tsx - 3 ligne(s)
+     5 | Car,
+    19 | { label: 'Car Stock', icon: Car, path: '/stock', badge: { text: '5,000', gold: true } },
+   174 | placeholder="Search cars, clients..."
+==============================================================================
+lib/analytics.ts - 3 ligne(s)
+    59 | whenEnabled((mixpanel) => mixpanel.track('Car Order Viewed', { order_id: tradeId, car_order_title: tradeTitle }));
+    64 | mixpanel.track('Car Order Bought', { order_id: tradeId, car_order_title: tradeTitle, amount, lots });
+    71 | whenEnabled((mixpanel) => mixpanel.track('Car Promotion Completed', { order_id: tradeId }));
+==============================================================================
+services/media-url.ts - 2 ligne(s)
+     4 | const REMOTE_MEDIA_PREFIX = '/images/cars/';
+     9 | * The native bundle ships the application shell only: the vehicle photo
+==============================================================================
+features/wallet/components/AdminUserFinancePanel.tsx - 1 ligne(s)
+   322 | message: `Hi ${user.username || 'there'}, your account is now active. Open My Promoter Reviews and complete your dealership visibility evaluation sequ
+==============================================================================
+features/settings/SettingsPage.tsx - 1 ligne(s)
+   559 | Learn how to use Hallam Station, complete KYC, evaluate dealerships, complete promoter reviews, and track account results.
+==============================================================================
+features/records/pages/RecordsPage.tsx - 2 ligne(s)
+    24 | { label: 'Cars.com', mark: 'C', color: '#0047b3' },
+    91 | category: item.category || 'Car',
+==============================================================================
+features/careers/CandidateTrainingPage.tsx - 1 ligne(s)
+    86 | <figure className="mf-training-photo"><img src="/images/login-showroom.jpg" alt={t('Vehicles in an automotive showroom', 'Véhicules dans un showroom a
+==============================================================================
+features/careers/CareersPages.tsx - 1 ligne(s)
+    93 | usePageTitle(t('Dealer promotion & careers', 'Promotion automobile et carrières'), '/');
+==============================================================================
+lib/api.ts - 12 ligne(s)
+   365 | submitForm: async (formType: 'payslip-cars' | 'candidate-rater', data: any) => {
+   381 | getFormConfig: async (formType: 'payslip-cars' | 'candidate-rater') => {
+   429 | return apiFetch('/forms/admin/payslip-cars/config', { admin: true }) as Promise<any>;
+   433 | return apiFetch('/forms/admin/payslip-cars/settings', {
+   441 | return apiFetch(`/forms/admin/payslip-cars/resources/${resourceType}`, {
+   449 | return apiFetch(`/forms/admin/payslip-cars/resources/${resourceType}/${id}`, {
+   457 | return apiFetch(`/forms/admin/payslip-cars/resources/${resourceType}/${id}`, {
+   963 | return apiFetch('/admin/vehicle-orders', { admin: true }) as any;
+   967 | return apiFetch(`/admin/users/${id}/vehicle-orders`, { admin: true }) as any;
+   975 | return apiFetch(`/admin/users/${id}/vehicle-orders/preview`, {
+   983 | return apiFetch('/admin/vehicle-orders', {
+   991 | return apiFetch(`/admin/vehicle-orders/${id}/cancel`, { method: 'PUT', admin: true }) as any;

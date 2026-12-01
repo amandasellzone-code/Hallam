@@ -12,18 +12,18 @@ import { PlatformSettings } from '../entities/platform-settings.entity';
 import { SupportContactSettings } from '../entities/support-contact.entity';
 import { Notification } from '../entities/notification.entity';
 import { UserPaymentMethod } from '../entities/user-payment-method.entity';
-import { AssignedVehicleOrder } from '../entities/assigned-vehicle-order.entity';
+import { AssignedProductOrder } from '../entities/assigned-product-order.entity';
 import { NotificationsService } from '../notifications/notifications.service';
 import {
   getMinimumBalanceForVipFromProgram,
-  getVehicleVipRuleFromProgram,
+  getProductVipRuleFromProgram,
   normalizeVipProgram,
   normalizeProfitPolicy,
-} from '../common/vehicle-program';
+} from '../common/product-program';
 import { normalizeSalaryMilestones } from '../common/salary-program';
 import { DailyScoreService } from '../daily-score/daily-score.service';
 import * as bcrypt from 'bcrypt';
-import { money, projectCampaignSequence } from '../common/campaign-calculation';
+import { money, projectDataTaskSequence } from '../common/data-task-calculation';
 
 const DEFAULT_PAYOUT_METHOD_TYPES = {
   crypto: true,
@@ -68,7 +68,7 @@ export class AdminService {
     @InjectRepository(SupportContactSettings) private contactsRepo: Repository<any>,
     @InjectRepository(Notification) private notifRepo: Repository<any>,
     @InjectRepository(UserPaymentMethod) private paymentMethodRepo: Repository<any>,
-    @InjectRepository(AssignedVehicleOrder) private assignedVehicleOrderRepo: Repository<any>,
+    @InjectRepository(AssignedProductOrder) private assignedProductOrderRepo: Repository<any>,
     private notificationsService: NotificationsService,
     private dailyScoreService?: DailyScoreService,
   ) {}
@@ -180,7 +180,7 @@ export class AdminService {
       await this.resetUserOrders(id, {
         reason: 'vip_change',
         title: 'VIP status changed',
-        message: 'Your promoter level has changed. Confirm your new status to continue.',
+        message: 'Your partner level has changed. Confirm your new status to continue.',
         metadata: { vipLevel: updates.vipLevel, userRefresh: true, vipStatusChanged: true },
       });
     }
@@ -257,11 +257,11 @@ export class AdminService {
   async updateVip(id: string, level: number) {
     const normalizedLevel = Math.max(0, Math.min(4, Math.floor(Number(level) || 0)));
     await this.userRepo.update(id, { vipLevel: normalizedLevel });
-    await this.dailyScoreService?.resetUserDailyScore(id, 'promoter_level_changed');
+    await this.dailyScoreService?.resetUserDailyScore(id, 'partner_level_changed');
     await this.resetUserOrders(id, {
       reason: 'vip_change',
       title: 'VIP status changed',
-      message: 'Your promoter level has changed. Confirm your new status to continue.',
+      message: 'Your partner level has changed. Confirm your new status to continue.',
       metadata: { vipLevel: normalizedLevel, userRefresh: true, vipStatusChanged: true },
     });
     return this.userRepo.findOne({ where: { id } });
@@ -311,25 +311,25 @@ export class AdminService {
     const user = await this.userRepo.findOne({ where: { id: userId } });
     if (!user) throw new NotFoundException('User not found');
     if (!user.kycVerified || user.kycStatus !== 'approved') {
-      throw new BadRequestException('KYC approval is required before requesting a promoter level upgrade');
+      throw new BadRequestException('KYC approval is required before requesting a partner level upgrade');
     }
 
     const targetLevel = Number(data.targetLevel ?? data.toLevel);
     if (!Number.isInteger(targetLevel) || targetLevel < 1 || targetLevel > 4) {
-      throw new BadRequestException('Invalid promoter level');
+      throw new BadRequestException('Invalid partner level');
     }
     if (targetLevel <= Number(user.vipLevel || 0)) {
-      throw new BadRequestException('Target promoter level must be higher than current level');
+      throw new BadRequestException('Target partner level must be higher than current level');
     }
 
     const pending = await this.vipRepo.findOne({ where: { userId, status: 'pending' } });
-    if (pending) throw new BadRequestException('You already have a pending promoter level request');
+    if (pending) throw new BadRequestException('You already have a pending partner level request');
 
     const platformSettings = await this.getPlatformSettings();
     const requiredBalance = getMinimumBalanceForVipFromProgram(targetLevel, platformSettings.vipLevels);
     const userBalance = Number(user.balance) || 0;
     if (userBalance < requiredBalance) {
-      throw new BadRequestException(`Your balance must be at least $${requiredBalance.toLocaleString('en-US')} to request this promoter level`);
+      throw new BadRequestException(`Your balance must be at least $${requiredBalance.toLocaleString('en-US')} to request this partner level`);
     }
 
     const upgrade = this.vipRepo.create({
@@ -351,8 +351,8 @@ export class AdminService {
     await this.notificationsService.create({
       userId,
       type: 'info',
-      title: 'Promoter level request submitted',
-      message: 'Your promoter level request is under review.',
+      title: 'Partner level request submitted',
+      message: 'Your partner level request is under review.',
       metadata: { action: 'vip_upgrade_pending', vipUpgradeId: saved.id, targetLevel },
     });
 
@@ -363,8 +363,8 @@ export class AdminService {
     await Promise.all(admins.map((admin: any) => this.notificationsService.create({
       userId: admin.id,
       type: 'warning',
-      title: 'Promoter level request pending',
-      message: `${user.username || user.email} requested a promoter level update.`,
+      title: 'Partner level request pending',
+      message: `${user.username || user.email} requested a partner level update.`,
       metadata: { action: 'admin_vip_upgrade_pending', vipUpgradeId: saved.id, userId, targetLevel },
     })));
 
@@ -373,8 +373,8 @@ export class AdminService {
 
   async approveVipUpgrade(id: string) {
     const upgrade = await this.vipRepo.findOne({ where: { id } });
-    if (!upgrade) throw new NotFoundException('Promoter level request not found');
-    if (upgrade.status !== 'pending') throw new BadRequestException('Only pending promoter level requests can be approved');
+    if (!upgrade) throw new NotFoundException('Partner level request not found');
+    if (upgrade.status !== 'pending') throw new BadRequestException('Only pending partner level requests can be approved');
 
     upgrade.status = 'approved';
     const saved = await this.vipRepo.manager.transaction(async (manager) => {
@@ -382,20 +382,20 @@ export class AdminService {
       await manager.update(User, { id: upgrade.userId }, { vipLevel: upgrade.targetLevel });
       return upgrade;
     });
-    await this.dailyScoreService?.resetUserDailyScore(upgrade.userId, 'promoter_level_changed');
+    await this.dailyScoreService?.resetUserDailyScore(upgrade.userId, 'partner_level_changed');
 
     await this.resetUserOrders(upgrade.userId, {
       reason: 'vip_upgrade',
       title: 'VIP status changed',
-      message: 'Your promoter level has changed. Confirm your new status to continue.',
+      message: 'Your partner level has changed. Confirm your new status to continue.',
       metadata: { vipLevel: upgrade.targetLevel, userRefresh: true, vipStatusChanged: true },
     });
 
     await this.notificationsService.create({
       userId: upgrade.userId,
       type: 'success',
-      title: 'Promoter level activated',
-      message: 'Your new promoter level is now active.',
+      title: 'Partner level activated',
+      message: 'Your new partner level is now active.',
       metadata: {
         action: 'vip_upgrade_approved',
         vipUpgradeId: upgrade.id,
@@ -409,16 +409,16 @@ export class AdminService {
 
   async rejectVipUpgrade(id: string) {
     const upgrade = await this.vipRepo.findOne({ where: { id } });
-    if (!upgrade) throw new NotFoundException('Promoter level request not found');
-    if (upgrade.status !== 'pending') throw new BadRequestException('Only pending promoter level requests can be rejected');
+    if (!upgrade) throw new NotFoundException('Partner level request not found');
+    if (upgrade.status !== 'pending') throw new BadRequestException('Only pending partner level requests can be rejected');
 
     upgrade.status = 'rejected';
     const saved = await this.vipRepo.save(upgrade);
     await this.notificationsService.create({
       userId: upgrade.userId,
       type: 'error',
-      title: 'Promoter level request rejected',
-      message: 'Your promoter level request was not approved. Please contact support if you need help.',
+      title: 'Partner level request rejected',
+      message: 'Your partner level request was not approved. Please contact support if you need help.',
       metadata: { action: 'vip_upgrade_rejected', vipUpgradeId: upgrade.id },
     });
 
@@ -499,15 +499,15 @@ export class AdminService {
     return { success: true, id: methodId };
   }
 
-  async getAssignedVehicleOrders(userId?: string) {
+  async getAssignedProductOrders(userId?: string) {
     const where = userId ? { userId } : {};
-    const orders = await this.assignedVehicleOrderRepo.find({
+    const orders = await this.assignedProductOrderRepo.find({
       where,
       order: { createdAt: 'DESC' },
       relations: ['user'],
     });
     if (!userId) return orders;
-    const preview = await this.previewVehicleOrders(userId);
+    const preview = await this.previewProductOrders(userId);
     return orders.map(order => {
       if (!['pending', 'active'].includes(order.status)) return order;
       const position = preview.positions.find(row => row.sequencePosition === Number(order.sequencePosition));
@@ -527,14 +527,14 @@ export class AdminService {
     });
   }
 
-  async previewVehicleOrders(userId: string, draft?: { sequencePosition?: number; overridePrice?: number }) {
+  async previewProductOrders(userId: string, draft?: { sequencePosition?: number; overridePrice?: number }) {
     const user = await this.userRepo.findOne({ where: { id: userId } });
     if (!user) throw new NotFoundException('User not found');
     const settings = await this.getPlatformSettings();
     const vipLevel = Number(user.vipLevel) || 0;
-    const rule = getVehicleVipRuleFromProgram(vipLevel, settings.vipLevels);
+    const rule = getProductVipRuleFromProgram(vipLevel, settings.vipLevels);
     const sequenceTotal = rule.sequenceSize;
-    const assignedOrders = await this.assignedVehicleOrderRepo.find({
+    const assignedOrders = await this.assignedProductOrderRepo.find({
       where: { userId, status: In(['pending', 'active']) },
       order: { sequencePosition: 'ASC', createdAt: 'ASC' },
     });
@@ -554,7 +554,7 @@ export class AdminService {
         { sequencePosition: position, overridePrice: money(Number(draft.overridePrice)), status: 'pending' },
       ];
     }
-    return projectCampaignSequence({
+    return projectDataTaskSequence({
       balance: Number(user.balance) || 0,
       completed: Number(user.currentSequenceCompleted) || 0,
       sequenceTotal,
@@ -569,17 +569,17 @@ export class AdminService {
     });
   }
 
-  async assignVehicleOrder(data: any) {
+  async assignProductOrder(data: any) {
     const userId = String(data.userId || '').trim();
     const user = await this.userRepo.findOne({ where: { id: userId } });
     if (!user) throw new NotFoundException('User not found');
 
     const vipLevel = Number(user.vipLevel) || 0;
     const platformSettings = await this.getPlatformSettings();
-    const rule = getVehicleVipRuleFromProgram(vipLevel, platformSettings.vipLevels);
+    const rule = getProductVipRuleFromProgram(vipLevel, platformSettings.vipLevels);
     const sequencePosition = Number(data.sequencePosition);
     if (!Number.isInteger(sequencePosition) || sequencePosition < 1 || sequencePosition > rule.sequenceSize) {
-      throw new BadRequestException(`Sequence position must be between 1 and ${rule.sequenceSize} for this promoter level`);
+      throw new BadRequestException(`Sequence position must be between 1 and ${rule.sequenceSize} for this partner level`);
     }
 
     const overridePrice = money(Number(data.overridePrice));
@@ -588,10 +588,10 @@ export class AdminService {
     }
 
     const title = String(data.title || '').trim();
-    if (!title) throw new BadRequestException('Car title is required');
+    if (!title) throw new BadRequestException('Product name is required');
 
     const currentBalance = Number(user.balance) || 0;
-    const preview = await this.previewVehicleOrders(userId, { sequencePosition, overridePrice });
+    const preview = await this.previewProductOrders(userId, { sequencePosition, overridePrice });
     const calculation = preview.positions.find(position => position.sequencePosition === sequencePosition);
     if (!calculation || sequencePosition < preview.nextExecutionPosition) {
       throw new BadRequestException('This campaign position has already been completed');
@@ -601,7 +601,7 @@ export class AdminService {
     const projectedNegativeBalance = calculation.projectedNegativeBalance;
     const profit = calculation.profit;
 
-    const existing = await this.assignedVehicleOrderRepo.findOne({
+    const existing = await this.assignedProductOrderRepo.findOne({
       where: {
         userId,
         sequencePosition,
@@ -612,9 +612,9 @@ export class AdminService {
       throw new BadRequestException(`This user already has an open reserved campaign at position ${sequencePosition}`);
     }
 
-    const order = this.assignedVehicleOrderRepo.create({
+    const order = this.assignedProductOrderRepo.create({
       userId,
-      vehicleId: String(data.vehicleId || '').trim(),
+      productId: String(data.productId || '').trim(),
       title,
       category: String(data.category || 'Vehicle').trim() || 'Vehicle',
       vipLevel,
@@ -640,17 +640,17 @@ export class AdminService {
       },
     });
 
-    return this.assignedVehicleOrderRepo.save(order);
+    return this.assignedProductOrderRepo.save(order);
   }
 
-  async cancelAssignedVehicleOrder(id: string) {
-    const order = await this.assignedVehicleOrderRepo.findOne({ where: { id } });
+  async cancelAssignedProductOrder(id: string) {
+    const order = await this.assignedProductOrderRepo.findOne({ where: { id } });
     if (!order) throw new NotFoundException('Reserved campaign not found');
     if (order.status === 'consumed') {
       throw new BadRequestException('Consumed reserved campaigns cannot be cancelled');
     }
     order.status = 'cancelled';
-    return this.assignedVehicleOrderRepo.save(order);
+    return this.assignedProductOrderRepo.save(order);
   }
 
   async resetUserOrders(userId: string, options: { reason?: string; message?: string; title?: string; metadata?: Record<string, any> } = {}) {
@@ -670,11 +670,11 @@ export class AdminService {
       });
 
       const platformSettings = await this.getPlatformSettings();
-      const sequenceSize = getVehicleVipRuleFromProgram(Number(user.vipLevel) || 0, platformSettings.vipLevels).sequenceSize;
+      const sequenceSize = getProductVipRuleFromProgram(Number(user.vipLevel) || 0, platformSettings.vipLevels).sequenceSize;
       const approvedSequenceOrders = sequenceTrades.filter((trade) => trade.status === 'payment_approved');
       const openSequenceOrders = sequenceTrades.filter((trade) => ['buying', 'ready_to_fulfill', 'payment_pending'].includes(trade.status));
 
-      const openAssignedOrders = await manager.find(AssignedVehicleOrder, {
+      const openAssignedOrders = await manager.find(AssignedProductOrder, {
         where: [
           { userId, status: 'pending' },
           { userId, status: 'active' },

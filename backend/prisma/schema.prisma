@@ -1,54 +1,49 @@
 // ─── Add to schema.prisma ────────────────────────────────────────────────────
+//
+// Catalogue produits Hallam.
+// La table `products` est alignee sur le schema Supabase deja deploye :
+// le modele vehicule de MarketFlow a ete remplace par le catalogue produits
+// de l'admin de reference (725 produits, categories SHOES, APPAREL,
+// ELECTRONICS, ACCESSORIES, JEWELRIES, WATCHES, FURNITURES).
 
-model Vehicle {
-  id           Int      @id @default(autoincrement())
-  stockRef     String   @unique @map("stock_ref")
-  brand        String
-  model        String
-  year         Int
-  color        String
-  mileageKm    Int      @default(0) @map("mileage_km")
-  priceUsd     Int      @map("price_usd")
-  vipRequired  Int      @default(0) @map("vip_required")
-  transmission String
-  fuelType     String   @map("fuel_type")
-  condition    String
-  imageUrl     String   @unique @map("image_url")  // no duplicate images
-  status       String   @default("available")
-  featured     Boolean  @default(false)
-  viewsCount   Int      @default(0) @map("views_count")
-  createdAt    DateTime @default(now()) @map("created_at")
-  updatedAt    DateTime @updatedAt @map("updated_at")
+model Product {
+  id          Int      @id @default(autoincrement())
+  externalId  Int?     @unique @map("external_id")
+  name        String
+  price       Decimal  @db.Decimal(12, 2)
+  category    String   @default("GENERAL")
+  description String?
+  imageUrl    String?  @map("image_url")
+  vipRequired Int      @default(1) @map("vip_required")
+  status      String   @default("available")
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
 
-  inquiries  VehicleInquiry[]
-  favorites  VehicleFavorite[]
-
+  @@index([category])
   @@index([vipRequired])
-  @@index([brand])
   @@index([status])
-  @@index([priceUsd])
-  @@map("vehicles")
+  @@map("products")
 }
 
-model VehicleInquiry {
+model ProductInquiry {
   id         String   @id @default(uuid())
-  vehicleId  Int      @map("vehicle_id")
+  productId  Int      @map("product_id")
   userId     String   @map("user_id")
-  type       String   @default("inquiry")  // inquiry | test_drive | offer
+  type       String   @default("inquiry")
   message    String?
   offerPrice Int?     @map("offer_price")
   status     String   @default("pending")
   createdAt  DateTime @default(now()) @map("created_at")
-  vehicle    Vehicle  @relation(fields: [vehicleId], references: [id])
-  @@map("vehicle_inquiries")
+  product    Product  @relation(fields: [productId], references: [id])
+  @@map("product_inquiries")
 }
 
-model VehicleFavorite {
+model ProductFavorite {
   id        String   @id @default(uuid())
-  vehicleId Int      @map("vehicle_id")
+  productId Int      @map("product_id")
   userId    String   @map("user_id")
   createdAt DateTime @default(now()) @map("created_at")
-  vehicle   Vehicle  @relation(fields: [vehicleId], references: [id])
-  @@unique([vehicleId, userId])
-  @@map("vehicle_favorites")
+  product   Product  @relation(fields: [productId], references: [id])
+  @@unique([productId, userId])
+  @@map("product_favorites")
 }

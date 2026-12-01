@@ -1,0 +1,143 @@
+﻿valeurs concernees: 142
+yourRanking                                | Your Top Dealers
+crTitle                                    | Vehicle Promoter Application
+crSubtitle                                 | Apply to join Hallam Station as a Vehicle Promoter and help dealership partners improve visibility, credibility, and buyer confidence.
+crExperience                               | Previous dealer-rating or online-review experience
+crHasCar                                   | Do you currently own or have regular access to a car?
+csApprovedMessage                          | Your application to be a Regular Dealership Rater has been approved.
+dashStarterPromoter                        | Starter Promoter
+dashBalanceDesc                            | Available capital for structured vehicle promotions and visibility reviews.
+dashFiveStarAria                           | Five-star promoter review standard
+dashGlobalNetwork                          | Global Automotive Network
+dashLeadingMarques                         | Leading marques represented across the dealer catalog
+dashCuratedCars                            | Curated premium cars from {n} verified lots
+dashCampaignNote                           | Selected dealer visibility campaigns are shown here. Your active sequence stays inside Campaign Center.
+dashSearchCars                             | Search cars...
+dashActivePromoterReview                   | Active promoter review
+dashDealerSignal                           | Dealer signal
+dashPromoterCampaign                       | Promoter campaign
+walletKycRequiredDesc                      | You can deposit and browse vehicle campaigns, but withdrawals unlock only after your KYC is approved.
+walletGoToPromoterReviews                  | Go to My Promoter Reviews
+tradeStepProcessingBalance                 | Processing promoter balance
+tradeStepConnecting                        | Connecting promoter identity
+tradeDraft1                                | The listing is positioned for stronger buyer confidence with a clear vehicle story, premium visibility cues, and trusted presentation signals.
+tradeDraft2                                | This promotion strengthens the vehicle profile by improving perceived credibility, buyer clarity, and high-intent discovery value.
+tradeDraft3                                | The listing presents a clean ownership narrative, professional vehicle context, and stronger visibility for qualified automotive buyers.
+tradeDraft4                                | The profile supports buyer confidence by combining accurate vehicle positioning with premium-market discovery signals.
+tradeDraft6                                | The vehicle profile is organized for stronger visibility, credible buyer evaluation, and a more confident purchase journey.
+tradeDraft8                                | This review supports a stronger digital reputation path for the vehicle, helping qualified buyers identify trusted listings faster.
+tradeDraft9                                | The vehicle is presented with a polished promotional structure designed to increase confidence and buyer attention.
+tradeDraft10                               | This promotion strengthens dealership visibility with controlled listing signals, trust context, and premium automotive positioning.
+tradeDraft12                               | The vehicle profile is prepared for premium visibility with clear details, confidence signals, and trusted promotional context.
+tradeCompleteEvalDesc                      | Complete this promoter evaluation at the current sequence position before progressing.
+tradeVerifiedDealerSource                  | Verified dealer source
+tradeVerifiedCarSource                     | Verified car source
+tradeVerifiedSourceDesc                    | Verified source for this promoter evaluation.
+tradeAssignedBusinessReg                   | Hallam Station assigned car source
+tradeErrCompletePendingReview              | Complete the pending promoter review before progressing.
+tradeHeaderDesc                            | Evaluate each dealership in sequence, complete its structured rating, then unlock the next profile.
+tradePromoterPerformanceStats              | Promoter Performance Stats
+tradePromoterCampaignSequence              | Promoter Campaign Sequence
+tradeLoadingCampaigns                      | Loading promoter campaigns...
+tradeKycMandatory                          | KYC verification is mandatory before starting promoter campaigns.
+tradePromoterDesk                          | Promoter Desk
+tradeVehicleDetailsReveal                  | Vehicle details reveal after launch.
+tradePromoterDeskActivity                  | Promoter desk activity
+tradeCurrentPromoterSequence               | Current promoter sequence
+tradePromoterCampaignLabel                 | Promoter Campaign
+tradeDealershipPrefix                      | Dealership:
+tradeVerifiedVehicle                       | Verified vehicle
+tradeCompleteKycBeforeCampaigns            | Complete KYC before promoter campaigns.
+tradeVisibilityReadyToComplete             | Promoter visibility ready to complete
+tradeReservedAccessDesc                    | Premium vehicles move through private collector clubs, concierge circles, celebrity access networks, and international buyer channels. This review routes visibility towar
+tradeIdentityConnected                     | Promoter identity connected
+tradeConnectingIdentity                    | Connecting promoter identity...
+tradeClearRequiredSuffix                   |  Clear the required balance to complete this active promoter review.
+tradePromoterProfit                        | Promoter profit
+tradePreparingEvaluation                   | Preparing promoter evaluation...
+tradeClearReviewSuffix                     | Clear the required balance to complete this active promoter review.
+recPromoterReview                          | Promoter Review
+recStructuredPromoterActivity              | Structured promoter visibility activity
+recPromoterEvaluation                      | Promoter evaluation
+recErrNegativeBalance                      | Your balance is negative. Make a deposit before completing this promoter review.
+recErrCompletionFailed                     | Promoter review completion failed. Refresh and try again.
+recActiveCompleteNowDesc                   | This promoter campaign is active. Complete it now to credit the result and unlock the next profile.
+recDraft1                                  | This dealership listing presents strong visibility signals, clear vehicle positioning, and a trustworthy buyer-facing profile.
+recDraft2                                  | The campaign improves dealership credibility by strengthening listing clarity, buyer confidence, and premium discovery value.
+recDraft3                                  | This promoter review supports stronger dealership reputation signals across high-intent automotive buyer environments.
+recDraft5                                  | This campaign helps the dealership profile communicate reliability, vehicle quality, and a clearer purchase path.
+recDraft6                                  | The promotion strengthens buyer trust with structured visibility signals and a consistent dealer reputation profile.
+teamDemoDealerFallback                     | Demo Dealer
+authSecurityTicker                         | Hallam Station helps car dealerships improve online reputation, visibility, and customer trust through a structured promoter review system managed by platform users. Prot
+authFeature1Title                          | Structured Promoter Reviews
+authFeature1Desc                           | Evaluate dealership profiles through guided, consistent reputation sequences.
+authFeature2Title                          | Credible Dealer Profiles
+authFeature2Desc                           | Verified accounts support consistent, accountable dealership visibility evaluation activity.
+authStatLots                               | Promoter Review Lots
+authStatProfiles                           | Dealer Profiles
+authStatBenchmarks                         | Top Dealer Benchmarks
+authHeroLine1                              | Vehicle Visibility That
+authHeroLine2                              | Helps Dealers Sell Faster
+authHeroDesc                               | Help trusted dealerships strengthen visibility, buyer confidence, and online credibility through structured ratings.
+authDealerVisibilityVolume                 | Dealer Visibility Volume
+authDealerReputation                       | Dealer Reputation
+authDealerWorkflowPreview                  | Dealer reputation workflow preview
+authStructuredRatingActivity               | Structured rating activity for trusted dealerships
+authCreateAccountToAccess                  | Create Account to Access Promoter Reviews
+authVipCapacityDesc                        | Access longer promoter review sequences and an expanded performance structure.
+authFooterTagline                          | Dealership reputation, visibility, and rating platform
+authVisualPanelTitle                       | Rate dealerships. Build buyer trust.
+authVisualPanelDesc                        | Evaluate dealership profiles, strengthen digital credibility, and track your rating performance from one secure workspace.
+authVehiclePromoterAccess                  | Vehicle Promoter Access
+authSignInDesc                             | Sign in to evaluate dealerships, complete structured ratings, and track your reputation activity.
+authStartProfile                           | Start your Vehicle Promoter profile
+authRegisterDesc                           | Join Hallam Station\'s structured dealership reputation and rating platform.
+authRegistrationReceivedDesc               | Your Hallam Station registration was completed successfully. Please confirm your email address before signing in to your promoter review account.
+kycVerifiedDesc                            | Your identity has been verified. You can now activate eligible vehicle campaigns.
+kycRevokeConfirm                           | Revoke your KYC verification? You will need to re-submit your documents to activate vehicle campaigns again.
+vipPromoterLevels                          | Promoter Levels
+vipKycPendingDesc                          | Your KYC has been submitted and is being reviewed. Promoter level upgrades unlock after approval.
+vipKycRequiredDesc                         | You can view promoter levels, but level requests unlock only after your KYC is submitted and approved.
+vipUnderReviewTitle                        | Promoter Level Under Review
+vipKycRequiredModalDesc                    | Promoter level changes are available only after KYC has been submitted and approved.
+vipPlatformReviewDesc                      | Your balance qualifies for this promoter level. Submit the request now; your account remains pending until reviewed.
+lbTitle                                    | Last Week Top Promoters
+lbSubtitle                                 | Curated benchmark statistics for promoter performance visibility. No private user data is exposed.
+lbTopWeeklyPromoter                        | Top weekly promoter
+lbRanked6to20                              | Promoters ranked 6-20
+lbBestTeamDetail                           | Highest coordinated promoter output
+lbSalesDrivenDetail                        | Estimated dealership sales impact
+lbCompletedCampaignsLabel                  | Completed promoter campaigns
+howDefaultDesc                             | Hallam Station helps car dealerships improve online reputation, visibility, and customer trust through a structured promoter review system managed by platform users.
+howStep1Desc                               | Complete KYC, then add funds through an available payment method to activate promoter review access.
+howStep2Desc                               | Follow your structured dealership sequence. Only the next available rating can be opened.
+howStep3Title                              | Start The Promoter Review
+howStep6Desc                               | Completed promoter review value and net performance are credited to your account.
+howSequenceExampleTitle                    | Starter Promoter Sequence
+howFooterNote                              | The promoter review result is credited immediately after successful completion. Sequence resets do not remove previously credited results.
+certTagline                                | Vehicle Visibility and Promotion Platform
+certFooterNote                             | This certificate confirms the platform operates with structured account verification, documented dealership visibility evaluations, and traceable account activity.
+revRule1                                   | Your promoter level defines the number of campaigns in each sequence.
+revRule2                                   | Ratings unlock one by one. You cannot skip an active promoter evaluation.
+revImp1                                    | KYC is mandatory before activating promoter campaigns.
+revImp2                                    | Promoter reviews must be completed in strict sequence.
+revImp5                                    | Required balances must be cleared before promoter campaign completion can continue.
+tutStep1DefaultDesc                        | Hallam Station helps automotive dealerships improve digital visibility, listing quality, reputation signals, and buyer trust through structured promoter campaigns.
+tutStep2Desc                               | Submit your ID, proof of address, and selfie. KYC is mandatory before you can activate promoter campaigns.
+tutStep4Desc                               | Your promoter level defines your sequence length. Only the next dealership visibility campaign is unlocked; later campaigns remain protected until progression.
+tutTip1                                    | Complete KYC before activating promoter campaigns; it is mandatory
+tutTip2                                    | Your promoter level determines campaign sequence length and performance structure
+tutTip3                                    | Complete dealership visibility evaluations in sequence; skipped progression is blocked automatically
+tutTip4                                    | Higher promoter levels expand daily campaign capacity
+helpA1                                     | Register an account, complete KYC verification, add funds, then open Campaign Center and launch the next available dealership visibility campaign.
+helpA4                                     | Each promoter level has a fixed number of dealership visibility campaigns per sequence. Only the next campaign is available. An active campaign must be completed before t
+helpQ6                                     | How do I change promoter level?
+helpA6                                     | Visit the promoter level page. Level changes depend on balance range, account status, and platform review.
+supA3                                      | Each account level unlocks a fixed dealership visibility campaign sequence. You must complete campaigns in order and cannot skip an active campaign.
+supA4                                      | KYC (Know Your Customer) is mandatory for account security and platform integrity. You cannot activate promoter campaigns until your identity is verified.
+supQ5                                      | How do I change promoter level?
+supA5                                      | Go to the promoter level page. Your level depends on balance range and account status. Higher levels unlock longer sequences and better payout structure.
+supA8                                      | Hallam Station is an online platform designed to increase vehicle visibility, popularity, and credibility, helping dealers attract more buyers and sell cars faster.
+supCatVip                                  | Promoter level
+yourRanking                                | Mes Top Dealers
+yourRanking                                | Tus Top Dealers

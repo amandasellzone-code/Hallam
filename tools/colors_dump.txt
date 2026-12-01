@@ -1,0 +1,80 @@
+﻿### COULEURS UTILISEES >= 2x  (34)
+   17  #161618                      17 fichier(s): AdminCareersPanel.tsx, AdminFormsPage.tsx, AdminKycPage.tsx, AdminManagementPages.tsx, AdminReceiptsPage.tsx, AdminReferralsPage.tsx
+    8  #1c1c1e                       8 fichier(s): AdminKycPage.tsx, AdminManagementPages.tsx, AdminReferralsPage.tsx, AdminSecurityPage.tsx, AdminSettingsPages.tsx, AdminSidebar.tsx
+    7  #101012                       7 fichier(s): AdminCareersPanel.tsx, AdminFormsPage.tsx, AdminManagementPages.tsx, AdminReceiptsPage.tsx, AdminSettingsPages.tsx, AdminSiteContent.tsx
+    6  #c8a45c                       5 fichier(s): AdminManagementPages.tsx, AdminUserFinancePanel.tsx, ContentPages.tsx, email.service.ts, store.ts
+    5  #fff                          5 fichier(s): DashboardPage.tsx, careers.css, chart.tsx, main.tsx, premium.css
+    3  #007aff                       2 fichier(s): ContentPages.tsx, store.ts
+    3  #050507                       3 fichier(s): App.tsx, WalletPage.tsx, main.tsx
+    3  #34c759                       3 fichier(s): AdminUserFinancePanel.tsx, ContentPages.tsx, store.ts
+    3  #5856d6                       2 fichier(s): ContentPages.tsx, store.ts
+    3  #c896f0                       3 fichier(s): DashboardPage.tsx, index.css, premium.css
+    3  #ff9500                       2 fichier(s): ContentPages.tsx, store.ts
+    2  #08060d                       2 fichier(s): App.tsx, ReceiptsPage.tsx
+    2  #111                          2 fichier(s): WalletPage.tsx, email.service.ts
+    2  #111018                       2 fichier(s): FormsPages.tsx, ReceiptsPage.tsx
+    2  #111113                       2 fichier(s): AdminManagementPages.tsx, App.tsx
+    2  #120a1c                       2 fichier(s): AuthPages.tsx, DashboardPage.tsx
+    2  #1b1029                       2 fichier(s): DashboardPage.tsx, index.css
+    2  #1d1b16                       2 fichier(s): ProfilePage.tsx, TeamPage.tsx
+    2  #211331                       2 fichier(s): DashboardPage.tsx, index.css
+    2  #47c7c4                       2 fichier(s): DashboardPage.tsx, index.css
+    2  #6f2a9e                       2 fichier(s): DashboardPage.tsx, index.css
+    2  #7b2cbf                       2 fichier(s): DashboardPage.tsx, index.css
+    2  #8b3fc7                       2 fichier(s): index.css, premium.css
+    2  #a85de0                       2 fichier(s): DashboardPage.tsx, index.css
+    2  #b46de0                       2 fichier(s): App.tsx, FormsPages.tsx
+    2  #c084fc                       2 fichier(s): TradesPage.tsx, main.tsx
+    2  #f59e0b                       2 fichier(s): TradesPage.tsx, index.css
+    2  #f87171                       2 fichier(s): AppLayout.tsx, index.css
+    2  #f8f7f4                       2 fichier(s): careers.css, premium.css
+    2  #ffffff                       2 fichier(s): WalletPage.tsx, index.css
+    2  rgba(0,0,0,0.8)               2 fichier(s): AdminKycPage.tsx, AdminTransactionsPage.tsx
+    2  rgba(0,0,0,0.9)               2 fichier(s): AdminKycPage.tsx, AdminTransactionsPage.tsx
+    2  rgba(255,255,255,0.05)        2 fichier(s): DashboardPage.tsx, index.css
+    2  rgba(71,199,196,0.1)          2 fichier(s): AuthPages.tsx, DashboardPage.tsx
+
+### COULEURS PONCTUELLES (337)
+#00b67a                     #050607                     #050608                     #07040d                     #080b12                     #09060e                     #0a0a0b                     #0a0b0f                   
+#0b0710                     #0b0d12                     #0b1120                     #0bbf7a                     #0ea5e9                     #0f0917                     #0f1218                     #100819                   
+#100918                     #100b18                     #101114                     #101216                     #10141b                     #10b981                     #111216                     #111318                   
+#11141a                     #11141b                     #111827                     #12091c                     #150c20                     #151025                     #15111d                     #151318                   
+#15131818                   #15131820                   #15131830                   #15131835                   #15131890                   #15131899                   #151318ba                   #151318d9                 
+#151318e8                   #151318eb                   #151318ed                   #151318ef                   #151318fa                   #15151a                     #160d22                     #17101f                   
+#171021                     #171022                     #171220d9                   #171b22                     #181b23                     #1a1026                     #1a3a6b                     #1b1128                   
+#1e2330                     #1f7ae0                     #2014280a                   #202027                     #241533                     #24212c0d                   #245                        #246                      
+#25222a                     #25222b12                   #25222b17                   #2563eb                     #26133a                     #27183a                     #2a173b                     #2aabee                   
+#2b1940                     #302047                     #4285f4                     #45216c09                   #45c98f                     #48424f                     #4a5068                     #4ade80                   
+#4d176f                     #4f176f                     #552080                     #56566a                     #5b258d                     #5e35b1                     #61dafbaa                   #632391                   
+#636366                     #64646e                     #646cffaa                   #665675                     #68636e                     #6e4497                     #71d7d1                     #7332a7                   
+#74717d                     #7557ff                     #75717b                     #79747f                     #7a2fb2                     #7a8199                     #7c3aed                     #7dd3fc                   
+#85818b                     #87818a                     #888                        #8a6f2e                     #8b3fc72e                   #8b5cb6                     #8e8795                     #8f36d8                   
+#9146ca                     #9333ea                     #9382a8                     #948b9f                     #94919a                     #9b4de0                     #9d8cff                     #a22b3b                   
+#a5b4fc                     #a8a0b2                     #b4a4c4                     #b5aabd                     #b7a7c2                     #b873e6                     #b99cf0                     #c16ff2                   
+#c28ee7                     #c4add6                     #c8c1d0                     #c8c1d055                   #c9bdd7                     #cabed8                     #ccc                        #cdc1d9                   
+#cfaaea                     #d4a843                     #d4af37                     #d4b7e8                     #d4c3e2                     #d5b5e9                     #d6b3ff                     #d8c9e8                   
+#d8d2de                     #d9aef4                     #d9b7ef                     #d9c4e8                     #d9d1e2                     #d9d4df                     #d9d6dc                     #dbc3ed                   
+#dbc7a3                     #dcb8f7                     #dcd9de                     #ddcaeb                     #ddd5e5                     #ded0e8                     #ded8e4                     #dedbe1                   
+#dedbe2                     #dfd9e5                     #dfdce2                     #e1dce5                     #e2c5f6                     #e2dce8                     #e2e4e9                     #e3d1f0                   
+#e3dbe9                     #e3dfe7                     #e5e2df                     #e6c65c                     #e9e3ed                     #eae3ee                     #ece7ef                     #ece8ef                   
+#ede7f2                     #eee3f5                     #eee8f3                     #eeede9                     #eeeef2                     #ef233c                     #ef4444                     #efeeea                   
+#f0eaf5                     #f0eef2                     #f3ecf8                     #f5a623                     #f6d98b                     #f6f1fa                     #f8f5fb                     #fbf9fc                   
+#fca5a5                     #fcfaff                     #fdb888                     #fdfcfa                     #fdfcfb                     #ff3b30                     #ffb84d                     #ffcc00                   
+#fffefa                     #ffffff08                   #ffffff14                   #ffffff24                   #ffffff33                   rgba(0, 0, 0, 0.32)         rgba(0, 0, 0, 0.5)          rgba(0, 0, 0, 0.55)       
+rgba(0, 0, 0, 0.58)         rgba(0, 0, 0, 0.75)         rgba(0, 122, 255, 0.15)     rgba(0, 122, 255, 0.25)     rgba(0,0,0,.28)             rgba(0,0,0,.35)             rgba(0,0,0,0.12)            rgba(0,0,0,0.78)          
+rgba(10, 11, 15, 0.6)       rgba(111, 43, 158, 0.46)    rgba(12, 12, 14, 0.95)      rgba(124,58,237,0.08)       rgba(127,29,29,0.08)        rgba(129, 140, 248, 0.1)    rgba(129, 140, 248, 0.25)   rgba(139, 63, 199, 0.12)  
+rgba(139, 63, 199, 0.13)    rgba(139, 63, 199, 0.18)    rgba(139, 63, 199, 0.28)    rgba(14,165,233,0.08)       rgba(14,165,233,0.09)       rgba(14,165,233,0.20)       rgba(15,7,24,0.68)          rgba(155,77,224,0.22)     
+rgba(16,185,129,0.025)      rgba(16,7,25,0.32)          rgba(168, 93, 224, 0.12)    rgba(168, 93, 224, 0.14)    rgba(168, 93, 224, 0.28)    rgba(168, 93, 224, 0.42)    rgba(168,85,247,.35)        rgba(168,85,247,0.20)     
+rgba(168,85,247,0.28)       rgba(168,93,224,0.14)       rgba(168,93,224,0.16)       rgba(168,93,224,0.18)       rgba(168,93,224,0.2)        rgba(168,93,224,0.26)       rgba(17, 10, 26, 0.98)      rgba(17,10,6,0.88)        
+rgba(17,9,26,0.99)          rgba(174,91,255,0.24)       rgba(18,12,7,0.18)          rgba(200, 150, 240, 0.28)   rgba(200, 150, 240, 0.38)   rgba(200, 150, 240, 0.5)    rgba(200, 164, 92, 0.15)    rgba(200, 164, 92, 0.2)   
+rgba(200, 164, 92, 0.25)    rgba(201,168,76,0.08)       rgba(201,168,76,0.18)       rgba(212, 168, 67, 0.06)    rgba(212, 168, 67, 0.08)    rgba(212, 168, 67, 0.12)    rgba(212, 168, 67, 0.15)    rgba(212,168,67,0.12)     
+rgba(212,168,67,0.15)       rgba(212,175,55,0.08)       rgba(212,175,55,0.12)       rgba(214, 181, 239, 0.13)   rgba(216, 180, 254, 0.16)   rgba(218,190,237,0.10)      rgba(218,190,237,0.18)      rgba(22, 13, 34, 0.78)    
+rgba(224, 190, 248, 0.35)   rgba(228, 196, 103, 0.28)   rgba(239,68,68,0.12)        rgba(243,196,83,0.22)       rgba(248, 113, 113, 0.1)    rgba(248, 113, 113, 0.22)   rgba(251, 146, 60, 0.1)     rgba(251, 146, 60, 0.25)  
+rgba(251, 191, 36, 0)       rgba(251, 191, 36, 0.1)     rgba(251, 191, 36, 0.22)    rgba(251, 191, 36, 0.3)     rgba(251,191,36,0.18)       rgba(251,191,36,0.20)       rgba(255, 149, 0, 0.15)     rgba(255, 255, 255, 0.015)
+rgba(255, 255, 255, 0.02)   rgba(255, 255, 255, 0.03)   rgba(255, 255, 255, 0.035)  rgba(255, 255, 255, 0.04)   rgba(255, 255, 255, 0.05)   rgba(255, 255, 255, 0.055)  rgba(255, 255, 255, 0.06)   rgba(255, 255, 255, 0.08) 
+rgba(255, 255, 255, 0.1)    rgba(255, 255, 255, 0.12)   rgba(255, 255, 255, 0.15)   rgba(255, 255, 255, 0.24)   rgba(255, 255, 255, 0.32)   rgba(255, 59, 48, 0.15)     rgba(255, 59, 48, 0.25)     rgba(255,187,61,0.12)     
+rgba(255,255,255,.08)       rgba(255,255,255,0.015)     rgba(255,255,255,0.03)      rgba(255,255,255,0.04)      rgba(255,255,255,0.06)      rgba(255,255,255,0.09)      rgba(28, 28, 30, 0.8)       rgba(31,12,45,.82)        
+rgba(32, 14, 50, 0.96)      rgba(35,12,62,0.92)         rgba(38, 23, 56, 0.96)      rgba(39,23,57,0.96)         rgba(5,6,8,0.58)            rgba(5,6,8,0.94)            rgba(52, 199, 89, 0.15)     rgba(52, 199, 89, 0.25)   
+rgba(52, 211, 153, 0.1)     rgba(52, 211, 153, 0.22)    rgba(56, 189, 248, 0.1)     rgba(56, 189, 248, 0.22)    rgba(7, 3, 12, 0.48)        rgba(71, 199, 196, 0.12)    rgba(71,39,7,0.28)          rgba(8,10,20,0.96)        
+rgba(80, 23, 119, 0.38)     rgba(83,53,10,0.22)         rgba(86, 27, 128, 0.24)     rgba(86, 86, 100, 0.15)     rgba(86, 86, 100, 0.25)     rgba(9, 7, 15, 0.98)        rgba(9, 7, 15, 0.985)       rgba(96, 165, 250, 0.1)   
+rgba(96, 165, 250, 0.22)  

@@ -152,14 +152,14 @@ export default function TeamPage() {
         <h1 className="text-xl font-bold">{t('teamMyTeam')}</h1>
       </div>
 
-      <div className="rounded-2xl border border-[var(--accent-gold)]/20 bg-gradient-to-br from-[#1d1b16] via-[var(--bg-card)] to-[var(--bg-secondary)] p-5">
+      <div className="rounded-2xl border border-[var(--accent-primary)]/20 bg-gradient-to-br from-[#262124] via-[var(--bg-card)] to-[var(--bg-secondary)] p-5">
         <div className="flex items-start justify-between gap-3">
           <div>
             <p className="text-xs uppercase tracking-wide text-[var(--text-muted)]">{t('teamReferralCode')}</p>
-            <p className="mt-1 text-2xl font-bold gold-text-gradient">{user?.referralCode || t('teamNA')}</p>
+            <p className="mt-1 text-2xl font-bold accent-text-gradient">{user?.referralCode || t('teamNA')}</p>
             <p className="mt-2 text-xs text-[var(--text-secondary)]">{t('teamShareCodeDesc')}</p>
           </div>
-          <button onClick={copyCode} className="rounded-xl bg-[var(--accent-gold)] px-3 py-2 text-xs font-bold text-black flex items-center gap-1">
+          <button onClick={copyCode} className="rounded-xl bg-[var(--accent-primary)] px-3 py-2 text-xs font-bold text-black flex items-center gap-1">
             <Copy size={14} /> {copied ? t('teamCopied') : t('teamCopy')}
           </button>
         </div>
@@ -222,7 +222,7 @@ export default function TeamPage() {
                 <p className="mt-1 text-[10px] text-[var(--text-muted)]">{tpl(t('teamJoinedPrefix'), { date: new Date(member.joinedAt).toLocaleDateString() })}</p>
               </div>
               <div className="text-right shrink-0">
-                <p className="text-xs font-bold text-[var(--accent-gold)]">{getPromoterLevelName(member.vipLevel, t)}</p>
+                <p className="text-xs font-bold text-[var(--accent-primary)]">{getPromoterLevelName(member.vipLevel, t)}</p>
                 <p className="mt-1 text-[10px] font-semibold text-[var(--text-secondary)]">
                   {Number(member.operations) || 0} {t('teamOperationsSuffix')}
                 </p>

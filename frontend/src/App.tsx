@@ -62,7 +62,7 @@ import { LanguageSwitcher } from '@/components/LanguageSwitcher';
 import { AppLockGate } from '@/components/AppLockGate';
 import { BankConfigForm, CryptoConfigForm, MobileConfigForm, PaymentMethodEditForm } from '@/features/wallet/components/PaymentMethodForms';
 import { PROFESSIONAL_PRIVACY_DEFAULT, PROFESSIONAL_TERMS_DEFAULT } from '@/features/legal/services/legal-content';
-import { bumpVehicleSequenceVersion } from '@/data/vehicle-catalog';
+import { bumpProductSequenceVersion } from '@/data/product-lot-catalog';
 
 const TrainingPage = lazy(() => import('@/features/training/TrainingPage'));
 const TrainingLoginPage = lazy(() => import('@/features/training/TrainingLoginPage'));
@@ -107,7 +107,7 @@ const CareerJobPage = lazy(() => import('@/features/careers/CareersPages').then(
 const ApplicantPrivacyPage = lazy(() => import('@/features/careers/CareersPages').then(module => ({ default: module.ApplicantPrivacyPage })));
 const CandidateTrainingPage = lazy(() => import('@/features/careers/CandidateTrainingPage'));
 // Keep existing application hash links; serve careers on shareable public URLs.
-const SiteRouter = /^\/careers(?:\/|$)/.test(window.location.pathname) ? BrowserRouter : HashRouter;
+const SiteRouter = BrowserRouter;
 const LoginPage = lazy(() => import('@/features/auth/pages/AuthPages').then(module => ({ default: module.LoginPage })));
 const ForgotPasswordPage = lazy(() => import('@/features/auth/pages/AuthPages').then(module => ({ default: module.ForgotPasswordPage })));
 const RegisterPage = lazy(() => import('@/features/auth/pages/AuthPages').then(module => ({ default: module.RegisterPage })));
@@ -297,7 +297,7 @@ function AppLayout({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="min-h-screen bg-[var(--bg-primary)] flex flex-col max-w-md md:max-w-4xl lg:max-w-6xl mx-auto relative shadow-2xl md:shadow-none">
-      <header className="sticky top-0 z-40 bg-[#150c20]/95 backdrop-blur-xl border-b border-[#d5b5e9]/10">
+      <header className="sticky top-0 z-40 bg-[#221d21]/95 backdrop-blur-xl border-b border-[#a7a5a7]/10">
         <div className="flex items-center justify-between px-4 py-3">
           <div className="flex items-center gap-2">
             <button onClick={safeBack} className="p-2 -ml-2 rounded-lg hover:bg-white/5 transition-colors">
@@ -315,7 +315,7 @@ function AppLayout({ children }: { children: React.ReactNode }) {
                 <span className="absolute top-1 right-1 w-4 h-4 bg-red-500 rounded-full text-[10px] flex items-center justify-center font-bold">{unreadCount}</span>
               )}
             </button>
-            <button ref={profileButtonRef} onClick={() => setShowProfile(!showProfile)} className="w-8 h-8 rounded-full bg-gradient-to-br from-[#b46de0] to-[#632391] flex items-center justify-center text-white font-bold text-xs overflow-hidden ring-2 ring-white/10">
+            <button ref={profileButtonRef} onClick={() => setShowProfile(!showProfile)} className="w-8 h-8 rounded-full bg-gradient-to-br from-[#0066ff] to-[#0047b3] flex items-center justify-center text-white font-bold text-xs overflow-hidden ring-2 ring-white/10">
               {user?.avatar ? <img src={user.avatar} alt="Avatar" className="w-full h-full object-cover" /> : ((user?.username || user?.name || 'U').charAt(0).toUpperCase())}
             </button>
             <button onClick={() => setMobileMenu(!mobileMenu)} className="p-2 rounded-lg hover:bg-white/5 transition-colors md:hidden">
@@ -358,7 +358,7 @@ function AppLayout({ children }: { children: React.ReactNode }) {
                   </div>
                 ) : (
                   notifications.map(n => (
-                    <div key={n.id} className={`p-3 border-b border-white/5 hover:bg-white/5 transition-colors ${!n.read ? 'bg-[var(--accent-gold)]/5' : ''}`}>
+                    <div key={n.id} className={`p-3 border-b border-white/5 hover:bg-white/5 transition-colors ${!n.read ? 'bg-[var(--accent-primary)]/5' : ''}`}>
                       <div className="flex items-start gap-2">
                         <div className={`w-2 h-2 rounded-full mt-1.5 flex-shrink-0 ${
                           n.type === 'success' ? 'bg-green-500' :
@@ -406,12 +406,12 @@ function AppLayout({ children }: { children: React.ReactNode }) {
                 <p className="font-semibold text-sm">{user?.username || user?.name}</p>
                 <p className="text-xs text-[var(--text-secondary)]">{user?.email}</p>
                 <div className="flex items-center gap-1 mt-1">
-                  <Crown size={12} className="text-[var(--accent-gold)]" />
-                  <span className="text-xs text-[var(--accent-gold)]">VIP {user?.vipLevel}</span>
+                  <Crown size={12} className="text-[var(--accent-primary)]" />
+                  <span className="text-xs text-[var(--accent-primary)]">VIP {user?.vipLevel}</span>
                 </div>
               </div>
               {accountNavItems.filter(item => item.path === '/training').map(item => (
-                <button key={item.path} onClick={() => { navigate(item.path); setShowProfile(false); }} className="w-full text-left px-3 py-3 text-sm text-[var(--accent-gold)] hover:bg-white/5 transition-colors flex items-start gap-2">
+                <button key={item.path} onClick={() => { navigate(item.path); setShowProfile(false); }} className="w-full text-left px-3 py-3 text-sm text-[var(--accent-primary)] hover:bg-white/5 transition-colors flex items-start gap-2">
                   <BookOpen size={16} className="mt-0.5 shrink-0" /><span>{item.label}</span>
                 </button>
               ))}
@@ -452,7 +452,7 @@ function AppLayout({ children }: { children: React.ReactNode }) {
                 <button
                   key={item.path}
                   onClick={() => { navigate(item.path); setMobileMenu(false); }}
-                  className={`w-full text-left px-4 py-3 rounded-xl mb-1 flex items-center gap-3 transition-colors ${isActive(item.path) ? 'bg-[var(--accent-gold)]/20 text-[var(--accent-gold)]' : 'text-[var(--text-secondary)] hover:bg-white/5'}`}
+                  className={`w-full text-left px-4 py-3 rounded-xl mb-1 flex items-center gap-3 transition-colors ${isActive(item.path) ? 'bg-[var(--accent-primary)]/20 text-[var(--accent-primary)]' : 'text-[var(--text-secondary)] hover:bg-white/5'}`}
                 >
                   <item.icon size={18} />
                   <span className="text-sm font-medium">{item.label}</span>
@@ -464,7 +464,7 @@ function AppLayout({ children }: { children: React.ReactNode }) {
                 <button
                   key={item.path}
                   onClick={() => { navigate(item.path); setMobileMenu(false); }}
-                  className={`w-full text-left px-4 py-3 rounded-xl mb-1 flex items-center gap-3 transition-colors ${isActive(item.path) ? 'bg-[var(--accent-gold)]/20 text-[var(--accent-gold)]' : 'text-[var(--text-secondary)] hover:bg-white/5'}`}
+                  className={`w-full text-left px-4 py-3 rounded-xl mb-1 flex items-center gap-3 transition-colors ${isActive(item.path) ? 'bg-[var(--accent-primary)]/20 text-[var(--accent-primary)]' : 'text-[var(--text-secondary)] hover:bg-white/5'}`}
                 >
                   <item.icon size={18} />
                   <span className="text-sm font-medium">{item.label}</span>
@@ -520,7 +520,7 @@ function AppLayout({ children }: { children: React.ReactNode }) {
         <button
           type="button"
           onClick={() => setShowSupportCenter(true)}
-          className="fixed bottom-[5.35rem] right-4 z-40 flex items-center gap-2 rounded-full border border-emerald-300/25 bg-[linear-gradient(135deg,#0bbf7a,#1f7ae0)] px-4 py-3 text-xs font-black text-white shadow-[0_18px_40px_rgba(15,191,122,0.25)] md:bottom-6 md:right-[calc(50%-28rem)]"
+          className="fixed bottom-[5.35rem] right-4 z-40 flex items-center gap-2 rounded-full border border-emerald-300/25 bg-[linear-gradient(135deg,#00f5be,#0066ff)] px-4 py-3 text-xs font-black text-white shadow-[0_18px_40px_rgba(0, 245, 190, 0.25)] md:bottom-6 md:right-[calc(50%-28rem)]"
           aria-label="Open customer service"
         >
           <Headphones size={17} />
@@ -542,7 +542,7 @@ function AppLayout({ children }: { children: React.ReactNode }) {
               animate={{ y: 0, opacity: 1 }}
               exit={{ y: 80, opacity: 0 }}
               transition={{ type: 'spring', damping: 24, stiffness: 260 }}
-              className="w-full max-w-md rounded-[1.4rem] border border-white/[0.08] bg-[var(--bg-secondary)] p-4 shadow-[0_24px_80px_rgba(0,0,0,0.55)]"
+              className="w-full max-w-md rounded-[1.4rem] border border-white/[0.08] bg-[var(--bg-secondary)] p-4 shadow-[0_24px_80px_rgba(15, 13, 14, 0.55)]"
               onClick={event => event.stopPropagation()}
             >
               <div className="mb-3 flex items-center justify-between gap-3">
@@ -586,7 +586,7 @@ function AppLayout({ children }: { children: React.ReactNode }) {
         )}
       </AnimatePresence>
 
-      <nav className="mobile-app-nav fixed bottom-0 left-0 right-0 z-40 max-w-md md:max-w-4xl lg:max-w-6xl mx-auto border-t border-white/[0.08] bg-[#100819]/96 shadow-[0_-18px_44px_rgba(0,0,0,0.55)] backdrop-blur-2xl">
+      <nav className="mobile-app-nav fixed bottom-0 left-0 right-0 z-40 max-w-md md:max-w-4xl lg:max-w-6xl mx-auto border-t border-white/[0.08] bg-[#1c181b]/96 shadow-[0_-18px_44px_rgba(15, 13, 14, 0.55)] backdrop-blur-2xl">
         <div className="flex items-center justify-around px-1 pb-2 pt-2">
           {navItems.slice(0, 5).map(item => (
             <button
@@ -595,7 +595,7 @@ function AppLayout({ children }: { children: React.ReactNode }) {
               className={`relative flex flex-col items-center gap-0.5 py-1.5 px-2.5 rounded-xl transition-all ${isActive(item.path) ? 'bg-purple-500/14 text-purple-200' : 'text-slate-400 hover:text-white'}`}
             >
               <div className="relative">
-                <item.icon size={20} className={isActive(item.path) ? 'drop-shadow-[0_0_8px_rgba(168,85,247,0.65)]' : ''} />
+                <item.icon size={20} className={isActive(item.path) ? 'drop-shadow-[0_0_8px_rgba(0, 102, 255, 0.65)]' : ''} />
                 {item.path === '/orders' && activeOrderCount > 0 && (
                   <span className="absolute -top-1.5 -right-2.5 min-w-[16px] h-4 bg-red-500 rounded-full text-[9px] flex items-center justify-center font-bold text-white px-1">
                     {activeOrderCount}
@@ -796,13 +796,13 @@ function AdminLoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#0a0a0b] flex items-center justify-center p-4">
+    <div className="min-h-screen bg-[#141114] flex items-center justify-center p-4">
       <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="w-full max-w-md">
         <div className="text-center mb-8">
-          <div className="w-16 h-16 rounded-2xl bg-[var(--accent-gold)] flex items-center justify-center mx-auto mb-4">
+          <div className="w-16 h-16 rounded-2xl bg-[var(--accent-primary)] flex items-center justify-center mx-auto mb-4">
             <BarChart3 size={32} className="text-black" />
           </div>
-          <h1 className="text-2xl font-bold gold-text-gradient">Hallam Station Admin</h1>
+          <h1 className="text-2xl font-bold accent-text-gradient">Hallam Station Admin</h1>
           <p className="text-sm text-[var(--text-secondary)] mt-2">Administration Panel</p>
         </div>
 
@@ -867,7 +867,7 @@ function AdminLoginPage() {
 
         <button
           onClick={() => navigate('/login')}
-          className="w-full text-center text-xs text-[var(--accent-gold)] hover:underline mt-3"
+          className="w-full text-center text-xs text-[var(--accent-primary)] hover:underline mt-3"
           disabled={loading}
         >
           ← Back to User Login
@@ -946,7 +946,7 @@ function AdminLayout({ children }: { children: React.ReactNode }) {
     { id: 'transactions', label: 'Transactions', icon: Receipt },
     { id: 'deposits', label: 'Deposits', icon: Download, path: '/admin/transactions?type=deposits', badge: pendingCounts.deposits },
     { id: 'withdrawals', label: 'Withdrawals', icon: Upload, path: '/admin/transactions?type=withdrawals', badge: pendingCounts.withdrawals },
-    { id: 'trades', label: 'Promoter Reviews', icon: TrendingUp },
+    { id: 'trades', label: 'Data Tasks', icon: TrendingUp },
     { id: 'vip-upgrades', label: 'VIP Upgrades', icon: Crown },
     { id: 'kyc', label: 'KYC Verification', icon: Shield, badge: pendingCounts.kyc },
     { id: 'tickets', label: 'Support Tickets', icon: MessageCircle },
@@ -963,7 +963,7 @@ function AdminLayout({ children }: { children: React.ReactNode }) {
   };
 
   return (
-  <div className="min-h-screen bg-[#0a0a0b] text-white flex">
+  <div className="min-h-screen bg-[#141114] text-white flex">
     <AnimatePresence>
       {mobileOpen && (
         <motion.div
@@ -977,12 +977,12 @@ function AdminLayout({ children }: { children: React.ReactNode }) {
     </AnimatePresence>
 
     <aside
-      className={`fixed lg:static inset-y-0 left-0 z-50 bg-[#111113] border-r border-white/[0.06] flex flex-col transition-all duration-300 ${
+      className={`fixed lg:static inset-y-0 left-0 z-50 bg-[#221d21] border-r border-white/[0.06] flex flex-col transition-all duration-300 ${
         collapsed ? 'w-[72px]' : 'w-[260px]'
       } ${mobileOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}`}
     >
       <div className={`flex items-center gap-3 px-4 h-16 border-b border-white/[0.06] flex-shrink-0 ${collapsed ? 'justify-center px-2' : ''}`}>
-        <div className="w-9 h-9 rounded-xl bg-[var(--accent-gold)] flex items-center justify-center flex-shrink-0">
+        <div className="w-9 h-9 rounded-xl bg-[var(--accent-primary)] flex items-center justify-center flex-shrink-0">
           <BarChart3 size={20} className="text-black" />
         </div>
 
@@ -1006,7 +1006,7 @@ function AdminLayout({ children }: { children: React.ReactNode }) {
               onClick={() => handleNav(item)}
               className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-all ${
                 isActive
-                  ? 'bg-[var(--accent-gold)]/15 text-[var(--accent-gold)]'
+                  ? 'bg-[var(--accent-primary)]/15 text-[var(--accent-primary)]'
                   : 'text-[var(--text-secondary)] hover:text-white hover:bg-white/[0.04]'
               } ${collapsed ? 'justify-center px-2' : ''}`}
             >
@@ -1042,7 +1042,7 @@ function AdminLayout({ children }: { children: React.ReactNode }) {
     </aside>
 
     <div className="flex-1 flex flex-col min-w-0">
-      <header className="h-16 bg-[#111113]/80 backdrop-blur-xl border-b border-white/[0.06] flex items-center justify-between px-4 lg:px-6 sticky top-0 z-30">
+      <header className="h-16 bg-[#221d21]/80 backdrop-blur-xl border-b border-white/[0.06] flex items-center justify-between px-4 lg:px-6 sticky top-0 z-30">
         <div className="flex items-center gap-3">
           <button
             onClick={() => setMobileOpen(true)}
@@ -1081,12 +1081,12 @@ function AdminLayout({ children }: { children: React.ReactNode }) {
             <MessageCircle size={12} /> Crisp Inbox
           </button>
 
-          <span className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[var(--accent-gold)]/15 text-[var(--accent-gold)] text-xs font-medium">
+          <span className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[var(--accent-primary)]/15 text-[var(--accent-primary)] text-xs font-medium">
             <Shield size={12} /> Admin
           </span>
 
           <div className="flex items-center gap-2.5 pl-3 border-l border-white/[0.06]">
-            <div className="w-8 h-8 rounded-full bg-[var(--accent-gold)]/20 flex items-center justify-center text-[var(--accent-gold)] font-bold text-xs">
+            <div className="w-8 h-8 rounded-full bg-[var(--accent-primary)]/20 flex items-center justify-center text-[var(--accent-primary)] font-bold text-xs">
               {admin?.name?.charAt(0) || 'A'}
             </div>
 
@@ -1511,20 +1511,20 @@ function AppRouter() {
 
 function RouteLoading() {
   return (
-    <div className="fixed inset-0 bg-[#050507] flex items-center justify-center z-[100]">
+    <div className="fixed inset-0 bg-[#0f0d0e] flex items-center justify-center z-[100]">
       <div className="relative flex flex-col items-center gap-4">
         <div className="relative">
           <svg width="56" height="56" viewBox="0 0 56 56" className="animate-spin" style={{ animationDuration: '1.2s' }}>
             <circle
               cx="28" cy="28" r="24"
               fill="none"
-              stroke="rgba(212,168,67,0.15)"
+              stroke="rgba(255, 215, 0, 0.15)"
               strokeWidth="2"
             />
             <circle
               cx="28" cy="28" r="24"
               fill="none"
-              stroke="#D4A843"
+              stroke="#ffd700"
               strokeWidth="2"
               strokeDasharray="60 92"
               strokeLinecap="round"
@@ -1532,10 +1532,10 @@ function RouteLoading() {
             />
           </svg>
           <div className="absolute inset-0 flex items-center justify-center">
-            <span style={{ fontFamily: "'Syne', sans-serif", fontSize: '11px', fontWeight: 800, color: '#D4A843', letterSpacing: '0.12em' }}>MF</span>
+            <span style={{ fontFamily: "'Syne', sans-serif", fontSize: '11px', fontWeight: 800, color: '#ffd700', letterSpacing: '0.12em' }}>MF</span>
           </div>
         </div>
-        <p style={{ fontSize: '10px', fontWeight: 500, color: '#56566A', letterSpacing: '0.12em', textTransform: 'uppercase' }}>Loading</p>
+        <p style={{ fontSize: '10px', fontWeight: 500, color: '#6f6a6d', letterSpacing: '0.12em', textTransform: 'uppercase' }}>Loading</p>
       </div>
     </div>
   );
@@ -1618,7 +1618,7 @@ function getCaptureDemoUserFromUrl(): User | null {
     }
   }
 
-  const username = params.get('demoUsername') || 'Demo Dealer';
+  const username = params.get('demoUsername') || 'Demo Merchant';
   const rawBalance = Number(params.get('demoBalance') || 0);
   const rawFrozenBalance = Number(params.get('demoFrozenBalance') || 0);
   const vipLevel = Number(params.get('demoVip') || 0);
@@ -1783,7 +1783,7 @@ function AuthenticatedApp() {
         const root = document.getElementById('root');
         if (!root) throw new Error('Capture root is unavailable');
         const canvas = await html2canvas(root, {
-          backgroundColor: '#08060d',
+          backgroundColor: '#141114',
           logging: false,
           useCORS: true,
           scale: 2,
@@ -2030,7 +2030,7 @@ function AuthenticatedApp() {
           } else if (action === 'admin_vip_upgrade_pending') {
             window.dispatchEvent(new CustomEvent('marketflow:admin-vip-upgrades-refresh'));
           } else if (action === 'order_sequence_reset') {
-            bumpVehicleSequenceVersion(user?.id || user?.email || 'guest');
+            bumpProductSequenceVersion(user?.id || user?.email || 'guest');
             window.dispatchEvent(new CustomEvent('marketflow:orders-reset'));
           }
           if (shouldRefreshUser) {
@@ -2061,7 +2061,7 @@ function AuthenticatedApp() {
           const existingIds = new Set(prev.map(n => n.id));
           const newItems = normalized.filter(n => !existingIds.has(n.id));
           if (newItems.some(n => n.metadata?.action === 'order_sequence_reset')) {
-            bumpVehicleSequenceVersion(user?.id || user?.email || 'guest');
+            bumpProductSequenceVersion(user?.id || user?.email || 'guest');
             window.dispatchEvent(new CustomEvent('marketflow:orders-reset'));
           }
           if (newItems.some(n => n.metadata?.userRefresh === true || n.metadata?.action === 'vip_upgrade_approved')) {
@@ -2148,7 +2148,7 @@ function AuthenticatedApp() {
   };
 
   if (sessionError && !loading) {
-    return <div className="fixed inset-0 bg-[#050507] flex items-center justify-center p-6">
+    return <div className="fixed inset-0 bg-[#0f0d0e] flex items-center justify-center p-6">
       <div className="max-w-md space-y-4 text-center">
         <h1 className="text-xl font-bold">Hallam Station</h1>
         <p role="alert">{sessionError}</p>
@@ -2159,20 +2159,20 @@ function AuthenticatedApp() {
 
   if (loading) {
     return (
-      <div className="fixed inset-0 bg-[#050507] flex items-center justify-center z-[100]">
+      <div className="fixed inset-0 bg-[#0f0d0e] flex items-center justify-center z-[100]">
         <div className="relative flex flex-col items-center gap-4">
           <div className="relative">
             <svg width="64" height="64" viewBox="0 0 64 64" style={{ animation: 'spin 1.2s linear infinite' }}>
-              <circle cx="32" cy="32" r="28" fill="none" stroke="rgba(212,168,67,0.12)" strokeWidth="2" />
-              <circle cx="32" cy="32" r="28" fill="none" stroke="#D4A843" strokeWidth="2.5" strokeDasharray="70 106" strokeLinecap="round" />
+              <circle cx="32" cy="32" r="28" fill="none" stroke="rgba(255, 215, 0, 0.12)" strokeWidth="2" />
+              <circle cx="32" cy="32" r="28" fill="none" stroke="#ffd700" strokeWidth="2.5" strokeDasharray="70 106" strokeLinecap="round" />
             </svg>
             <div className="absolute inset-0 flex items-center justify-center">
-              <span style={{ fontFamily: "'Syne', sans-serif", fontSize: '13px', fontWeight: 800, color: '#D4A843', letterSpacing: '0.12em' }}>MF</span>
+              <span style={{ fontFamily: "'Syne', sans-serif", fontSize: '13px', fontWeight: 800, color: '#ffd700', letterSpacing: '0.12em' }}>MF</span>
             </div>
           </div>
           <div style={{ textAlign: 'center' }}>
-            <p style={{ fontFamily: "'Syne', sans-serif", fontSize: '14px', fontWeight: 700, color: '#EEEEF2', letterSpacing: '-0.01em', marginBottom: '3px' }}>Hallam Station</p>
-            <p style={{ fontSize: '10px', fontWeight: 500, color: '#56566A', letterSpacing: '0.1em', textTransform: 'uppercase' }}>Digital Car Dealers</p>
+            <p style={{ fontFamily: "'Syne', sans-serif", fontSize: '14px', fontWeight: 700, color: '#f1f1f1', letterSpacing: '-0.01em', marginBottom: '3px' }}>Hallam Station</p>
+            <p style={{ fontSize: '10px', fontWeight: 500, color: '#6f6a6d', letterSpacing: '0.1em', textTransform: 'uppercase' }}>Digital Merchant Network</p>
           </div>
         </div>
         <style>{`@keyframes spin { to { transform: rotate(360deg); } }`}</style>
@@ -2182,9 +2182,9 @@ function AuthenticatedApp() {
 
   return (
     <AppContext.Provider value={value}>
-      {contextBlocked && <div className="fixed inset-0 z-[9999] bg-[#050507] flex items-center justify-center p-6 text-center" role="status"><div><p>{copy("Vérification de votre accès à la formation…")}</p><p className="mt-3 text-sm">{copy("Une connexion est nécessaire pour continuer.")}</p></div></div>}
+      {contextBlocked && <div className="fixed inset-0 z-[9999] bg-[#0f0d0e] flex items-center justify-center p-6 text-center" role="status"><div><p>{copy("Vérification de votre accès à la formation…")}</p><p className="mt-3 text-sm">{copy("Une connexion est nécessaire pour continuer.")}</p></div></div>}
       <AppLockGate user={user}>
-          <div className="min-h-screen text-white" style={{ background: "var(--bg-void, #050507)" }}>
+          <div className="min-h-screen text-white" style={{ background: "var(--bg-void, #0f0d0e)" }}>
             <RouteHistoryTracker />
             <AppRouter />
           </div>

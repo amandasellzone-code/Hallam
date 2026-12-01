@@ -10,10 +10,10 @@ import { DailyScoreModule } from '../daily-score/daily-score.module';
 import { KycDoc } from '../entities/kyc.entity';
 import { PlatformSettings } from '../entities/platform-settings.entity';
 import { Notification } from '../entities/notification.entity';
-import { AssignedVehicleOrder } from '../entities/assigned-vehicle-order.entity';
+import { AssignedProductOrder } from '../entities/assigned-product-order.entity';
 
 @Module({
-  imports: [TypeOrmModule.forFeature([User, UserTrade, Transaction, KycDoc, PlatformSettings, Notification, AssignedVehicleOrder]), NotificationsModule, DailyScoreModule],
+  imports: [TypeOrmModule.forFeature([User, UserTrade, Transaction, KycDoc, PlatformSettings, Notification, AssignedProductOrder]), NotificationsModule, DailyScoreModule],
   providers: [UsersService],
   controllers: [UsersController],
   exports: [UsersService],

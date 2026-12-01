@@ -5,7 +5,7 @@ import { UserDailyScore } from '../entities/user-daily-score.entity';
 import { UserTrade } from '../entities/trade.entity';
 import { User } from '../entities/user.entity';
 import { NotificationsService } from '../notifications/notifications.service';
-import { getVehicleVipRuleFromProgram } from '../common/vehicle-program';
+import { getProductVipRuleFromProgram } from '../common/product-program';
 import { KycDoc } from '../entities/kyc.entity';
 import { Transaction } from '../entities/transaction.entity';
 import { PlatformSettings } from '../entities/platform-settings.entity';
@@ -221,12 +221,12 @@ export class DailyScoreService {
 
   private async getSequenceSize(vipLevel: number) {
     const row = await this.platformRepo.findOne({ where: { id: 'default' } }).catch(() => null);
-    return getVehicleVipRuleFromProgram(vipLevel, row?.settings?.vipLevels).sequenceSize;
+    return getProductVipRuleFromProgram(vipLevel, row?.settings?.vipLevels).sequenceSize;
   }
 
   private async getSequenceSizeWithManager(manager: EntityManager, vipLevel: number) {
     const row = await manager.getRepository(PlatformSettings).findOne({ where: { id: 'default' } }).catch(() => null);
-    return getVehicleVipRuleFromProgram(vipLevel, row?.settings?.vipLevels).sequenceSize;
+    return getProductVipRuleFromProgram(vipLevel, row?.settings?.vipLevels).sequenceSize;
   }
 
   private async getOrCreateTodayWithRepos(

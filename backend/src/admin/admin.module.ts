@@ -16,7 +16,7 @@ import { PlatformSettings } from '../entities/platform-settings.entity';
 import { SupportContactSettings } from '../entities/support-contact.entity';
 import { Notification } from '../entities/notification.entity';
 import { UserPaymentMethod } from '../entities/user-payment-method.entity';
-import { AssignedVehicleOrder } from '../entities/assigned-vehicle-order.entity';
+import { AssignedProductOrder } from '../entities/assigned-product-order.entity';
 import { NotificationsModule } from '../notifications/notifications.module';
 import { DailyScoreModule } from '../daily-score/daily-score.module';
 
@@ -34,7 +34,7 @@ import { DailyScoreModule } from '../daily-score/daily-score.module';
       SupportContactSettings,
       Notification,
       UserPaymentMethod,
-      AssignedVehicleOrder,
+      AssignedProductOrder,
     ]),
     NotificationsModule,
     DailyScoreModule,

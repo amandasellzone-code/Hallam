@@ -90,7 +90,7 @@ function CareerManifesto() { return <CareerIntro />; }
 
 export function CorporateHomePage() {
   const t = useCopy();
-  usePageTitle(t('Dealer promotion & careers', 'Promotion automobile et carrières'), '/');
+  usePageTitle(t('Partner promotion & careers', 'Promotion partenaires et carrières'), '/');
   return <PublicSite active="home"><BrandHero home /><HomeEditorial /></PublicSite>;
 }
 

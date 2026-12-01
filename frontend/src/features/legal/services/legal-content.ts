@@ -1,6 +1,6 @@
 ﻿export const PROFESSIONAL_TERMS_DEFAULT = `1. Acceptance of Terms. By creating an account, accessing, or using Hallam Station ("the Platform"), you agree to these Terms of Service. If you do not agree, you must not use the Platform.
 
-2. Platform Role. Hallam Station is a digital reputation and visibility platform for car dealerships. Platform users act as Vehicle Promoters by completing structured dealership visibility evaluations designed to improve dealer credibility, visibility, and buyer confidence. Users must follow the review sequence shown in their account and may not skip an active evaluation.
+2. Platform Role. Hallam Station is a digital reputation and visibility platform for merchants. Platform users act as Partners by completing structured merchant visibility evaluations designed to improve dealer credibility, visibility, and buyer confidence. Users must follow the review sequence shown in their account and may not skip an active evaluation.
 
 3. Eligibility. You must be at least 18 years old, legally able to enter binding agreements, and permitted to use the Platform under the laws that apply to you.
 
@@ -8,19 +8,19 @@
 
 5. Email Verification. New users must verify their email before login access is activated. The Platform may refuse or suspend access when email verification, security checks, or compliance checks are incomplete.
 
-6. KYC Requirements. Users may view available sections and request deposits before KYC approval. However, users may not activate promoter campaigns, request promoter level changes, or request withdrawals until KYC has been submitted and approved.
+6. KYC Requirements. Users may view available sections and request deposits before KYC approval. However, users may not activate data tasks, request partner level changes, or request withdrawals until KYC has been submitted and approved.
 
 7. Two-Factor Authentication. Withdrawals and sensitive account changes may require two-factor authentication or another approved verification method.
 
-8. Promoter Campaign Model. Selecting Review starts the active promoter campaign and applies its listing value immediately. Hallam Station then prepares an evaluation draft, a five-star promoter quality score, and premium visibility target indicators. Selecting Complete Campaign finalizes the active campaign and credits the applicable value and net result. Acceptance of these Terms authorizes this two-step workflow without an additional confirmation prompt. A required balance must be cleared before the active campaign can be completed.
+8. Data Task Model. Selecting Review starts the active data task and applies its listing value immediately. Hallam Station then prepares an evaluation draft, a five-star partner quality score, and premium visibility target indicators. Selecting Complete Campaign finalizes the active campaign and credits the applicable value and net result. Acceptance of these Terms authorizes this two-step workflow without an additional confirmation prompt. A required balance must be cleared before the active campaign can be completed.
 
-9. Promoter Levels and Limits. Promoter levels define account balance ranges, sequence length, daily reset limits, and net profit policy. Level changes remain controlled by Platform rules and account status. The Platform may adjust promoter rules for compliance, risk, or operational reasons.
+9. Partner Levels and Limits. Partner levels define account balance ranges, sequence length, daily reset limits, and net profit policy. Level changes remain controlled by Platform rules and account status. The Platform may adjust partner rules for compliance, risk, or operational reasons.
 
 10. Deposits. Deposits are manual. Users must submit accurate payment proof. Funds are credited only after finance review and approval. False or duplicate proofs may result in account restriction.
 
 11. Withdrawals. Withdrawals require approved KYC, two-factor verification when enabled or required, valid payment details, and payout review. Processing time depends on the selected payout method and review status.
 
-12. No Guaranteed Profit or External Publication. The Platform does not guarantee any profit, return, availability of promoter reviews, visibility outcome, buyer response, third-party ranking, publication on an external service, or approval of any transaction. Reputation coverage indicators describe the scope of the Hallam Station evaluation and do not by themselves represent publication by an unaffiliated third-party platform.
+12. No Guaranteed Profit or External Publication. The Platform does not guarantee any profit, return, availability of data tasks, visibility outcome, buyer response, third-party ranking, publication on an external service, or approval of any transaction. Reputation coverage indicators describe the scope of the Hallam Station evaluation and do not by themselves represent publication by an unaffiliated third-party platform.
 
 13. Prohibited Conduct. Fraud, money laundering, use of stolen funds, impersonation, account sharing, abuse of referrals, platform manipulation, or violation of applicable law is prohibited.
 
@@ -42,15 +42,15 @@
 
 export const PROFESSIONAL_PRIVACY_DEFAULT = `1. Overview. This Privacy Policy explains how Hallam Station ("the Platform") collects, uses, stores, protects, and shares information when you create an account or use Platform services.
 
-2. Account Information. We collect username, email address, authentication data, account status, promoter level, profile image, notification preferences, and other information needed to operate your account.
+2. Account Information. We collect username, email address, authentication data, account status, partner level, profile image, notification preferences, and other information needed to operate your account.
 
 3. KYC and Identity Information. For compliance and fraud prevention, we may collect legal name, date of birth, phone number, country, identity document images, proof of address, selfie or liveness data, and verification review status.
 
-4. Transaction Information. We collect deposit requests, withdrawal requests, payment proof, wallet or payout details, promoter campaign activity, level change requests, balances, profits, and approval history.
+4. Transaction Information. We collect deposit requests, withdrawal requests, payment proof, wallet or payout details, data task activity, level change requests, balances, profits, and approval history.
 
 5. Security Information. We collect login events, verification tokens, two-factor authentication status, password reset metadata, device/browser information, and audit information needed to protect accounts.
 
-6. How We Use Information. We use information to create and secure accounts, verify identity, process manual deposits and withdrawals, manage dealership visibility evaluations, provide support, send notifications, detect fraud, comply with law, and improve the Platform.
+6. How We Use Information. We use information to create and secure accounts, verify identity, process manual deposits and withdrawals, manage merchant visibility evaluations, provide support, send notifications, detect fraud, comply with law, and improve the Platform.
 
 7. Email and Notifications. We may send account verification emails, password change/reset confirmations, security alerts, deposit/withdrawal notices, welcome messages, and platform announcements.
 

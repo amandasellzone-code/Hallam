@@ -1,0 +1,20 @@
+﻿Fichiers cibles   : 273
+Fichiers modifies : 30 (applique)
+
+     1  cls badge--gold -> badge--accent
+     1  cls bg-gold -> bg-accent-primary
+     2  cls border-gold -> border-accent-primary
+     2  cls glass-card--gold -> glass-card--accent
+     5  cls gold-gradient -> accent-gradient
+    25  cls gold-text-gradient -> accent-text-gradient
+     2  cls text-gold -> text-accent-primary
+     1  cls text-gold-light -> text-accent-light
+   394  var --accent-gold -> --accent-primary
+     1  var --accent-gold-light -> --accent-primary-light
+    10  var --border-gold -> --border-accent
+     3  var --c-gold -> --c-accent
+     2  var --gold-200 -> --accent-mint
+    27  var --gold-300 -> --accent-cyan
+     5  var --gold-400 -> --accent-primary
+     1  var --gold-500 -> --accent-primary-dark
+     1  var --shadow-gold -> --shadow-accent

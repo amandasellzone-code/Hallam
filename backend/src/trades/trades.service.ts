@@ -6,8 +6,8 @@ import { User } from '../entities/user.entity';
 import { Transaction } from '../entities/transaction.entity';
 import { Notification } from '../entities/notification.entity';
 import { NotificationsService } from '../notifications/notifications.service';
-import { MINIMUM_WORKING_BALANCE, getVehicleVipRuleFromProgram, normalizeProfitPolicy } from '../common/vehicle-program';
-import { AssignedVehicleOrder } from '../entities/assigned-vehicle-order.entity';
+import { MINIMUM_WORKING_BALANCE, getProductVipRuleFromProgram, normalizeProfitPolicy } from '../common/product-program';
+import { AssignedProductOrder } from '../entities/assigned-product-order.entity';
 import { DailyScoreService } from '../daily-score/daily-score.service';
 import { KycDoc } from '../entities/kyc.entity';
 import {
@@ -16,7 +16,7 @@ import {
   getKycResidenceCountry,
 } from '../common/business-time';
 import { PlatformSettings } from '../entities/platform-settings.entity';
-import { calculateCampaign, money, projectCampaignSequence } from '../common/campaign-calculation';
+import { calculateDataTask, money, projectDataTaskSequence } from '../common/data-task-calculation';
 
 function roundMoney(value: number): number {
   return Math.round((Number(value) || 0) * 100) / 100;
@@ -28,7 +28,7 @@ export class TradesService {
     @InjectRepository(UserTrade) private tradeRepo: Repository<UserTrade>,
     @InjectRepository(User) private userRepo: Repository<User>,
     @InjectRepository(Transaction) private txRepo: Repository<Transaction>,
-    @InjectRepository(AssignedVehicleOrder) private assignedOrderRepo: Repository<AssignedVehicleOrder>,
+    @InjectRepository(AssignedProductOrder) private assignedOrderRepo: Repository<AssignedProductOrder>,
     @InjectRepository(Notification) private notifRepo: Repository<Notification>,
     private notificationsService: NotificationsService,
     private dailyScoreService?: DailyScoreService,
@@ -100,7 +100,7 @@ export class TradesService {
     if (!user) throw new NotFoundException('User not found');
     const settings = this.platformRepo ? await this.platformRepo.findOne({ where: { id: 'default' } }) : null;
     const vipLevel = Number(user.vipLevel) || 0;
-    const rule = getVehicleVipRuleFromProgram(vipLevel, settings?.settings?.vipLevels);
+    const rule = getProductVipRuleFromProgram(vipLevel, settings?.settings?.vipLevels);
     const assignedOrders = await this.assignedOrderRepo.find({
       where: { userId, status: In(['pending', 'active']) },
       order: { sequencePosition: 'ASC', createdAt: 'ASC' },
@@ -109,7 +109,7 @@ export class TradesService {
       where: { userId, status: In(['buying', 'payment_pending']) },
       order: { createdAt: 'DESC' },
     });
-    return projectCampaignSequence({
+    return projectDataTaskSequence({
       balance: Number(user.balance) || 0,
       completed: Number(user.currentSequenceCompleted) || 0,
       sequenceTotal: rule.sequenceSize,
@@ -135,7 +135,7 @@ export class TradesService {
     const user = await this.userRepo.findOne({ where: { id: userId } });
     if (!user) throw new NotFoundException('User not found');
     if (!user.kycVerified || user.kycStatus !== 'approved') {
-      throw new BadRequestException('KYC approval is required before starting promoter campaigns');
+      throw new BadRequestException('KYC approval is required before starting data tasks');
     }
 
     const currentBalance = Number(user.balance) || 0;
@@ -185,7 +185,7 @@ export class TradesService {
     const currentCompleted = Math.max(0, Math.min(sequenceTotal, Math.floor(Number(user.currentSequenceCompleted) || 0)));
     const nextSequencePosition = Math.min(sequenceTotal, currentCompleted + 1);
 
-    let assignedOrder: AssignedVehicleOrder | null = null;
+    let assignedOrder: AssignedProductOrder | null = null;
     if (dto.assignedOrderId) {
       assignedOrder = await this.assignedOrderRepo.findOne({
         where: { id: dto.assignedOrderId, userId, status: 'pending' },
@@ -201,16 +201,16 @@ export class TradesService {
     }
 
     if (!assignedOrder && currentBalance < MINIMUM_WORKING_BALANCE) {
-      throw new BadRequestException(`A minimum balance of $${MINIMUM_WORKING_BALANCE} is required to start promoter campaigns`);
+      throw new BadRequestException(`A minimum balance of $${MINIMUM_WORKING_BALANCE} is required to start data tasks`);
     }
 
-    const vehiclePrice = money(assignedOrder ? Number(assignedOrder.overridePrice) : Number(dto.totalCost) || 0);
-    if (!assignedOrder && currentBalance < vehiclePrice) {
+    const productPrice = money(assignedOrder ? Number(assignedOrder.overridePrice) : Number(dto.totalCost) || 0);
+    if (!assignedOrder && currentBalance < productPrice) {
       throw new BadRequestException('Insufficient balance');
     }
     const profitPolicy = await this.getProfitPolicy();
     const { balanceAfterBuy, priorityListing: isPriorityListing, baseProfit, profitMultiplier, profit } =
-      calculateCampaign(currentBalance, vehiclePrice, Number(user.vipLevel) || 0, profitPolicy);
+      calculateDataTask(currentBalance, productPrice, Number(user.vipLevel) || 0, profitPolicy);
 
     // Deduct balance and persist live sequence state for admin control screens.
     user.balance = balanceAfterBuy;
@@ -237,13 +237,13 @@ export class TradesService {
     const trade = this.tradeRepo.create({
       userId,
       ...tradePayload,
-      buyPrice: vehiclePrice,
+      buyPrice: productPrice,
       sellPrice: profit.payout,
       grossProfit: profit.grossProfit,
       platformFee: profit.platformFee,
       logisticsFee: profit.logisticsFee,
       netProfit: profit.netProfit,
-      totalCost: vehiclePrice,
+      totalCost: productPrice,
       status: 'buying',
     });
     const saved = await this.tradeRepo.save(trade);
@@ -257,7 +257,7 @@ export class TradesService {
         balanceBeforeBuy: currentBalance,
         balanceAfterBuy: Number(user.balance) || 0,
         frozenBalance: Number(user.frozenBalance) || 0,
-        orderPrice: vehiclePrice,
+        orderPrice: productPrice,
         priorityListing: isPriorityListing,
         profitMultiplier,
         baseNetProfit: baseProfit.netProfit,
@@ -273,7 +273,7 @@ export class TradesService {
       balanceAfter: finalBalance,
       frozenBalance: Number(user.frozenBalance) || 0,
       requiresBalanceClear,
-      minimumFulfillBalance: requiresBalanceClear ? vehiclePrice : 0,
+      minimumFulfillBalance: requiresBalanceClear ? productPrice : 0,
       assignedOrderId: assignedOrder?.id,
       sequencePosition: assignedOrder?.sequencePosition,
       priorityListing: isPriorityListing,
@@ -295,10 +295,10 @@ export class TradesService {
       throw new BadRequestException('This campaign sequence was reset. Refresh Campaign Center and continue from the latest sequence.');
     }
     if (trade.status === 'payment_approved') {
-      throw new BadRequestException('This vehicle promotion has already been completed.');
+      throw new BadRequestException('This data task has already been completed.');
     }
     if (!['buying', 'payment_pending'].includes(trade.status)) {
-      throw new BadRequestException(`This vehicle promotion cannot be completed from status "${trade.status}". Refresh My Orders before continuing.`);
+      throw new BadRequestException(`This data task cannot be completed from status "${trade.status}". Refresh My Orders before continuing.`);
     }
     const user = await this.userRepo.findOne({ where: { id: userId } });
     if (!user) throw new NotFoundException('User not found');
@@ -383,7 +383,7 @@ export class TradesService {
       if (existingOrderPayment) {
         existingOrderPayment.status = 'approved';
         existingOrderPayment.amount = payout;
-        existingOrderPayment.method = existingOrderPayment.method || 'Vehicle promotion completion';
+        existingOrderPayment.method = existingOrderPayment.method || 'Data task completion';
         existingOrderPayment.details = JSON.stringify({
           ...orderPaymentDetails,
           ...(this.parseTransactionDetails(existingOrderPayment.details) || {}),
@@ -395,22 +395,22 @@ export class TradesService {
           userId,
           type: 'demand_payment',
           amount: payout,
-          method: 'Vehicle promotion completion',
+          method: 'Data task completion',
           status: 'approved',
           details: JSON.stringify(orderPaymentDetails),
         });
         savedTransaction = await manager.save(Transaction, tx);
       }
 
-      const assignedOrders = await manager.find(AssignedVehicleOrder, {
+      const assignedOrders = await manager.find(AssignedProductOrder, {
         where: { userId, status: 'active' },
       });
-      const assignedOrder = assignedOrders.find((order: AssignedVehicleOrder) => {
+      const assignedOrder = assignedOrders.find((order: AssignedProductOrder) => {
         const metadata = order.metadata || {};
         return metadata.tradeId === savedTrade.id || savedTrade.tradeId === order.id;
       });
       if (assignedOrder) {
-        await manager.delete(AssignedVehicleOrder, { id: assignedOrder.id });
+        await manager.delete(AssignedProductOrder, { id: assignedOrder.id });
       }
 
       const updatedUser = await manager.findOne(User, {
@@ -467,7 +467,7 @@ export class TradesService {
     const row = this.platformRepo
       ? await this.platformRepo.findOne({ where: { id: 'default' } })
       : null;
-    const rule = getVehicleVipRuleFromProgram(Number(user.vipLevel) || 0, row?.settings?.vipLevels);
+    const rule = getProductVipRuleFromProgram(Number(user.vipLevel) || 0, row?.settings?.vipLevels);
     const parsed = Math.floor(Number(rule.sequenceSize));
     const fallback = [10, 15, 20, 25, 35][Number(user.vipLevel) || 0] || 10;
     return Number.isFinite(parsed) && parsed > 1 ? parsed : fallback;

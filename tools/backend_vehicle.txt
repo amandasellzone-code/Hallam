@@ -1,0 +1,216 @@
+﻿==============================================================================
+admin/admin.campaigns.spec.ts  (4)
+    27 |     const result = await service.assignVehicleOrder({
+    37 |     const forecast = await service.previewVehicleOrders('user-1');
+    46 |     const forecast = await service.previewVehicleOrders('user-1');
+    54 |     await expect(service.assignVehicleOrder({ userId: 'user-1', title: 'Old', sequencePosition: 1, overridePrice: 1500 })).rejects.toThrow('already been completed');
+==============================================================================
+admin/admin.controller.ts  (15)
+    67 |   @Get('vehicle-orders')
+    68 |   async getAssignedVehicleOrders() {
+    69 |     return this.adminService.getAssignedVehicleOrders();
+    72 |   @Get('users/:id/vehicle-orders')
+    73 |   async getUserAssignedVehicleOrders(@Param('id') id: string) {
+    74 |     return this.adminService.getAssignedVehicleOrders(id);
+    77 |   @Post('vehicle-orders')
+    78 |   async assignVehicleOrder(@Body() dto: any) {
+    79 |     return this.adminService.assignVehicleOrder(dto);
+    82 |   @Post('users/:id/vehicle-orders/preview')
+    83 |   async previewVehicleOrders(@Param('id') id: string, @Body() dto: any) {
+    84 |     return this.adminService.previewVehicleOrders(id, dto);
+    87 |   @Put('vehicle-orders/:id/cancel')
+    88 |   async cancelAssignedVehicleOrder(@Param('id') id: string) {
+    89 |     return this.adminService.cancelAssignedVehicleOrder(id);
+==============================================================================
+admin/admin.module.ts  (2)
+    19 | import { AssignedVehicleOrder } from '../entities/assigned-vehicle-order.entity';
+    37 |       AssignedVehicleOrder,
+==============================================================================
+admin/admin.service.ts  (48)
+    15 | import { AssignedVehicleOrder } from '../entities/assigned-vehicle-order.entity';
+    19 |   getVehicleVipRuleFromProgram,
+    22 | } from '../common/vehicle-program';
+    71 |     @InjectRepository(AssignedVehicleOrder) private assignedVehicleOrderRepo: Repository<any>,
+   183 |         message: 'Your promoter level has changed. Confirm your new status to continue.',
+   260 |     await this.dailyScoreService?.resetUserDailyScore(id, 'promoter_level_changed');
+   264 |       message: 'Your promoter level has changed. Confirm your new status to continue.',
+   314 |       throw new BadRequestException('KYC approval is required before requesting a promoter level upgrade');
+   319 |       throw new BadRequestException('Invalid promoter level');
+   322 |       throw new BadRequestException('Target promoter level must be higher than current level');
+   326 |     if (pending) throw new BadRequestException('You already have a pending promoter level request');
+   332 |       throw new BadRequestException(`Your balance must be at least $${requiredBalance.toLocaleString('en-US')} to request this promoter level`);
+   354 |       title: 'Promoter level request submitted',
+   355 |       message: 'Your promoter level request is under review.',
+   366 |       title: 'Promoter level request pending',
+   367 |       message: `${user.username || user.email} requested a promoter level update.`,
+   376 |     if (!upgrade) throw new NotFoundException('Promoter level request not found');
+   377 |     if (upgrade.status !== 'pending') throw new BadRequestException('Only pending promoter level requests can be approved');
+   385 |     await this.dailyScoreService?.resetUserDailyScore(upgrade.userId, 'promoter_level_changed');
+   390 |       message: 'Your promoter level has changed. Confirm your new status to continue.',
+   397 |       title: 'Promoter level activated',
+   398 |       message: 'Your new promoter level is now active.',
+   412 |     if (!upgrade) throw new NotFoundException('Promoter level request not found');
+   413 |     if (upgrade.status !== 'pending') throw new BadRequestException('Only pending promoter level requests can be rejected');
+   420 |       title: 'Promoter level request rejected',
+   421 |       message: 'Your promoter level request was not approved. Please contact support if you need help.',
+   455 |   // ASSIGNED VEHICLE ORDERS
+   502 |   async getAssignedVehicleOrders(userId?: string) {
+   504 |     const orders = await this.assignedVehicleOrderRepo.find({
+   510 |     const preview = await this.previewVehicleOrders(userId);
+   530 |   async previewVehicleOrders(userId: string, draft?: { sequencePosition?: number; overridePrice?: number }) {
+   535 |     const rule = getVehicleVipRuleFromProgram(vipLevel, settings.vipLevels);
+   537 |     const assignedOrders = await this.assignedVehicleOrderRepo.find({
+   572 |   async assignVehicleOrder(data: any) {
+   579 |     const rule = getVehicleVipRuleFromProgram(vipLevel, platformSettings.vipLevels);
+   582 |       throw new BadRequestException(`Sequence position must be between 1 and ${rule.sequenceSize} for this promoter level`);
+   591 |     if (!title) throw new BadRequestException('Car title is required');
+   594 |     const preview = await this.previewVehicleOrders(userId, { sequencePosition, overridePrice });
+   604 |     const existing = await this.assignedVehicleOrderRepo.findOne({
+   615 |     const order = this.assignedVehicleOrderRepo.create({
+   617 |       vehicleId: String(data.vehicleId || '').trim(),
+   619 |       category: String(data.category || 'Vehicle').trim() || 'Vehicle',
+   643 |     return this.assignedVehicleOrderRepo.save(order);
+   646 |   async cancelAssignedVehicleOrder(id: string) {
+   647 |     const order = await this.assignedVehicleOrderRepo.findOne({ where: { id } });
+   653 |     return this.assignedVehicleOrderRepo.save(order);
+   673 |       const sequenceSize = getVehicleVipRuleFromProgram(Number(user.vipLevel) || 0, platformSettings.vipLevels).sequenceSize;
+   677 |       const openAssignedOrders = await manager.find(AssignedVehicleOrder, {
+==============================================================================
+common/campaign-calculation.spec.ts  (2)
+     2 | import { getVehicleVipRule, normalizeProfitPolicy } from './vehicle-program';
+    12 |   date: '2026-10-07', vipLevel: 0, rule: getVehicleVipRule(0), policy: percentage,
+==============================================================================
+common/campaign-calculation.ts  (3)
+     1 | import { calculateVehicleOrderProfit, ProfitPolicy, VehicleVipRule } from './vehicle-program';
+    14 |   const baseProfit = calculateVehicleOrderProfit(orderPrice, vipLevel, policy);
+    54 |   rule: VehicleVipRule;
+==============================================================================
+config/database.config.ts  (2)
+    15 | import { AssignedVehicleOrder } from '../entities/assigned-vehicle-order.entity';
+    32 |   AssignedVehicleOrder,
+==============================================================================
+daily-score/daily-score.service.ts  (3)
+     8 | import { getVehicleVipRuleFromProgram } from '../common/vehicle-program';
+   224 |     return getVehicleVipRuleFromProgram(vipLevel, row?.settings?.vipLevels).sequenceSize;
+   229 |     return getVehicleVipRuleFromProgram(vipLevel, row?.settings?.vipLevels).sequenceSize;
+==============================================================================
+database/seeds/vehicles.seed.ts  (11)
+     2 |  * vehicles.seed.ts
+     3 |  * NestJS/Prisma seed file — run with: npx ts-node src/database/seeds/vehicles.seed.ts
+     4 |  * 5000 vehicles with unique images, max 3 same model per VIP level.
+    12 | export const VEHICLES_DATA = [
+  80016 |   console.log('🚗 Seeding 5000 vehicles...');
+  80018 |   // Clear existing vehicles to avoid conflicts
+  80019 |   await prisma.vehicle.deleteMany({});
+  80025 |   for (let i = 0; i < VEHICLES_DATA.length; i += BATCH) {
+  80026 |     const batch = VEHICLES_DATA.slice(i, i + BATCH);
+  80027 |     await prisma.vehicle.createMany({
+  80046 |     process.stdout.write('\r  ' + inserted + ' / ' + VEHICLES_DATA.length);
+==============================================================================
+entities/assigned-vehicle-order.entity.ts  (4)
+    12 | @Entity('assigned_vehicle_orders')
+    13 | export class AssignedVehicleOrder {
+    21 |   vehicleId: string;
+    26 |   @Column({ default: 'Vehicle' })
+==============================================================================
+forms/candidate-training.spec.ts  (1)
+    52 |     [], [{ ...group, active: false }], [{ ...group, form_type: 'payslip-cars' }], [{ ...group, resource_type: 'receptionist' }],
+==============================================================================
+forms/careers.defaults.ts  (6)
+     2 |   slug: 'dealership-promoter',
+     3 |   title: 'Dealership Promoter',
+     9 |   summary: 'Help automotive dealerships present their vehicles clearly and connect with prospective customers. We are looking for organised, attentive communicators interested in automo
+    10 |   responsibilities: 'Support the preparation and distribution of approved vehicle promotion materials.\nCheck vehicle information for clarity and report missing or inconsistent details.
+    11 |   requirements: 'Clear written communication and a professional, customer-focused approach.\nAttention to detail, reliability and the ability to follow a brief.\nComfort using email, we
+    12 |   conditions: 'Applications are reviewed against the requirements of the available assignment.\nLocation eligibility, engagement type, hours and compensation are discussed during screen
+==============================================================================
+forms/careers.service.spec.ts  (5)
+    12 | const application = (): CareerApplicationDto => ({ requestId: '550e8400-e29b-41d4-a716-446655440000', fullName: 'Alex Example', email: 'alex@example.com', country: 'France', availabilit
+    35 |     await expect(service.apply('dealership-promoter', { ...application(), consent: false })).rejects.toThrow('privacy');
+    36 |     await expect(service.apply('dealership-promoter', { ...application(), website: 'spam' })).rejects.toThrow();
+    37 |     await expect(service.apply('dealership-promoter', { ...application(), resumeName: 'cv.pdf', resumeBase64: Buffer.from('<script>bad</script>').toString('base64') })).rejects.toThrow(
+    39 |     await expect(service.apply('dealership-promoter', { ...application(), resumeName: 'cv.pdf', resumeBase64: large.toString('base64') })).rejects.toThrow('2 MB');
+==============================================================================
+forms/forms.controller.ts  (5)
+    50 |   @Get('admin/payslip-cars/config')
+    56 |   @Put('admin/payslip-cars/settings')
+    62 |   @Post('admin/payslip-cars/resources/:resourceType')
+    68 |   @Patch('admin/payslip-cars/resources/:resourceType/:id')
+    74 |   @Delete('admin/payslip-cars/resources/:resourceType/:id')
+==============================================================================
+forms/forms.service.ts  (14)
+     7 | const ALLOWED_FORM_TYPES = new Set(['payslip-cars', 'candidate-rater']);
+    25 |     'https://www.cars.com/vehicledetail/de96d9d0-eaaa-41d8-8687-24fd849be905/',
+    26 |     'https://www.cars.com/vehicledetail/894aaca5-9772-4bc3-ac00-5ac6cefc9794/',
+    85 |     const enrichedPayload: Record<string, any> = normalizedType === 'payslip-cars'
+    95 |       status: normalizedType === 'payslip-cars' ? 'pending_payment' : 'new',
+   200 |     if (normalizedType !== 'payslip-cars') return {};
+   202 |     const agents = await this.getResources('payslip-cars', 'guide-agent', true);
+   212 |       guideAgents: await this.getResources('payslip-cars', 'guide-agent'),
+   213 |       receptionists: await this.getResources('payslip-cars', 'receptionist'),
+   230 |     `, ['payslip-cars', JSON.stringify(next)]);
+   234 |   async createResource(resourceType: string, body: Record<string, any>, formType = 'payslip-cars') {
+   375 |     const rows = await this.submissions.query('select settings from form_settings where form_type = $1 limit 1', ['payslip-cars']);
+   420 |     const rows = await this.submissions.query('select count(*)::int as count from form_resources where form_type = $1 and resource_type = $2', ['payslip-cars', 'guide-agent']);
+   426 |       `, ['payslip-cars', 'guide-agent', name]);
+==============================================================================
+notifications/notifications.service.ts  (1)
+    71 |       message: `Welcome ${username || 'there'} to Hallam Station, the digital reputation and visibility platform for automotive dealerships. Complete KYC to activate Vehicle Promoter re
+==============================================================================
+trades/trades.module.ts  (2)
+     8 | import { AssignedVehicleOrder } from '../entities/assigned-vehicle-order.entity';
+    16 |   imports: [TypeOrmModule.forFeature([UserTrade, User, Transaction, AssignedVehicleOrder, Notification, KycDoc, PlatformSettings]), NotificationsModule, DailyScoreModule],
+==============================================================================
+trades/trades.service.spec.ts  (8)
+    45 |       tradeId: 'vehicle-1',
+    46 |       title: 'Verified Dealership Rating',
+    47 |       category: 'Dealership',
+    73 |   it('blocks a new car order while another order is open', async () => {
+    99 |       tradeId: 'vehicle-1',
+   117 |   it('credits an approved order payout immediately when a car order is fulfilled', async () => {
+   188 |   it('deducts an assigned car order into a negative visible balance on buy', async () => {
+   230 |       category: 'Car',
+==============================================================================
+trades/trades.service.ts  (22)
+     9 | import { MINIMUM_WORKING_BALANCE, getVehicleVipRuleFromProgram, normalizeProfitPolicy } from '../common/vehicle-program';
+    10 | import { AssignedVehicleOrder } from '../entities/assigned-vehicle-order.entity';
+    31 |     @InjectRepository(AssignedVehicleOrder) private assignedOrderRepo: Repository<AssignedVehicleOrder>,
+   103 |     const rule = getVehicleVipRuleFromProgram(vipLevel, settings?.settings?.vipLevels);
+   138 |       throw new BadRequestException('KYC approval is required before starting promoter campaigns');
+   188 |     let assignedOrder: AssignedVehicleOrder | null = null;
+   204 |       throw new BadRequestException(`A minimum balance of $${MINIMUM_WORKING_BALANCE} is required to start promoter campaigns`);
+   207 |     const vehiclePrice = money(assignedOrder ? Number(assignedOrder.overridePrice) : Number(dto.totalCost) || 0);
+   208 |     if (!assignedOrder && currentBalance < vehiclePrice) {
+   213 |       calculateCampaign(currentBalance, vehiclePrice, Number(user.vipLevel) || 0, profitPolicy);
+   240 |       buyPrice: vehiclePrice,
+   246 |       totalCost: vehiclePrice,
+   260 |         orderPrice: vehiclePrice,
+   276 |       minimumFulfillBalance: requiresBalanceClear ? vehiclePrice : 0,
+   298 |       throw new BadRequestException('This vehicle promotion has already been completed.');
+   301 |       throw new BadRequestException(`This vehicle promotion cannot be completed from status "${trade.status}". Refresh My Orders before continuing.`);
+   386 |         existingOrderPayment.method = existingOrderPayment.method || 'Vehicle promotion completion';
+   398 |           method: 'Vehicle promotion completion',
+   405 |       const assignedOrders = await manager.find(AssignedVehicleOrder, {
+   408 |       const assignedOrder = assignedOrders.find((order: AssignedVehicleOrder) => {
+   413 |         await manager.delete(AssignedVehicleOrder, { id: assignedOrder.id });
+   470 |     const rule = getVehicleVipRuleFromProgram(Number(user.vipLevel) || 0, row?.settings?.vipLevels);
+==============================================================================
+trades/dto/trade.dto.spec.ts  (1)
+    36 |   it('keeps assignedOrderId for admin-assigned car orders', async () => {
+==============================================================================
+training/training.service.ts  (2)
+     7 | import { AssignedVehicleOrder } from '../entities/assigned-vehicle-order.entity';
+   241 |       || await manager.exists(AssignedVehicleOrder, { where: { userId, status: In(['pending', 'active']) } })
+==============================================================================
+users/users.module.ts  (2)
+    13 | import { AssignedVehicleOrder } from '../entities/assigned-vehicle-order.entity';
+    16 |   imports: [TypeOrmModule.forFeature([User, UserTrade, Transaction, KycDoc, PlatformSettings, Notification, AssignedVehicleOrder]), NotificationsModule, DailyScoreModule],
+==============================================================================
+users/users.service.ts  (7)
+     8 | import { AssignedVehicleOrder } from '../entities/assigned-vehicle-order.entity';
+    23 | import { getVehicleVipRuleFromProgram } from '../common/vehicle-program';
+    36 |     @Optional() @InjectRepository(AssignedVehicleOrder) private assignedOrderRepo?: Repository<AssignedVehicleOrder>,
+  1039 |     const rule = getVehicleVipRuleFromProgram(level, vipProgram);
+  1548 |     await this.dailyScoreService?.resetUserDailyScore(id, 'promoter_level_changed');
+  1552 |       title: 'Promoter level changed',
+  1553 |       message: 'Your promoter level has changed. Continue with the updated campaign structure.',

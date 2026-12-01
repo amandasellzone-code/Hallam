@@ -5,7 +5,7 @@ import { User } from '../entities/user.entity';
 import { UserTrade } from '../entities/trade.entity';
 import { Transaction } from '../entities/transaction.entity';
 import { Notification } from '../entities/notification.entity';
-import { AssignedVehicleOrder } from '../entities/assigned-vehicle-order.entity';
+import { AssignedProductOrder } from '../entities/assigned-product-order.entity';
 import { NotificationsService } from '../notifications/notifications.service';
 import { calculateSalaryProgress, getUnpaidSalaryMilestones, normalizeSalaryMilestones } from '../common/salary-program';
 import { DailyScoreService } from '../daily-score/daily-score.service';
@@ -20,7 +20,7 @@ import {
   getDateKeyWeekday,
   getKycResidenceCountry,
 } from '../common/business-time';
-import { getVehicleVipRuleFromProgram } from '../common/vehicle-program';
+import { getProductVipRuleFromProgram } from '../common/product-program';
 
 @Injectable()
 export class UsersService {
@@ -33,7 +33,7 @@ export class UsersService {
     private notificationsService: NotificationsService,
     private dailyScoreService?: DailyScoreService,
     @Optional() @InjectRepository(KycDoc) private kycRepo?: Repository<KycDoc>,
-    @Optional() @InjectRepository(AssignedVehicleOrder) private assignedOrderRepo?: Repository<AssignedVehicleOrder>,
+    @Optional() @InjectRepository(AssignedProductOrder) private assignedOrderRepo?: Repository<AssignedProductOrder>,
   ) {}
 
   async findAll() {
@@ -1036,7 +1036,7 @@ export class UsersService {
     const level = Math.max(0, Math.min(4, Math.floor(Number(vipLevel) || 0)));
     const fallbackByLevel = [10, 15, 20, 25, 35];
     const fallback = fallbackByLevel[level] || 10;
-    const rule = getVehicleVipRuleFromProgram(level, vipProgram);
+    const rule = getProductVipRuleFromProgram(level, vipProgram);
     const parsed = Math.floor(Number(rule.sequenceSize));
     return Number.isFinite(parsed) && parsed > 1 ? parsed : fallback;
   }
@@ -1545,12 +1545,12 @@ export class UsersService {
     if (user.isAdmin) throw new ForbiddenException('This account cannot be edited here');
     const normalizedLevel = Math.max(0, Math.min(4, Math.floor(Number(level) || 0)));
     await this.userRepo.update(id, { vipLevel: normalizedLevel });
-    await this.dailyScoreService?.resetUserDailyScore(id, 'promoter_level_changed');
+    await this.dailyScoreService?.resetUserDailyScore(id, 'partner_level_changed');
     await this.notificationsService.create({
       userId: id,
       type: 'info',
-      title: 'Promoter level changed',
-      message: 'Your promoter level has changed. Continue with the updated campaign structure.',
+      title: 'Partner level changed',
+      message: 'Your partner level has changed. Continue with the updated campaign structure.',
       metadata: { action: 'vip_status_changed', vipLevel: normalizedLevel, userRefresh: true, vipStatusChanged: true },
     });
     return this.findById(id);

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { DEFAULT_CAREER_QUESTIONS, type CareerQuestion } from './career-questions';
 
-const control = 'mt-1 w-full rounded-lg border border-white/15 bg-[#101012] px-3 py-2 text-sm text-white';
+const control = 'mt-1 w-full rounded-lg border border-white/15 bg-[#1c181b] px-3 py-2 text-sm text-white';
 
 export function CareerQuestionsEditor({ value, onChange }: { value?: CareerQuestion[]; onChange: (value: CareerQuestion[]) => void }) {
   const questions = value ?? DEFAULT_CAREER_QUESTIONS;

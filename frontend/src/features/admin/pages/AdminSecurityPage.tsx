@@ -64,9 +64,9 @@ export function AdminSecurityPage() {
 
   return (
     <div className="space-y-4 max-w-xl">
-      <div className="bg-[#161618] border border-white/[0.06] rounded-xl p-5">
+      <div className="bg-[#221d21] border border-white/[0.06] rounded-xl p-5">
         <h3 className="font-semibold text-sm mb-1 flex items-center gap-2">
-          <Shield size={16} className="text-[var(--accent-gold)]" /> Admin Access Security
+          <Shield size={16} className="text-[var(--accent-primary)]" /> Admin Access Security
         </h3>
         <p className="text-[11px] text-[var(--text-muted)] mb-4 leading-relaxed">
           Changes are applied to the production admin account. Saving revokes every existing admin access and refresh token, including sessions on other devices.
@@ -148,8 +148,8 @@ function Field({ label, icon, children }: { label: string; icon: React.ReactNode
   return (
     <label className="block">
       <span className="text-xs text-[var(--text-muted)] block mb-1.5">{label}</span>
-      <span className="flex items-center gap-3 bg-[#1c1c1e] border border-white/[0.08] rounded-lg px-3 py-2.5 focus-within:border-[var(--accent-gold)]/40">
-        <span className="text-[var(--accent-gold)]">{icon}</span>
+      <span className="flex items-center gap-3 bg-[#262124] border border-white/[0.08] rounded-lg px-3 py-2.5 focus-within:border-[var(--accent-primary)]/40">
+        <span className="text-[var(--accent-primary)]">{icon}</span>
         {children}
       </span>
     </label>

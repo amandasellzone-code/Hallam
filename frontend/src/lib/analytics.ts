@@ -56,19 +56,19 @@ export const analytics = {
   },
 
   trackTradeView: (tradeId: string, tradeTitle: string) => {
-    whenEnabled((mixpanel) => mixpanel.track('Car Order Viewed', { order_id: tradeId, car_order_title: tradeTitle }));
+    whenEnabled((mixpanel) => mixpanel.track('Product Order Viewed', { order_id: tradeId, product_order_title: tradeTitle }));
   },
 
   trackTradeBuy: (tradeId: string, tradeTitle: string, amount: number, lots: number) => {
     whenEnabled((mixpanel) => {
-      mixpanel.track('Car Order Bought', { order_id: tradeId, car_order_title: tradeTitle, amount, lots });
+      mixpanel.track('Product Order Bought', { order_id: tradeId, product_order_title: tradeTitle, amount, lots });
       mixpanel.people.increment('car_orders_bought', 1);
       mixpanel.people.increment('total_spent', amount);
     });
   },
 
   trackTradeFulfill: (tradeId: string) => {
-    whenEnabled((mixpanel) => mixpanel.track('Car Promotion Completed', { order_id: tradeId }));
+    whenEnabled((mixpanel) => mixpanel.track('Product Task Completed', { order_id: tradeId }));
   },
 
   trackDepositRequest: (amount: number, method: string) => {

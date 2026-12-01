@@ -24,9 +24,9 @@ import {
 } from '@/features/support/services/support-contacts.service';
 import {
   getStoredProfitPolicy,
-  getVehicleVipRule,
+  getProductVipRule,
   type ProfitPolicy,
-} from '@/data/vehicle-program';
+} from '@/data/product-lot-program';
 import { useTranslation, tpl, type Lang } from '@/hooks/useTranslation';
 
 function useProfitPolicy() {
@@ -104,7 +104,7 @@ export function VIPPage() {
 
   const handleUpgrade = (targetLevel: number) => {
     if (!user) return;
-    const requiredBalance = getVehicleVipRule(targetLevel).balanceMin;
+    const requiredBalance = getProductVipRule(targetLevel).balanceMin;
     if (!isKycApproved) {
       setKycRequiredModal(true);
       return;
@@ -124,7 +124,7 @@ export function VIPPage() {
       setKycRequiredModal(true);
       return;
     }
-    const requiredBalance = getVehicleVipRule(upgradeModal).balanceMin;
+    const requiredBalance = getProductVipRule(upgradeModal).balanceMin;
     if ((user.balance || 0) < requiredBalance) {
       setVipSubmitError(tpl(t('vipBalanceRequiredErr'), { value: `$${requiredBalance.toLocaleString()}`, level: upgradeModal }));
       return;
@@ -160,12 +160,12 @@ export function VIPPage() {
       </div>
 
       {/* Current Status */}
-      <div className="glass-card p-4 mb-4 border-[var(--accent-gold)]/30 bg-[var(--accent-gold)]/5">
+      <div className="glass-card p-4 mb-4 border-[var(--accent-primary)]/30 bg-[var(--accent-primary)]/5">
         <div className="flex items-center gap-3">
-          <Crown size={28} className="text-[var(--accent-gold)]" />
+          <Crown size={28} className="text-[var(--accent-primary)]" />
           <div>
             <p className="text-xs text-[var(--text-muted)]">{t('vipYourCurrentLevel')}</p>
-            <p className="text-lg font-bold gold-text-gradient">{vipLevels[userVip]?.name || tpl(t('vipLevelFallback'), { n: userVip })}</p>
+            <p className="text-lg font-bold accent-text-gradient">{vipLevels[userVip]?.name || tpl(t('vipLevelFallback'), { n: userVip })}</p>
           </div>
           <div className="ml-auto text-right">
             <p className="text-xs text-[var(--text-muted)]">{t('vipBalanceRange')}</p>
@@ -218,14 +218,14 @@ export function VIPPage() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: level.level * 0.1 }}
               className={`relative glass-card p-5 overflow-hidden ${
-                isCurrent ? 'border-2 border-[var(--accent-gold)] bg-[var(--accent-gold)]/5 scale-[1.02]' :
+                isCurrent ? 'border-2 border-[var(--accent-primary)] bg-[var(--accent-primary)]/5 scale-[1.02]' :
                 isPast ? 'opacity-40 border-white/[0.03] blur-[0.5px]' :
                 'border-white/10'
               }`}
             >
               {/* Corner badge */}
               <div className={`absolute top-0 right-0 px-3 py-1 rounded-bl-xl text-[10px] font-bold ${
-                isCurrent ? 'bg-[var(--accent-gold)] text-black' :
+                isCurrent ? 'bg-[var(--accent-primary)] text-black' :
                 isPast ? 'bg-white/10 text-[var(--text-muted)]' :
                 isNext ? 'bg-green-500 text-white' :
                 'bg-[var(--bg-input)] text-[var(--text-muted)]'
@@ -235,21 +235,21 @@ export function VIPPage() {
 
               <div className="flex items-center gap-3 mb-3">
                 <div className={`w-12 h-12 rounded-xl flex items-center justify-center ${
-                  isCurrent ? 'bg-[var(--accent-gold)]/20' : isPast ? 'bg-white/5' : 'bg-[var(--bg-input)]'
+                  isCurrent ? 'bg-[var(--accent-primary)]/20' : isPast ? 'bg-white/5' : 'bg-[var(--bg-input)]'
                 }`}>
                   {isCurrent ? <CheckCircle size={24} style={{ color: level.color }} /> : <Crown size={24} style={{ color: level.color, opacity: isPast ? 0.5 : 1 }} />}
                 </div>
                 <div className="flex-1">
                   <div className="flex items-center gap-2">
-                    <p className={`font-bold text-lg ${isCurrent ? 'gold-text-gradient' : ''}`}>{level.name}</p>
-                    {isCurrent && <CheckCircle size={16} className="text-[var(--accent-gold)]" />}
+                    <p className={`font-bold text-lg ${isCurrent ? 'accent-text-gradient' : ''}`}>{level.name}</p>
+                    {isCurrent && <CheckCircle size={16} className="text-[var(--accent-primary)]" />}
                   </div>
                   <p className="text-xs text-[var(--text-muted)]">{tpl(t('vipLevelFallback'), { n: level.level })}</p>
                 </div>
                 {!isPast && level.level > 0 && (
                   <div className="text-right">
                     <p className="text-xs text-[var(--text-muted)]">{t('vipEligibleBalance')}</p>
-                    <p className="text-sm font-bold text-[var(--accent-gold)]">${level.minTrade.toLocaleString()}+</p>
+                    <p className="text-sm font-bold text-[var(--accent-primary)]">${level.minTrade.toLocaleString()}+</p>
                   </div>
                 )}
               </div>
@@ -271,7 +271,7 @@ export function VIPPage() {
                   disabled={!!pendingUpgrade}
                   className={`w-full py-3 rounded-xl text-sm font-bold transition-all ${
                     isNext
-                      ? 'bg-[var(--accent-gold)] text-black hover:opacity-90 disabled:opacity-50'
+                      ? 'bg-[var(--accent-primary)] text-black hover:opacity-90 disabled:opacity-50'
                       : 'bg-[var(--bg-input)] text-[var(--text-secondary)] hover:text-white disabled:opacity-50'
                   }`}
                 >
@@ -309,15 +309,15 @@ export function VIPPage() {
 
         {upgradeModal !== null && (
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 bg-black/80 z-[60] flex items-center justify-center px-4" onClick={() => { setUpgradeModal(null); setVipSubmitError(''); }}>
-            <motion.div initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.9, opacity: 0 }} className="bg-[#1c1c1e] border border-white/[0.06] rounded-xl w-full max-w-md p-6 max-h-[85vh] overflow-y-auto" onClick={e => e.stopPropagation()}>
+            <motion.div initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.9, opacity: 0 }} className="bg-[#262124] border border-white/[0.06] rounded-xl w-full max-w-md p-6 max-h-[85vh] overflow-y-auto" onClick={e => e.stopPropagation()}>
               <div className="flex items-center justify-between mb-4">
                 <h3 className="text-base font-bold">{tpl(t('vipRequestTitle'), { name: vipLevels[upgradeModal]?.name || tpl(t('vipLevelFallback'), { n: upgradeModal }) })}</h3>
                 <button onClick={() => { setUpgradeModal(null); setVipSubmitError(''); }} className="p-1 rounded-lg hover:bg-white/5"><X size={16} /></button>
               </div>
 
-              <div className="p-4 mb-4 rounded-xl bg-[var(--accent-gold)]/10 border-2 border-[var(--accent-gold)]/30 text-center">
+              <div className="p-4 mb-4 rounded-xl bg-[var(--accent-primary)]/10 border-2 border-[var(--accent-primary)]/30 text-center">
                 <p className="text-xs text-[var(--text-muted)] mb-1">{t('vipRequiredEligibleBalance')}</p>
-                <p className="text-2xl font-bold gold-text-gradient">${getVehicleVipRule(upgradeModal).balanceMin.toLocaleString()}+</p>
+                <p className="text-2xl font-bold accent-text-gradient">${getProductVipRule(upgradeModal).balanceMin.toLocaleString()}+</p>
                 <p className="text-xs text-[var(--text-secondary)] mt-1">{t('recCurrentBalanceColon')} ${(user?.balance || 0).toLocaleString()}</p>
               </div>
 
@@ -404,7 +404,7 @@ function normalizeWeeklyStats(value: any) {
     promoters: promoters.map((entry: any, index: number) => ({
       id: entry.id || `weekly-promoter-${entry.rank || index + 1}`,
       rank: Math.max(1, Number(entry.rank) || index + 1),
-      displayName: String(entry.displayName || '').trim() || `Promoter ${index + 1}`,
+      displayName: String(entry.displayName || '').trim() || `Partner ${index + 1}`,
       nationality: String(entry.nationality || '').trim() || 'United States',
       countryCode: String(entry.countryCode || '').trim() || 'US',
       netWeeklyProfit: Math.max(0, Number(entry.netWeeklyProfit) || 0),
@@ -450,7 +450,7 @@ export function LeaderboardPage() {
     <div className="px-4 py-4 space-y-5">
       <div className="flex items-center justify-between gap-3">
         <div>
-          <p className="text-[10px] font-black uppercase tracking-[0.24em] text-[var(--accent-gold)]">{t('lbWeeklyStatsLabel')}</p>
+          <p className="text-[10px] font-black uppercase tracking-[0.24em] text-[var(--accent-primary)]">{t('lbWeeklyStatsLabel')}</p>
           <h1 className="mt-1 text-2xl font-black tracking-tight text-white">{t('lbTitle')}</h1>
           <p className="mt-1 text-xs text-[var(--text-muted)]">{t('lbSubtitle')}</p>
         </div>
@@ -460,15 +460,15 @@ export function LeaderboardPage() {
       </div>
 
       <section className="grid gap-3 md:grid-cols-4">
-        <div className="md:col-span-2 rounded-[28px] border border-[var(--accent-gold)]/35 bg-[radial-gradient(circle_at_top_right,rgba(174,91,255,0.24),transparent_35%),linear-gradient(145deg,#26133a,#0d0914_62%,#10141b)] p-5 shadow-[0_26px_80px_rgba(0,0,0,0.45)]">
+        <div className="md:col-span-2 rounded-[28px] border border-[var(--accent-primary)]/35 bg-[radial-gradient(circle_at_top_right,rgba(0, 102, 255, 0.24),transparent_35%),linear-gradient(145deg,#383137,#0d0914_62%,#221d21)] p-5 shadow-[0_26px_80px_rgba(15, 13, 14, 0.45)]">
           <div className="flex items-center gap-4">
-            <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-3xl bg-[var(--accent-gold)] text-2xl font-black text-black shadow-[0_16px_40px_rgba(212,168,67,0.28)]">#1</div>
-            <div className="h-16 w-16 shrink-0 overflow-hidden rounded-3xl border border-[var(--accent-gold)]/40 bg-black/35">
+            <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-3xl bg-[var(--accent-primary)] text-2xl font-black text-black shadow-[0_16px_40px_rgba(255, 215, 0, 0.28)]">#1</div>
+            <div className="h-16 w-16 shrink-0 overflow-hidden rounded-3xl border border-[var(--accent-primary)]/40 bg-black/35">
               <img src={leading.avatar} alt={leading.displayName} className="h-full w-full object-cover" />
             </div>
             <div className="min-w-0 flex-1">
               <p className="truncate text-lg font-black text-white">{leading.displayName}</p>
-              <p className="truncate text-xs text-[var(--gold-300)]">{getNationalityLabel(leading.countryCode, leading.nationality, lang)} - {tpl(t('vipLevelFallback'), { n: leading.vipLevel })}</p>
+              <p className="truncate text-xs text-[var(--accent-cyan)]">{getNationalityLabel(leading.countryCode, leading.nationality, lang)} - {tpl(t('vipLevelFallback'), { n: leading.vipLevel })}</p>
               <div className="mt-2 flex flex-wrap gap-2 text-[10px] font-bold">
                 <span className="rounded-full bg-emerald-500/15 px-2 py-1 text-emerald-300">{tpl(t('lbPromotionsSuffix'), { n: leading.operations })}</span>
                 <span className="rounded-full bg-white/10 px-2 py-1 text-white">{t('lbTopWeeklyPromoter')}</span>
@@ -477,7 +477,7 @@ export function LeaderboardPage() {
           </div>
           <div className="mt-5 rounded-2xl border border-white/10 bg-black/25 p-4">
             <p className="text-[10px] uppercase tracking-[0.16em] text-[var(--text-muted)]">{t('lbNetWeeklyProfit')}</p>
-            <p className="mt-1 text-3xl font-black gold-text-gradient">{money(leading.netWeeklyProfit)}</p>
+            <p className="mt-1 text-3xl font-black accent-text-gradient">{money(leading.netWeeklyProfit)}</p>
           </div>
         </div>
 
@@ -489,14 +489,14 @@ export function LeaderboardPage() {
 
       <section className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
         {topFive.map((entry) => (
-          <div key={entry.id} className="rounded-3xl border border-[var(--accent-gold)]/18 bg-[#15111d] p-4">
+          <div key={entry.id} className="rounded-3xl border border-[var(--accent-primary)]/18 bg-[#221d21] p-4">
             <div className="mb-3 flex items-center justify-between">
-              <span className="rounded-full bg-[var(--accent-gold)]/15 px-3 py-1 text-xs font-black text-[var(--gold-300)]">#{entry.rank}</span>
+              <span className="rounded-full bg-[var(--accent-primary)]/15 px-3 py-1 text-xs font-black text-[var(--accent-cyan)]">#{entry.rank}</span>
               <span className="text-xs font-black text-white">{tpl(t('vipLevelFallback'), { n: entry.vipLevel })}</span>
             </div>
             <div className="flex items-center gap-3">
               <div className="h-12 w-12 shrink-0 overflow-hidden rounded-2xl border border-white/10 bg-white/5">
-                {entry.avatar ? <img src={entry.avatar} alt={entry.displayName} className="h-full w-full object-cover" /> : <span className="flex h-full w-full items-center justify-center font-black text-[var(--accent-gold)]">{entry.displayName.charAt(0)}</span>}
+                {entry.avatar ? <img src={entry.avatar} alt={entry.displayName} className="h-full w-full object-cover" /> : <span className="flex h-full w-full items-center justify-center font-black text-[var(--accent-primary)]">{entry.displayName.charAt(0)}</span>}
               </div>
               <div className="min-w-0">
                 <p className="truncate text-sm font-black text-white">{entry.displayName}</p>
@@ -506,7 +506,7 @@ export function LeaderboardPage() {
             <div className="mt-4 flex items-end justify-between">
               <div>
                 <p className="text-[10px] text-[var(--text-muted)]">{t('lbNetWeeklyProfit')}</p>
-                <p className="text-base font-black gold-text-gradient">{money(entry.netWeeklyProfit)}</p>
+                <p className="text-base font-black accent-text-gradient">{money(entry.netWeeklyProfit)}</p>
               </div>
               <p className="text-xs font-bold text-emerald-300">{tpl(t('lbReviewsSuffix'), { n: entry.operations })}</p>
             </div>
@@ -524,7 +524,7 @@ export function LeaderboardPage() {
             <div key={entry.id} className="rounded-2xl border border-white/[0.06] bg-white/[0.025] p-3 flex items-center gap-3">
               <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/7 text-xs font-black text-[var(--text-muted)]">#{entry.rank}</div>
               <div className="h-10 w-10 shrink-0 overflow-hidden rounded-xl border border-white/10 bg-white/5">
-                {entry.avatar ? <img src={entry.avatar} alt={entry.displayName} className="h-full w-full object-cover" /> : <span className="flex h-full w-full items-center justify-center text-sm font-black text-[var(--accent-gold)]">{entry.displayName.charAt(0)}</span>}
+                {entry.avatar ? <img src={entry.avatar} alt={entry.displayName} className="h-full w-full object-cover" /> : <span className="flex h-full w-full items-center justify-center text-sm font-black text-[var(--accent-primary)]">{entry.displayName.charAt(0)}</span>}
               </div>
               <div className="min-w-0 flex-1">
                 <p className="truncate text-sm font-bold text-white">{entry.displayName}</p>
@@ -535,7 +535,7 @@ export function LeaderboardPage() {
                 </div>
               </div>
               <div className="text-right">
-                <p className="text-sm font-black gold-text-gradient">{money(entry.netWeeklyProfit)}</p>
+                <p className="text-sm font-black accent-text-gradient">{money(entry.netWeeklyProfit)}</p>
                 <p className="text-[10px] text-[var(--text-muted)]">{t('lbNetWeeklyProfit')}</p>
               </div>
             </div>
@@ -548,7 +548,7 @@ export function LeaderboardPage() {
 
 function StatTile({ label, value, detail }: { label: string; value: string; detail: string }) {
   return (
-    <div className="rounded-[24px] border border-white/[0.08] bg-[#15111d] p-4">
+    <div className="rounded-[24px] border border-white/[0.08] bg-[#221d21] p-4">
       <p className="text-[10px] font-black uppercase tracking-[0.18em] text-[var(--text-muted)]">{label}</p>
       <p className="mt-2 text-2xl font-black text-white">{value}</p>
       <p className="mt-1 text-[10px] leading-relaxed text-[var(--text-secondary)]">{detail}</p>
@@ -580,42 +580,42 @@ export function HowItWorksPage() {
       title: t('howStep1Title'),
       desc: t('howStep1Desc'),
       icon: Wallet,
-      color: '#c8a45c'
+      color: '#c9a227'
     },
     {
       num: '02',
       title: t('howStep2Title'),
       desc: t('howStep2Desc'),
       icon: ClipboardList,
-      color: '#5856d6'
+      color: '#9130ff'
     },
     {
       num: '03',
       title: t('howStep3Title'),
       desc: t('howStep3Desc'),
       icon: Target,
-      color: '#007aff'
+      color: '#0066ff'
     },
     {
       num: '04',
       title: t('howStep4Title'),
       desc: t('howStep4Desc'),
       icon: Zap,
-      color: '#ff9500'
+      color: '#ffd700'
     },
     {
       num: '05',
       title: t('howStep5Title'),
       desc: t('howStep5Desc'),
       icon: Briefcase,
-      color: '#34c759'
+      color: '#00f5be'
     },
     {
       num: '06',
       title: t('howStep6Title'),
       desc: t('howStep6Desc'),
       icon: DollarSign,
-      color: '#c8a45c'
+      color: '#c9a227'
     }
   ];
 
@@ -668,18 +668,18 @@ export function HowItWorksPage() {
       {/* Sequence System Example */}
       <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.6 }} className="glass-card p-4">
         <h3 className="section-title text-sm mb-3">{t('howSequenceSectionTitle')}</h3>
-        <div className="glass-card p-3 bg-[var(--accent-gold)]/5 border-[var(--accent-gold)]/20 mb-3">
-          <p className="text-sm font-semibold gold-text-gradient">{sequenceExample.title}</p>
+        <div className="glass-card p-3 bg-[var(--accent-primary)]/5 border-[var(--accent-primary)]/20 mb-3">
+          <p className="text-sm font-semibold accent-text-gradient">{sequenceExample.title}</p>
           <div className="grid grid-cols-3 gap-2 mt-2 text-center">
             <div><p className="text-[10px] text-[var(--text-secondary)]">{t('howCampaigns')}</p><p className="text-sm font-bold">{sequenceExample.orders}</p></div>
             <div><p className="text-[10px] text-[var(--text-secondary)]">{t('howResets')}</p><p className="text-sm font-bold">{tpl(t('howResetsPerDay'), { n: sequenceExample.resets })}</p></div>
-            <div><p className="text-[10px] text-[var(--text-secondary)]">{t('howNet')}</p><p className="text-sm font-bold gold-text-gradient">{sequenceExample.netProfit}</p></div>
+            <div><p className="text-[10px] text-[var(--text-secondary)]">{t('howNet')}</p><p className="text-sm font-bold accent-text-gradient">{sequenceExample.netProfit}</p></div>
           </div>
         </div>
         <div className="space-y-2">
           <div className="flex items-center justify-between p-2 rounded-lg bg-green-500/5 border border-green-500/10">
             <div className="flex items-center gap-2">
-              <div className="w-6 h-6 rounded-full gold-gradient flex items-center justify-center text-[10px] font-bold text-black">1</div>
+              <div className="w-6 h-6 rounded-full accent-gradient flex items-center justify-center text-[10px] font-bold text-black">1</div>
               <span className="text-xs">{t('howCampaign1Unlocked')}</span>
             </div>
             <span className="text-xs text-green-400 font-bold">{t('howReviewThenComplete')}</span>
@@ -737,25 +737,25 @@ export function CertificatePage() {
         animate={{ opacity: 1, y: 0 }}
         className="glass-card p-6 text-center relative overflow-hidden"
       >
-        <div className="absolute top-0 right-0 w-40 h-40 bg-[var(--accent-gold)]/5 rounded-full -translate-y-1/2 translate-x-1/2" />
-        <div className="absolute bottom-0 left-0 w-32 h-32 bg-[var(--accent-gold)]/5 rounded-full translate-y-1/2 -translate-x-1/2" />
+        <div className="absolute top-0 right-0 w-40 h-40 bg-[var(--accent-primary)]/5 rounded-full -translate-y-1/2 translate-x-1/2" />
+        <div className="absolute bottom-0 left-0 w-32 h-32 bg-[var(--accent-primary)]/5 rounded-full translate-y-1/2 -translate-x-1/2" />
 
         <div className="relative z-10">
-          <div className="w-16 h-16 mx-auto mb-4 rounded-full gold-gradient flex items-center justify-center">
+          <div className="w-16 h-16 mx-auto mb-4 rounded-full accent-gradient flex items-center justify-center">
             <Award size={32} className="text-black" />
           </div>
 
-          <h2 className="text-xl font-bold gold-text-gradient mb-2">{certName}</h2>
-          <div className="w-16 h-0.5 bg-[var(--accent-gold)] mx-auto mb-4" />
+          <h2 className="text-xl font-bold accent-text-gradient mb-2">{certName}</h2>
+          <div className="w-16 h-0.5 bg-[var(--accent-primary)] mx-auto mb-4" />
 
           <p className="text-xs text-[var(--text-secondary)] mb-1">{t('certThisCertifies')}</p>
           <h3 className="text-lg font-bold mb-1">Hallam Station</h3>
-          <p className="text-sm text-[var(--accent-gold)] mb-4">{t('certTagline')}</p>
+          <p className="text-sm text-[var(--accent-primary)] mb-4">{t('certTagline')}</p>
 
           {/* Admin-uploaded certificate image */}
           {certImage && (
             <div className="mb-4 rounded-xl overflow-hidden border border-white/[0.06]">
-              <img src={certImage} alt={certName} className="w-full max-h-80 object-contain bg-[#1c1c1e]" />
+              <img src={certImage} alt={certName} className="w-full max-h-80 object-contain bg-[#262124]" />
             </div>
           )}
 
@@ -934,14 +934,14 @@ export function PaymentMethodsPage() {
               <PaymentMethodEditForm method={m} onSave={saveEdit} onCancel={() => setEditingId(null)} onDelete={removeMethod} />
             ) : (
               /* View Mode â€” clickable */
-              <div onClick={() => { if (!readOnly) setEditingId(m.id); }} className="glass-card p-4 cursor-pointer hover:border-[var(--accent-gold)]/30 transition-all">
+              <div onClick={() => { if (!readOnly) setEditingId(m.id); }} className="glass-card p-4 cursor-pointer hover:border-[var(--accent-primary)]/30 transition-all">
                 <div className="flex items-center gap-3 mb-2">
-                  <div className="w-10 h-10 rounded-xl bg-[var(--accent-gold)]/10 flex items-center justify-center text-lg"><PaymentMethodIcon type={m.type} /></div>
+                  <div className="w-10 h-10 rounded-xl bg-[var(--accent-primary)]/10 flex items-center justify-center text-lg"><PaymentMethodIcon type={m.type} /></div>
                   <div className="flex-1 min-w-0">
                     <p className="text-sm font-medium truncate">{m.type === 'crypto' ? `${m.coin} (${m.network})` : m.type === 'mobile' ? m.operator : m.bank}</p>
                     <p className="text-xs text-[var(--text-secondary)] capitalize">{m.type === 'crypto' ? t('pmTypeCrypto') : m.type === 'mobile' ? t('pmTypeMobile') : t('pmTypeBank')}{m.label ? ` · ${m.label}` : ''}</p>
                   </div>
-                  <span className="text-[10px] text-[var(--accent-gold)]">{readOnly ? t('pmAdminOnly') : t('pmEdit')}</span>
+                  <span className="text-[10px] text-[var(--accent-primary)]">{readOnly ? t('pmAdminOnly') : t('pmEdit')}</span>
                 </div>
                 {m.type === 'crypto' && <p className="text-xs text-[var(--text-muted)] font-mono pl-13">{m.address?.slice(0, 20)}...{m.address?.slice(-8)}</p>}
                 {m.type === 'mobile' && <p className="text-xs text-[var(--text-muted)]">{m.phoneNumber} · {m.accountName}</p>}
@@ -954,7 +954,7 @@ export function PaymentMethodsPage() {
 
       {/* Add Button */}
       {readOnly ? <p className="glass-card p-4 text-sm">{copy('Mentor withdrawal destinations are managed by the training team.')}</p> : availablePayoutTypes.length > 0 ? (
-        <button onClick={() => setShowAdd(true)} className="w-full glass-card p-4 flex items-center gap-3 text-[var(--accent-gold)] hover:bg-[var(--accent-gold)]/10 transition-colors border border-dashed border-[var(--accent-gold)]/30">
+        <button onClick={() => setShowAdd(true)} className="w-full glass-card p-4 flex items-center gap-3 text-[var(--accent-primary)] hover:bg-[var(--accent-primary)]/10 transition-colors border border-dashed border-[var(--accent-primary)]/30">
           <Plus size={18} /> <span className="text-sm font-medium">{t('pmAddPaymentMethod')}</span>
         </button>
       ) : (
@@ -975,7 +975,7 @@ export function PaymentMethodsPage() {
               <div className="space-y-2 mb-4">
                 {availablePayoutTypes.map((m: any) => (
   <button key={m.id} onClick={() => { setAddType(m.type); setShowAdd(false); }}
-                    className={`w-full flex items-center gap-3 p-3 rounded-xl border-2 transition-all text-left ${addType === m.type ? 'border-[var(--accent-gold)] bg-[var(--accent-gold)]/10' : 'border-white/[0.06] hover:border-white/20'}`}>
+                    className={`w-full flex items-center gap-3 p-3 rounded-xl border-2 transition-all text-left ${addType === m.type ? 'border-[var(--accent-primary)] bg-[var(--accent-primary)]/10' : 'border-white/[0.06] hover:border-white/20'}`}>
                     <span className="text-2xl"><PaymentMethodIcon type={m.type} /></span>
                     <div><p className="text-sm font-medium">{m.type === 'crypto' ? t('pmTypeCrypto') : m.type === 'mobile' ? t('pmTypeMobile') : t('pmTypeBank')}</p></div>
                   </button>
@@ -1015,7 +1015,7 @@ export function RevenueRulesPage() {
 
       <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="space-y-3">
         <div className="glass-card p-4">
-          <h3 className="text-sm font-bold mb-2 flex items-center gap-2"><Percent size={16} className="text-[var(--accent-gold)]" /> {t('revHowProfitWorks')}</h3>
+          <h3 className="text-sm font-bold mb-2 flex items-center gap-2"><Percent size={16} className="text-[var(--accent-primary)]" /> {t('revHowProfitWorks')}</h3>
           <div className="space-y-2 text-xs text-[var(--text-secondary)]">
             <p>1. {t('revRule1')}</p>
             <p>2. {t('revRule2')}</p>
@@ -1027,7 +1027,7 @@ export function RevenueRulesPage() {
         </div>
 
         <div className="glass-card p-4">
-          <h3 className="text-sm font-bold mb-2 flex items-center gap-2"><DollarSign size={16} className="text-[var(--accent-gold)]" /> {t('revNetProfitByVip')}</h3>
+          <h3 className="text-sm font-bold mb-2 flex items-center gap-2"><DollarSign size={16} className="text-[var(--accent-primary)]" /> {t('revNetProfitByVip')}</h3>
           <div className="space-y-1.5">
             {vipLevels.map(vip => (
               <div key={vip.level} className="flex items-center justify-between p-2 rounded-lg bg-[var(--bg-input)]/30">
@@ -1051,7 +1051,7 @@ export function RevenueRulesPage() {
         </div>
 
         <div className="glass-card p-4">
-          <h3 className="text-sm font-bold mb-2 flex items-center gap-2"><TrendingUp size={16} className="text-[var(--accent-gold)]" /> {t('revVipLimits')}</h3>
+          <h3 className="text-sm font-bold mb-2 flex items-center gap-2"><TrendingUp size={16} className="text-[var(--accent-primary)]" /> {t('revVipLimits')}</h3>
           <div className="space-y-1.5 text-xs text-[var(--text-secondary)]">
             {vipLevels.map(vip => (
               <div key={vip.level} className="flex justify-between p-1.5 rounded-lg bg-[var(--bg-input)]/30">
@@ -1115,7 +1115,7 @@ export function TutorialPage() {
       </div>
 
       <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="glass-card p-6 text-center">
-        <div className="w-16 h-16 rounded-full gold-gradient flex items-center justify-center mx-auto mb-4">
+        <div className="w-16 h-16 rounded-full accent-gradient flex items-center justify-center mx-auto mb-4">
           {(() => { const Icon = steps[step].icon; return <Icon size={28} className="text-black" />; })()}
         </div>
         <h3 className="text-lg font-bold mb-2">{steps[step].title}</h3>
@@ -1123,7 +1123,7 @@ export function TutorialPage() {
 
         <div className="flex items-center justify-center gap-2 mb-4">
           {steps.map((_, i) => (
-            <div key={i} className={`w-2 h-2 rounded-full transition-colors ${i === step ? 'bg-[var(--accent-gold)]' : 'bg-white/20'}`} />
+            <div key={i} className={`w-2 h-2 rounded-full transition-colors ${i === step ? 'bg-[var(--accent-primary)]' : 'bg-white/20'}`} />
           ))}
         </div>
 
@@ -1214,7 +1214,7 @@ export function HelpCenterPage() {
       </div>
 
       <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3 }} className="glass-card p-4 text-center">
-        <MessageCircle size={24} className="text-[var(--accent-gold)] mx-auto mb-2" />
+        <MessageCircle size={24} className="text-[var(--accent-primary)] mx-auto mb-2" />
         <p className="text-sm font-medium mb-1">{t('helpStillNeedHelp')}</p>
         <p className="text-xs text-[var(--text-secondary)] mb-3">{t('helpSupportAvailable247')}</p>
         <button onClick={() => navigate('/support')} className="btn-primary text-xs w-full">{t('helpContactSupport')}</button>
@@ -1325,7 +1325,7 @@ export function CustomerSupportPage() {
         animate={{ opacity: 1, y: 0 }}
         className="glass-card p-5 text-center"
       >
-        <img src="/images/hallam-logo.svg" alt="Hallam" className="h-10 w-auto mx-auto mb-3 drop-shadow-[0_0_15px_rgba(200,164,92,0.3)]" />
+        <img src="/images/hallam-logo.svg" alt="Hallam" className="h-10 w-auto mx-auto mb-3 drop-shadow-[0_0_15px_rgba(201, 162, 39, 0.3)]" />
         <h2 className="text-lg font-bold mb-1">{t('supHowCanWeHelp')}</h2>
         <p className="text-xs text-[var(--text-secondary)]">{t('supAvailable247')}</p>
         <div className="flex items-center justify-center gap-4 mt-3">
@@ -1344,7 +1344,7 @@ export function CustomerSupportPage() {
           <button
             key={tab}
             onClick={() => setActiveTab(tab)}
-            className={`flex-1 py-2.5 rounded-lg text-xs font-medium transition-all capitalize ${activeTab === tab ? 'bg-[var(--accent-gold)] text-black' : 'text-[var(--text-secondary)]'}`}
+            className={`flex-1 py-2.5 rounded-lg text-xs font-medium transition-all capitalize ${activeTab === tab ? 'bg-[var(--accent-primary)] text-black' : 'text-[var(--text-secondary)]'}`}
           >
             {tab === 'faq' ? t('supTabFaq') : tab === 'ticket' ? t('supTabNewTicket') : tab === 'my_tickets' ? `${t('supTabMyTickets')}${myTickets.length > 0 ? ` (${myTickets.length})` : ''}` : t('supTabContact')}
           </button>
@@ -1463,8 +1463,8 @@ export function CustomerSupportPage() {
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="space-y-3">
           {myTickets.length === 0 ? (
             <div className="glass-card p-6 text-center">
-              <div className="w-14 h-14 rounded-full bg-[var(--accent-gold)]/10 flex items-center justify-center mx-auto mb-3">
-                <MessageCircle size={24} className="text-[var(--accent-gold)]" />
+              <div className="w-14 h-14 rounded-full bg-[var(--accent-primary)]/10 flex items-center justify-center mx-auto mb-3">
+                <MessageCircle size={24} className="text-[var(--accent-primary)]" />
               </div>
               <p className="text-sm font-semibold mb-1">{t('supNoTicketsYet')}</p>
               <p className="text-xs text-[var(--text-secondary)] mb-3">{t('supSubmitNewTicketHelp')}</p>
@@ -1479,14 +1479,14 @@ export function CustomerSupportPage() {
                       <p className="text-sm font-medium truncate">{ticket.subject}</p>
                       <p className="text-[10px] text-[var(--text-muted)]">{ticketCategoryLabel(ticket.category)} &middot; {new Date(ticket.createdAt).toLocaleDateString()}</p>
                     </div>
-                    <span className={`text-[10px] px-2 py-0.5 rounded-full font-medium ${ticket.status === 'open' ? 'bg-green-500/10 text-green-400' : ticket.status === 'in_progress' ? 'bg-[var(--accent-gold)]/10 text-[var(--accent-gold)]' : ticket.status === 'resolved' ? 'bg-blue-500/10 text-blue-400' : 'bg-[var(--text-muted)]/10 text-[var(--text-muted)]'}`}>
+                    <span className={`text-[10px] px-2 py-0.5 rounded-full font-medium ${ticket.status === 'open' ? 'bg-green-500/10 text-green-400' : ticket.status === 'in_progress' ? 'bg-[var(--accent-primary)]/10 text-[var(--accent-primary)]' : ticket.status === 'resolved' ? 'bg-blue-500/10 text-blue-400' : 'bg-[var(--text-muted)]/10 text-[var(--text-muted)]'}`}>
                       {ticketStatusLabel(ticket.status)}
                     </span>
                   </div>
                   <p className="text-xs text-[var(--text-secondary)] line-clamp-2">{ticket.message}</p>
                   {ticket.adminReply && (
-                    <div className="mt-2 p-2 bg-[var(--accent-gold)]/5 rounded-lg border border-[var(--accent-gold)]/10">
-                      <p className="text-[10px] text-[var(--accent-gold)] font-medium mb-0.5">{t('supAdminReply')}</p>
+                    <div className="mt-2 p-2 bg-[var(--accent-primary)]/5 rounded-lg border border-[var(--accent-primary)]/10">
+                      <p className="text-[10px] text-[var(--accent-primary)] font-medium mb-0.5">{t('supAdminReply')}</p>
                       <p className="text-xs text-[var(--text-secondary)]">{ticket.adminReply}</p>
                     </div>
                   )}
@@ -1508,7 +1508,7 @@ export function CustomerSupportPage() {
                 detail: contacts.email,
                 meta: tpl(t('supResponsePrefix'), { value: contacts.emailResponse || t('supResponseDefault1to24') }),
                 icon: Mail,
-                className: 'bg-[var(--accent-gold)]/10 text-[var(--accent-gold)]',
+                className: 'bg-[var(--accent-primary)]/10 text-[var(--accent-primary)]',
                 onClick: () => openEmailSupport(contacts.email),
               } : null,
               contacts.liveChatEnabled && contacts.liveChat.trim() ? {

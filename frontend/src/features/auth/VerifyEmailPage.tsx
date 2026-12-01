@@ -39,9 +39,9 @@ export default function VerifyEmailPage() {
 
   return (
     <div className="min-h-screen flex items-center justify-center px-4 bg-[var(--bg-primary)] text-white">
-      <div className="w-full max-w-md rounded-2xl border border-white/10 bg-[#161618] p-6 text-center shadow-xl">
+      <div className="w-full max-w-md rounded-2xl border border-white/10 bg-[#221d21] p-6 text-center shadow-xl">
         <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-white/5">
-          {status === 'loading' && <Loader2 className="animate-spin text-[var(--accent-gold)]" size={28} />}
+          {status === 'loading' && <Loader2 className="animate-spin text-[var(--accent-primary)]" size={28} />}
           {status === 'success' && <CheckCircle className="text-green-400" size={28} />}
           {status === 'error' && <AlertTriangle className="text-red-400" size={28} />}
         </div>
@@ -58,7 +58,7 @@ export default function VerifyEmailPage() {
 
         <button
           onClick={() => navigate('/login')}
-          className="w-full rounded-xl bg-[var(--accent-gold)] py-3 text-sm font-bold text-black hover:opacity-90"
+          className="w-full rounded-xl bg-[var(--accent-primary)] py-3 text-sm font-bold text-black hover:opacity-90"
         >
           Go to Login
         </button>

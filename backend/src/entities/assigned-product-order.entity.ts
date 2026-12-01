@@ -9,8 +9,14 @@ import {
 } from 'typeorm';
 import { User } from './user.entity';
 
-@Entity('assigned_vehicle_orders')
-export class AssignedVehicleOrder {
+/**
+ * Tache de donnees produit affectee a un membre.
+ *
+ * L'unite de quantite est le **DrivePoint** (le lot) : une affectee de
+ * produit porte un rang de sequence, un prix et un statut.
+ */
+@Entity('assigned_product_orders')
+export class AssignedProductOrder {
   @PrimaryGeneratedColumn('uuid')
   id: string;
 
@@ -18,12 +24,12 @@ export class AssignedVehicleOrder {
   userId: string;
 
   @Column({ default: '' })
-  vehicleId: string;
+  productId: string;
 
   @Column()
   title: string;
 
-  @Column({ default: 'Vehicle' })
+  @Column({ default: 'PRODUCTS' })
   category: string;
 
   @Column({ type: 'int' })
