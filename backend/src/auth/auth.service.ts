@@ -104,7 +104,7 @@ export class AuthService {
 
     await this.userRepo.save(user);
 
-    const verifyUrl = this.buildFrontendUrl(`/app.html/#/verify-email?token=${verifyToken}`);
+    const verifyUrl = this.buildFrontendUrl(`/verify-email?token=${verifyToken}`);
     await this.emailService.sendVerificationEmail(user.email, user.username, verifyUrl);
 
     return {
@@ -386,7 +386,7 @@ export class AuthService {
       user.emailVerifyTokenExpiresAt = new Date(Date.now() + 30 * 60 * 1000);
       emailChangeRequested = true;
 
-      const confirmUrl = this.buildFrontendUrl(`/app.html/#/verify-email?token=${token}`);
+      const confirmUrl = this.buildFrontendUrl(`/verify-email?token=${token}`);
       const emailResult = await this.emailService.sendEmailChangeEmail(nextEmail, user.username, confirmUrl);
 
       if (!emailResult.sent) {
@@ -495,7 +495,7 @@ export class AuthService {
 
     await this.userRepo.save(user);
 
-    const confirmUrl = this.buildFrontendUrl(`/app.html/#/password-change/confirm?token=${changeToken}`);
+    const confirmUrl = this.buildFrontendUrl(`/password-change/confirm?token=${changeToken}`);
     const emailResult = await this.emailService.sendPasswordChangeEmail(user.email, user.username, confirmUrl);
 
     if (!emailResult.sent) {
@@ -579,7 +579,7 @@ export class AuthService {
 
     await this.userRepo.save(user);
 
-    const confirmUrl = this.buildFrontendUrl(`/app.html/#/password-change/confirm?token=${resetToken}`);
+    const confirmUrl = this.buildFrontendUrl(`/password-change/confirm?token=${resetToken}`);
     const emailResult = await this.emailService.sendPasswordResetEmail(user.email, user.username, confirmUrl);
 
     if (!emailResult.sent) {
@@ -764,7 +764,7 @@ export class AuthService {
   }
 
   private buildFrontendUrl(path: string): string {
-    const frontendUrl = process.env.FRONTEND_URL || 'https://www.marketflowing.com';
+    const frontendUrl = process.env.FRONTEND_URL || 'https://www.hallam.services';
     const cleanFrontendUrl = frontendUrl.replace(/\/$/, '');
 
     return `${cleanFrontendUrl}${path}`;

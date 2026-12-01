@@ -127,14 +127,14 @@ export class CareersService implements OnApplicationBootstrap, OnModuleDestroy {
         VALUES($1,'candidate-rater',$2,$3,$4,$5,$6,'new')`, [id, details.fullName, details.email, details.phone, details.country, JSON.stringify(payload)]);
       await manager.query('INSERT INTO career_applications(request_id,submission_id,fingerprint,resume_name,resume_data) VALUES($1,$2,$3,$4,$5)',
         [input.requestId, id, fingerprint, resume?.name || null, resume?.data || null]);
-      const site = (this.config.get<string>('FRONTEND_URL') || 'https://www.marketflowing.com').replace(/\/$/, '');
+      const site = (this.config.get<string>('FRONTEND_URL') || 'https://www.hallam.services').replace(/\/$/, '');
       const messages = [
         { kind: 'hr', message: { to: CAREERS_RECIPIENT, reply_to: details.email,
           subject: `Application: ${job.title} — ${applicationCode}`,
-          text: `New Hallam Station application\n\nRole: ${job.title}\nReference: ${applicationCode}\nName: ${details.fullName}\nEmail: ${details.email}\n\nApplication answers:\n${questionAnswers.map(q => `${q.label}: ${q.answer || 'Not provided'}`).join('\n')}\n\nCV: ${resume ? 'Available securely in the administration' : 'Not attached'}\n\nReview in Hallam Station: ${site}/app.html/#/admin/forms` } },
+          text: `New Hallam Station application\n\nRole: ${job.title}\nReference: ${applicationCode}\nName: ${details.fullName}\nEmail: ${details.email}\n\nApplication answers:\n${questionAnswers.map(q => `${q.label}: ${q.answer || 'Not provided'}`).join('\n')}\n\nCV: ${resume ? 'Available securely in the administration' : 'Not attached'}\n\nReview in Hallam Station: ${site}/admin/forms` } },
         { kind: 'receipt', message: { to: details.email, reply_to: CAREERS_RECIPIENT,
           subject: `Hallam Station — application received (${applicationCode})`,
-          text: `Hello ${details.fullName},\n\nWe have received your application for ${job.title}.\n\nYour reference: ${applicationCode}\nKeep this reference private. Check progress at ${site}/app.html/#/forms/candidate-rater/status\n\nThe recruitment team will review your application. This acknowledgement is not an offer of employment.\n\nHallam Station Recruitment\n${CAREERS_RECIPIENT}` } },
+          text: `Hello ${details.fullName},\n\nWe have received your application for ${job.title}.\n\nYour reference: ${applicationCode}\nKeep this reference private. Check progress at ${site}/forms/candidate-rater/status\n\nThe recruitment team will review your application. This acknowledgement is not an offer of employment.\n\nHallam Station Recruitment\n${CAREERS_RECIPIENT}` } },
       ];
       for (const entry of messages) await manager.query('INSERT INTO career_emails(id,submission_id,kind,message) VALUES($1,$2,$3,$4)', [randomUUID(), id, entry.kind, JSON.stringify(entry.message)]);
       return { applicationCode };
