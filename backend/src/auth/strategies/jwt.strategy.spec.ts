@@ -23,6 +23,9 @@ describe('JwtStrategy', () => {
       sub: 'admin-1',
       email: 'admin@example.com',
       isAdmin: true,
+      training: false,
+      trainingStudentId: undefined,
+      trainingSessionId: undefined,
     });
   });
 

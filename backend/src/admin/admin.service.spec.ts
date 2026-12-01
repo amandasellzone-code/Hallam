@@ -51,6 +51,7 @@ describe('AdminService security', () => {
       find: jest.fn().mockResolvedValueOnce([]).mockResolvedValueOnce([]),
       findOne: jest.fn().mockResolvedValue(user),
       save: jest.fn(async (_entity, value) => value),
+      update: jest.fn().mockResolvedValue({ affected: 1 }),
     };
     const userRepo = {
       findOne: jest.fn().mockResolvedValue(user),
@@ -101,6 +102,7 @@ describe('AdminService security', () => {
         .mockResolvedValueOnce(assignedOrders),
       findOne: jest.fn().mockResolvedValue(user),
       save: jest.fn(async (_entity, value) => value),
+      update: jest.fn().mockResolvedValue({ affected: 1 }),
     };
     const userRepo = {
       findOne: jest.fn().mockResolvedValue(user),
@@ -157,6 +159,7 @@ describe('AdminService security', () => {
         })))
         .mockResolvedValueOnce([]),
       save: jest.fn(),
+      update: jest.fn().mockResolvedValue({ affected: 1 }),
     };
     const userRepo = {
       findOne: jest.fn().mockResolvedValue(user),
@@ -208,6 +211,7 @@ describe('AdminService security', () => {
         .mockResolvedValueOnce(completedTrades)
         .mockResolvedValueOnce([]),
       save: jest.fn(),
+      update: jest.fn().mockResolvedValue({ affected: 1 }),
     };
     const userRepo = {
       findOne: jest.fn().mockResolvedValue(user),

@@ -193,6 +193,10 @@ describe('UsersService', () => {
         addOrderBy: jest.fn().mockReturnThis(),
         getRawMany: jest.fn().mockResolvedValue(rows),
       });
+      const today = new Date();
+      const t1 = new Date(today.getFullYear(), today.getMonth(), today.getDate(), 0, 0, 1);
+      const t2 = new Date(today.getFullYear(), today.getMonth(), today.getDate(), 0, 0, 2);
+      const t3 = new Date(today.getFullYear(), today.getMonth(), today.getDate(), 0, 0, 3);
       const tradeRepo = {
         createQueryBuilder: jest.fn().mockReturnValue(makeBuilder([
           {
@@ -200,24 +204,24 @@ describe('UsersService', () => {
             userId: users[0].id,
             status: 'completed',
             title: '1. Completed Campaign',
-            createdAt: new Date('2026-07-05T10:00:00.000Z'),
-            updatedAt: new Date('2026-07-05T10:00:00.000Z'),
+            createdAt: t1,
+            updatedAt: t1,
           },
           {
             id: 'trade-2',
             userId: users[0].id,
             status: 'campaign_completed',
             title: '2. Campaign Completed',
-            createdAt: new Date('2026-07-05T10:05:00.000Z'),
-            updatedAt: new Date('2026-07-05T10:05:00.000Z'),
+            createdAt: t2,
+            updatedAt: t2,
           },
           {
             id: 'trade-3',
             userId: users[0].id,
             status: 'promotion_pending',
             title: '3. Active Campaign',
-            createdAt: new Date('2026-07-05T10:10:00.000Z'),
-            updatedAt: new Date('2026-07-05T10:10:00.000Z'),
+            createdAt: t3,
+            updatedAt: t3,
           },
         ])),
       };

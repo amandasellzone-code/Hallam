@@ -135,6 +135,7 @@ describe('TradesService', () => {
       create: jest.fn((_entity, value) => value),
       increment: jest.fn().mockResolvedValue({}),
       update: jest.fn().mockResolvedValue({ affected: 1 }),
+      query: jest.fn().mockResolvedValue([]),
       find: jest.fn().mockResolvedValue([]),
       delete: jest.fn().mockResolvedValue({ affected: 0 }),
       findOne: jest.fn().mockResolvedValue({
@@ -342,8 +343,10 @@ describe('TradesService', () => {
       save: jest.fn(async (value) => value),
     };
     const userRepo = {
+      findOne: jest.fn().mockResolvedValue({ id: 'user-1', vipLevel: 0 }),
       increment: jest.fn().mockResolvedValue({}),
       update: jest.fn().mockResolvedValue({ affected: 1 }),
+      query: jest.fn().mockResolvedValue([]),
     };
     const txRepo = {
       find: jest.fn().mockResolvedValue([relatedTransaction]),
