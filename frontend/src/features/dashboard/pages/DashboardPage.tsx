@@ -12,7 +12,7 @@ import {
 } from 'recharts';
 import {
   ArrowUpRight,
-  Car,
+  ListChecks,
   CheckCircle2,
   Crown,
   Gauge,
@@ -332,7 +332,7 @@ export function DashboardPage() {
     : backendPerformance?.dailyScore || { score: 0, completedSequences: 0, totalSequences: 3 };
   const dailyScoreValue = Math.max(0, Math.min(100, Number(dailyScore.score) || 0));
 
-  const featuredCars = useMemo(() => {
+  const featuredLots = useMemo(() => {
     const q = query.trim().toLowerCase();
     const dashboardIds = getDashboardProductIds();
     const seenModels = new Set<string>();
@@ -376,7 +376,7 @@ export function DashboardPage() {
       <motion.section
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
-        className="overflow-hidden rounded-[26px] border border-[#06daf6]/20 bg-[radial-gradient(circle_at_top_left,rgba(0, 102, 255, 0.26),transparent_38%),radial-gradient(circle_at_bottom_right,rgba(0, 245, 190, 0.1),transparent_30%),linear-gradient(145deg,#3e373c,#130b1d_58%,#10346f)] shadow-[0_28px_90px_rgba(15, 13, 14, 0.46)]"
+        className="overflow-hidden rounded-[26px] border border-[#06daf6]/20 bg-[radial-gradient(circle_at_top_left,rgba(0,102,255,0.26),transparent_38%),radial-gradient(circle_at_bottom_right,rgba(0,245,190,0.1),transparent_30%),linear-gradient(145deg,#3e373c,#130b1d_58%,#10346f)] shadow-[0_28px_90px_rgba(15, 13, 14, 0.46)]"
       >
         <div className="grid gap-0 lg:grid-cols-[1.05fr_0.95fr]">
           <div className="p-5 sm:p-6">
@@ -445,7 +445,7 @@ export function DashboardPage() {
                 label={t('dashCampaigns')}
                 value={`${completedRatingsCount}/${sequenceTarget}`}
                 note={tpl(t('dashActiveCampaignsNote'), { n: activeOrders.length })}
-                icon={Car}
+                icon={ListChecks}
                 tone="blue"
               />
             </div>
@@ -620,7 +620,7 @@ export function DashboardPage() {
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.2 }}
-        className="rounded-[24px] border border-[#a7a5a7]/15 bg-[radial-gradient(circle_at_top_left,rgba(0, 102, 255, 0.16),transparent_36%),linear-gradient(145deg,#322c30,#1c181b)] p-4 shadow-[0_20px_70px_rgba(15, 13, 14, 0.34)] sm:p-5"
+        className="rounded-[24px] border border-[#a7a5a7]/15 bg-[radial-gradient(circle_at_top_left,rgba(0,102,255,0.16),transparent_36%),linear-gradient(145deg,#322c30,#1c181b)] p-4 shadow-[0_20px_70px_rgba(15, 13, 14, 0.34)] sm:p-5"
       >
         <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
@@ -641,13 +641,13 @@ export function DashboardPage() {
           </div>
         </div>
         <div className="flex gap-3 overflow-x-auto pb-2 no-scrollbar">
-          {featuredCars.map((product, index) => (
+          {featuredLots.map((product, index) => (
             <ProductStockCard key={product.id} product={product} index={index} t={t} />
           ))}
         </div>
         <div className="mt-3 flex flex-wrap gap-2">
           <button onClick={() => navigate('/orders')} className="btn btn--primary">
-            <Car size={15} /> {t('dashOpenCampaignCenter')}
+            <ListChecks size={15} /> {t('dashOpenCampaignCenter')}
           </button>
           <button onClick={() => navigate('/vip')} className="btn btn--secondary">
             <Crown size={15} /> {t('dashVipProgram')}

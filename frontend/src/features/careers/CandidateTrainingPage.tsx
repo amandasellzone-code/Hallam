@@ -83,6 +83,6 @@ export default function CandidateTrainingPage() {
       </div>
       <a className="mf-text-link" href="mailto:hr@hallam.services">{t('Contact recruitment', 'Contacter le recrutement')} <ArrowUpRight size={15} aria-hidden="true" /></a>
     </div>
-    <figure className="mf-training-photo"><img src="/images/login-showroom.jpg" alt={t('Products in a showroom', 'Produits dans un showroom')} /></figure>
+    <figure className="mf-training-photo"><img src="/images/hallam-brand-card.jpg" alt={t('Hallam — Performance with purpose', 'Hallam — Performance with purpose')} /></figure>
   </section></PublicSite>;
 }

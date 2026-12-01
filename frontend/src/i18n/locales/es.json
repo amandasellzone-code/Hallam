@@ -35,13 +35,13 @@
     "viewTrades": "Ver campanas"
   },
   "trades": {
-    "title": "Campanas de vehiculos",
+    "title": "Mis campanas",
     "category": "Categoria",
     "supplier": "Fuente",
     "country": "Pais",
     "unitPrice": "Asignacion de campana",
     "minLots": "Minimo",
-    "buyNow": "Revisar vehiculo",
+    "buyNow": "Revisar campana",
     "fulfill": "Completar campana",
     "status": {
       "buying": "Compra en curso",

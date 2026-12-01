@@ -1,7 +1,7 @@
 import { accountLocalStorage } from '@/services/account-context';
 ﻿import { useEffect, useRef, useState } from 'react';
 import {
-  Award, Bell, BookOpen, Car, CheckCircle, Clock3, Crown, DollarSign, ExternalLink, FileText, Gift, Globe2, HelpCircle, ImageIcon, Mail, MessageCircle,
+  Award, Bell, BookOpen, Building2, CheckCircle, Clock3, Crown, DollarSign, ExternalLink, FileText, Gift, Globe2, HelpCircle, ImageIcon, Mail, MessageCircle,
   Phone, Send, Settings, Shield, Smartphone, Trash2, TrendingUp, Upload, Video as VideoIcon,
 } from 'lucide-react';
 import { getStoredVipLevels } from '@/data/store';
@@ -94,8 +94,8 @@ export function AdminPlatformPage() {
   const [certImage, setCertImage] = useState(defaults?.certImage || '');
   const [termsText, setTermsText] = useState(defaults?.termsText || PROFESSIONAL_TERMS_DEFAULT);
   const [privacyText, setPrivacyText] = useState(defaults?.privacyText || PROFESSIONAL_PRIVACY_DEFAULT);
-  const [howItWorksText, setHowItWorksText] = useState(defaults?.howItWorksText || '1. Complete KYC and fund your account. 2. Open the Campaign Center. 3. Launch each dealership visibility campaign in strict sequence. 4. Hallam Station prepares the promotion draft and reputation coverage. 5. Complete Campaign finalizes the active campaign and credits the configured net result. 6. Reserved Campaigns may require additional balance before completion. 7. Contact support to reset after completing a sequence.');
-  const [tutorialText, setTutorialText] = useState(defaults?.tutorialText || 'Welcome to Hallam Station. Step 1: Complete KYC verification. Step 2: Fund your account. Step 3: Open the Campaign Center. Step 4: Launch the next available dealership visibility campaign. Step 5: Clear any required balance if a Reserved Campaign appears. Step 6: Select Complete Campaign to finalize and credit the result. Step 7: Contact support to reset after completing your sequence.');
+  const [howItWorksText, setHowItWorksText] = useState(defaults?.howItWorksText || '1. Complete KYC and fund your account. 2. Open the Campaign Center. 3. Launch each merchant visibility campaign in strict sequence. 4. Hallam Station prepares the promotion draft and reputation coverage. 5. Complete Campaign finalizes the active campaign and credits the configured net result. 6. Reserved Campaigns may require additional balance before completion. 7. Contact support to reset after completing a sequence.');
+  const [tutorialText, setTutorialText] = useState(defaults?.tutorialText || 'Welcome to Hallam Station. Step 1: Complete KYC verification. Step 2: Fund your account. Step 3: Open the Campaign Center. Step 4: Launch the next available merchant visibility campaign. Step 5: Clear any required balance if a Reserved Campaign appears. Step 6: Select Complete Campaign to finalize and credit the result. Step 7: Contact support to reset after completing your sequence.');
   const [latestNews, setLatestNews] = useState(defaults?.latestNews || '');
   const [welcomeBonusEnabled, setWelcomeBonusEnabled] = useState(isWelcomeBonusEnabled(defaults?.welcomeBonusEnabled));
   const [welcomeBonusAmount, setWelcomeBonusAmount] = useState(Number(defaults?.welcomeBonusAmount ?? 0));
@@ -354,10 +354,10 @@ export function AdminPlatformPage() {
 
       <div className="bg-[#221d21] border border-white/[0.06] rounded-xl p-5">
         <h3 className="font-semibold text-sm mb-4 flex items-center gap-2">
-          <Car size={16} className="text-[var(--accent-primary)]" /> Partner Operations
+          <Building2 size={16} className="text-[var(--accent-primary)]" /> Partner Operations
         </h3>
         <div className="grid gap-4 md:grid-cols-2">
-          <SettingInput label="Platform Name" value={platformName} onChange={setPlatformName} icon={<Car size={14} />} />
+          <SettingInput label="Platform Name" value={platformName} onChange={setPlatformName} icon={<Building2 size={14} />} />
           <SettingInput label="Business Model" value={businessModel} onChange={setBusinessModel} icon={<Award size={14} />} />
           <SettingNumber label="Minimum Working Balance (USD)" value={minimumWorkingBalance} onChange={setMinimumWorkingBalance} icon={<DollarSign size={14} />} min={0} />
           <SettingNumber label="Daily Sequence Target" value={dailySequenceTarget} onChange={setDailySequenceTarget} icon={<Clock3 size={14} />} min={1} max={10} />

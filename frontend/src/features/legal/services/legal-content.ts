@@ -1,6 +1,6 @@
 ﻿export const PROFESSIONAL_TERMS_DEFAULT = `1. Acceptance of Terms. By creating an account, accessing, or using Hallam Station ("the Platform"), you agree to these Terms of Service. If you do not agree, you must not use the Platform.
 
-2. Platform Role. Hallam Station is a digital reputation and visibility platform for merchants. Platform users act as Partners by completing structured merchant visibility evaluations designed to improve dealer credibility, visibility, and buyer confidence. Users must follow the review sequence shown in their account and may not skip an active evaluation.
+2. Platform Role. Hallam Station is a digital reputation and visibility platform for merchants. Platform users act as Partners by completing structured merchant visibility evaluations designed to improve merchant credibility, visibility, and buyer confidence. Users must follow the review sequence shown in their account and may not skip an active evaluation.
 
 3. Eligibility. You must be at least 18 years old, legally able to enter binding agreements, and permitted to use the Platform under the laws that apply to you.
 

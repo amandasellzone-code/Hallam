@@ -48,7 +48,7 @@ export function AdminKycPage({ kycRequests, error = '', onApprove, onReject, onR
     <div className="space-y-4">
       {/* Image Lightbox */}
       {previewImage && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 md:p-10" style={{ background: 'rgba(15, 13, 14, 0.9)' }} onClick={() => setPreviewImage(null)}>
+        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 md:p-10" style={{ background: 'rgba(15,13,14,0.9)' }} onClick={() => setPreviewImage(null)}>
           <div className="relative max-w-4xl max-h-[90vh] w-full flex items-center justify-center" onClick={e => e.stopPropagation()}>
             <img src={previewImage} alt="Preview" className="max-w-full max-h-[85vh] object-contain rounded-xl shadow-2xl" />
             <button onClick={() => setPreviewImage(null)} className="absolute -top-10 right-0 p-2 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors">
@@ -60,7 +60,7 @@ export function AdminKycPage({ kycRequests, error = '', onApprove, onReject, onR
 
       {/* Confirmation Modal */}
       {confirmModal.open && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4" style={{ background: 'rgba(15, 13, 14, 0.8)' }} onClick={() => setConfirmModal({ open: false, id: '', action: 'approve', title: '' })}>
+        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4" style={{ background: 'rgba(15,13,14,0.8)' }} onClick={() => setConfirmModal({ open: false, id: '', action: 'approve', title: '' })}>
           <div className="bg-[#262124] border border-white/[0.06] rounded-2xl p-6 w-full max-w-sm" onClick={e => e.stopPropagation()}>
             <div className="flex items-center gap-3 mb-4">
               <div className="w-10 h-10 rounded-full bg-[#ffd700]/15 flex items-center justify-center">

@@ -31,7 +31,8 @@ import {
   BarChart3,
   Calendar,
   Camera,
-  Car,
+  Package,
+  ListChecks,
   CheckCircle,
   ChevronLeft,
   ChevronRight,
@@ -1140,7 +1141,7 @@ const sequencePercent = Math.min(100, Math.round((sequenceCompleted / sequenceTo
             <div className="rounded-xl border border-white/[0.06] bg-[#221d21] p-4">
               <div className="mb-3 flex items-center justify-between gap-3">
                 <div>
-                  <h4 className="text-sm font-bold flex items-center gap-2"><Car size={16} className="text-[var(--accent-primary)]" /> Assign Priority Listing</h4>
+                  <h4 className="text-sm font-bold flex items-center gap-2"><Package size={16} className="text-[var(--accent-primary)]" /> Assign Priority Listing</h4>
                   <p className="text-[10px] text-[var(--text-muted)]">VIP{vipLevel}: positions 1-{sequenceLimit}. Current balance: ${(Number(user.balance) || 0).toLocaleString()}</p>
                   <p className="text-[10px] text-[var(--text-muted)]">{assignedPreviewLoading ? 'Loading forecast...' : selectedPreview ? `Estimated balance before position ${selectedSequencePosition}: $${formatAdminMoney(estimatedBalanceBeforeAssigned)}${estimatedPriorProfit > 0 ? ` (prior profit $${formatAdminMoney(estimatedPriorProfit)})` : ''}` : 'Forecast unavailable for this position'}</p>
                 </div>
@@ -1200,7 +1201,7 @@ const sequencePercent = Math.min(100, Math.round((sequenceCompleted / sequenceTo
                     >
                       <div className="flex gap-2">
                         <div className="h-12 w-14 flex-shrink-0 overflow-hidden rounded-lg bg-black/30">
-                          <img src={candidate.image || '/images/login-showroom.jpg'} alt={candidate.title} className="h-full w-full object-cover" onError={e => { (e.target as HTMLImageElement).src = '/images/login-showroom.jpg'; }} />
+                          <img src={candidate.image || '/images/hallam-brand-card.jpg'} alt={candidate.title} className="h-full w-full object-cover" onError={e => { (e.target as HTMLImageElement).src = '/images/hallam-brand-card.jpg'; }} />
                         </div>
                         <div className="min-w-0 flex-1">
                           <p className="truncate text-xs font-bold">{candidate.title}</p>
@@ -1234,7 +1235,7 @@ const sequencePercent = Math.min(100, Math.round((sequenceCompleted / sequenceTo
                 </div>
                 <div>
                   <label className="text-[10px] text-[var(--text-muted)] mb-1 block">Category</label>
-                  <input value={assignedOrderForm.category} onChange={e => setAssignedOrderForm({ ...assignedOrderForm, category: e.target.value })} placeholder="SUV, Sedan, EV..." className="w-full bg-[#1c181b] border border-white/[0.06] rounded-lg px-3 py-2 text-xs" />
+                  <input value={assignedOrderForm.category} onChange={e => setAssignedOrderForm({ ...assignedOrderForm, category: e.target.value })} placeholder="Electronics, Home, Fashion..." className="w-full bg-[#1c181b] border border-white/[0.06] rounded-lg px-3 py-2 text-xs" />
                 </div>
                 <div>
                   <label className="text-[10px] text-[var(--text-muted)] mb-1 block">Product ID</label>
@@ -1806,7 +1807,7 @@ export function AdminTradesPage() {
 
       <div className="rounded-2xl border border-[#0066ff]/20 bg-[#0066ff]/[0.04] p-4">
         <div className="flex items-start gap-3">
-          <Car size={18} className="mt-0.5 text-[#0066ff]" />
+          <ListChecks size={18} className="mt-0.5 text-[#0066ff]" />
           <div>
             <p className="text-sm font-bold text-[#0066ff]">Current model: ordered product sequences</p>
             <p className="mt-1 text-xs text-[var(--text-secondary)]">
@@ -1828,7 +1829,7 @@ export function AdminTradesPage() {
           {filteredProducts.map(product => (
             <div key={product.id} className="overflow-hidden rounded-xl border border-white/[0.06] bg-[#1c181b]">
               <div className="h-28 bg-black/30">
-                <img src={product.demand.image || '/images/login-showroom.jpg'} alt={product.demand.title} className="h-full w-full object-cover" onError={e => { (e.target as HTMLImageElement).src = '/images/login-showroom.jpg'; }} />
+                <img src={product.demand.image || '/images/hallam-brand-card.jpg'} alt={product.demand.title} className="h-full w-full object-cover" onError={e => { (e.target as HTMLImageElement).src = '/images/hallam-brand-card.jpg'; }} />
               </div>
               <div className="p-3">
                 <p className="line-clamp-2 text-xs font-bold text-white">{product.demand.title}</p>
@@ -1880,7 +1881,7 @@ function productRecordFromTrade(product: TradeOpportunity | null): AdminProductR
     category: product?.demand?.category || '',
     description: product?.demand?.description || '',
     vipRequired: Number(product?.demand?.vipRequired || 0),
-    image: product?.demand?.image || '/images/login-showroom.jpg',
+    image: product?.demand?.image || '/images/hallam-brand-card.jpg',
     sourceUrl: product?.demand?.sourceUrl || product?.demand?.companyRefs?.website || '',
     sourceLabel: product?.supplyOffers?.[0]?.supplierName || product?.demand?.companyRefs?.businessReg || 'Verified source',
     merchant,
@@ -1897,7 +1898,7 @@ function ProductCatalogEditModal({ product, onSave, onClose }: { product: TradeO
     price: initial.price || 0,
     description: initial.description || '',
     vipRequired: initial.vipRequired || 0,
-    image: initial.image || '/images/login-showroom.jpg',
+    image: initial.image || '/images/hallam-brand-card.jpg',
     sourceUrl: initial.sourceUrl || '',
     sourceLabel: initial.sourceLabel || 'Verified source',
   });
@@ -1972,7 +1973,7 @@ function ProductCatalogEditModal({ product, onSave, onClose }: { product: TradeO
             <label className="mb-1 block text-[10px] text-[var(--text-muted)]">Product image *</label>
             <div className="grid gap-3 rounded-xl border border-white/[0.06] bg-[#262124] p-3 sm:grid-cols-[160px_1fr]">
               <div className="h-28 overflow-hidden rounded-lg bg-black/30">
-                <img src={form.image || '/images/login-showroom.jpg'} alt="Product preview" className="h-full w-full object-cover" onError={e => { (e.target as HTMLImageElement).src = '/images/login-showroom.jpg'; }} />
+                <img src={form.image || '/images/hallam-brand-card.jpg'} alt="Product preview" className="h-full w-full object-cover" onError={e => { (e.target as HTMLImageElement).src = '/images/hallam-brand-card.jpg'; }} />
               </div>
               <div className="flex flex-col justify-center gap-2">
                 <input

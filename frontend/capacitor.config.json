@@ -1,6 +1,6 @@
 {
   "appId": "com.marketflowing.app",
-  "appName": "Marketflow",
+  "appName": "Hallam Station",
   "webDir": "dist",
   "server": {
     "androidScheme": "https"

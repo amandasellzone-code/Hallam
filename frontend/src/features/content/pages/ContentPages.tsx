@@ -460,7 +460,7 @@ export function LeaderboardPage() {
       </div>
 
       <section className="grid gap-3 md:grid-cols-4">
-        <div className="md:col-span-2 rounded-[28px] border border-[var(--accent-primary)]/35 bg-[radial-gradient(circle_at_top_right,rgba(0, 102, 255, 0.24),transparent_35%),linear-gradient(145deg,#383137,#0d0914_62%,#221d21)] p-5 shadow-[0_26px_80px_rgba(15, 13, 14, 0.45)]">
+        <div className="md:col-span-2 rounded-[28px] border border-[var(--accent-primary)]/35 bg-[radial-gradient(circle_at_top_right,rgba(0,102,255,0.24),transparent_35%),linear-gradient(145deg,#383137,#0d0914_62%,#221d21)] p-5 shadow-[0_26px_80px_rgba(15, 13, 14, 0.45)]">
           <div className="flex items-center gap-4">
             <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-3xl bg-[var(--accent-primary)] text-2xl font-black text-black shadow-[0_16px_40px_rgba(255, 215, 0, 0.28)]">#1</div>
             <div className="h-16 w-16 shrink-0 overflow-hidden rounded-3xl border border-[var(--accent-primary)]/40 bg-black/35">
@@ -636,7 +636,6 @@ export function HowItWorksPage() {
       </div>
 
       <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="glass-card p-4 text-center">
-        <img src="/images/how-it-works.jpg" alt="How Hallam Station Works" className="w-full h-40 object-cover rounded-xl mb-3" />
         <p className="text-sm text-[var(--text-secondary)] whitespace-pre-line">
           {adminText || t('howDefaultDesc')}
         </p>

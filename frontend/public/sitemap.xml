@@ -1,22 +1,22 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://www.marketflowing.com/</loc>
+    <loc>https://www.hallam.services/</loc>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://www.marketflowing.com/privacy-policy</loc>
+    <loc>https://www.hallam.services/privacy-policy</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.marketflowing.com/terms-of-service</loc>
+    <loc>https://www.hallam.services/terms-of-service</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.marketflowing.com/account-deletion</loc>
+    <loc>https://www.hallam.services/account-deletion</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>

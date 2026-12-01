@@ -9,7 +9,7 @@ export function EditorialHero({ home = false }: { home?: boolean }) {
   const text = useSiteText();
   const prefix = home ? 'home' : 'careers';
   return <section className="mf-brand-hero mf-editorial-hero">
-    <div className="mf-hero-photo" aria-hidden="true"><img src={text(`${prefix}Image`)} alt="" fetchPriority="high" onError={event => { if (!event.currentTarget.src.endsWith('/images/login-showroom.jpg')) event.currentTarget.src = '/images/login-showroom.jpg'; }} /></div>
+    <div className="mf-hero-photo" aria-hidden="true"><img src={text(`${prefix}Image`)} alt="" fetchPriority="high" onError={event => { if (!event.currentTarget.src.endsWith('/images/hallam-brand-card.jpg')) event.currentTarget.src = '/images/hallam-brand-card.jpg'; }} /></div>
     <div className="mf-hero-grid" aria-hidden="true" />
     <div className="mf-hero-content"><p className="mf-eyebrow"><span />{text(`${prefix}Eyebrow`)}</p><h1>{text(`${prefix}Title`)}<em>{text(`${prefix}Accent`)}</em></h1><p className="mf-lead">{text(`${prefix}Body`)}</p>
       <div className="mf-actions"><a className="mf-button" href={home ? '/careers' : '#opportunities'} onClick={home ? undefined : event => { event.preventDefault(); document.getElementById('opportunities')?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }}>{text(`${prefix}Button`)}<ArrowUpRight size={19} /></a><a className="mf-hero-secondary" href={home ? '/app.html#/login' : 'mailto:hr@hallam.services'}>{text(`${prefix}Secondary`)}<ArrowRight size={17} /></a></div>

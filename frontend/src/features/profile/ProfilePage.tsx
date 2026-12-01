@@ -122,7 +122,7 @@ export default function ProfilePage() {
         animate={{ opacity: 1, y: 0 }}
         className="relative overflow-hidden rounded-2xl border border-[var(--accent-primary)]/20 bg-gradient-to-br from-[#262124] via-[var(--bg-card)] to-[var(--bg-secondary)] p-5 shadow-[0_18px_45px_rgba(15, 13, 14, 0.25)]"
       >
-        <div className="absolute inset-x-0 top-0 h-20 bg-[radial-gradient(circle_at_top,rgba(255, 215, 0, 0.22),transparent_62%)]" />
+        <div className="absolute inset-x-0 top-0 h-20 bg-[radial-gradient(circle_at_top,rgba(255,215,0,0.22),transparent_62%)]" />
 
         <div className="relative flex items-center gap-4">
           <div className="w-20 h-20 shrink-0 rounded-2xl border border-white/10 accent-gradient p-0.5 shadow-lg shadow-black/25">

@@ -35,13 +35,13 @@
     "viewTrades": "Voir les campagnes"
   },
   "trades": {
-    "title": "Campagnes automobiles",
+    "title": "Mes campagnes",
     "category": "Categorie",
     "supplier": "Source",
     "country": "Pays",
     "unitPrice": "Allocation campagne",
     "minLots": "Minimum",
-    "buyNow": "Examiner le vehicule",
+    "buyNow": "Examiner la campagne",
     "fulfill": "Finaliser la campagne",
     "status": {
       "buying": "Achat en cours",

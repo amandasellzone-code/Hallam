@@ -134,8 +134,8 @@ function CampaignLaunchProgress({
   return (
     <div className={`mb-4 overflow-hidden rounded-2xl border ${
       reserved
-        ? 'border-[#ffd700]/40 bg-[radial-gradient(circle_at_top_right,rgba(255, 215, 0, 0.20),transparent_34%),linear-gradient(145deg,rgba(255, 76, 86, 0.28),rgba(255, 76, 86, 0.88))]'
-        : 'border-[#9130ff]/35 bg-[radial-gradient(circle_at_top_right,rgba(0, 102, 255, 0.20),transparent_32%),linear-gradient(145deg,rgba(35, 30, 34, 0.92),rgba(0, 102, 255, 0.96))]'
+        ? 'border-[#ffd700]/40 bg-[radial-gradient(circle_at_top_right,rgba(255,215,0,0.20),transparent_34%),linear-gradient(145deg,rgba(255,76,86,0.28),rgba(255,76,86,0.88))]'
+        : 'border-[#9130ff]/35 bg-[radial-gradient(circle_at_top_right,rgba(0,102,255,0.20),transparent_32%),linear-gradient(145deg,rgba(35,30,34,0.92),rgba(0,102,255,0.96))]'
     }`}>
       <div className="border-b border-white/[0.08] px-4 py-3">
         <div className="flex items-center justify-between gap-3">
@@ -538,7 +538,7 @@ export function TradesPage() {
         pricePerLot: Math.round(price * 1.01),
         deadline: new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString().slice(0, 10),
         urgency: 'High',
-        image: order.image || '/images/login-showroom.jpg',
+        image: order.image || '/images/hallam-brand-card.jpg',
         vipRequired: user?.vipLevel || 0,
         companyRefs: {
           taxId: 'verified-source',
@@ -565,14 +565,14 @@ export function TradesPage() {
         stock: DISPLAY_LIQUIDITY_LOTS,
         roi: 0,
         deliveryTime: t('tradeInstantAssignment'),
-        image: order.image || '/images/login-showroom.jpg',
+        image: order.image || '/images/hallam-brand-card.jpg',
         vipRequired: user?.vipLevel || 0,
         verified: true,
         verificationLabel: t('verified'),
         sourceUrl: order.sourceUrl || '',
       }],
       bestRoi: 0,
-      profileImage: order.image || '/images/login-showroom.jpg',
+      profileImage: order.image || '/images/hallam-brand-card.jpg',
     };
   };
 
@@ -617,7 +617,7 @@ export function TradesPage() {
       sequencePosition: capturePriorityPosition,
       title: tpl(t('tradeReservedCampaignHash'), { n: capturePriorityPosition }),
       category: t('tradeReservedCampaignFallback'),
-      image: '/images/login-showroom.jpg',
+      image: '/images/hallam-brand-card.jpg',
       sourceUrl: 'https://www.hallam.services',
       desiredNegativeAmount: captureNegativeAmount,
     }] : []),
@@ -1083,7 +1083,7 @@ export function TradesPage() {
       )}
 
       {(user?.balance || 0) < 0 && (
-        <div className="rounded-2xl border border-[#ff4c56]/35 bg-[linear-gradient(135deg,rgba(255, 76, 86, 0.12),rgba(255, 76, 86, 0.08))] px-4 py-3 shadow-[0_14px_35px_rgba(255, 76, 86, 0.22)]">
+        <div className="rounded-2xl border border-[#ff4c56]/35 bg-[linear-gradient(135deg,rgba(255,76,86,0.12),rgba(255,76,86,0.08))] px-4 py-3 shadow-[0_14px_35px_rgba(255, 76, 86, 0.22)]">
           <div className="flex items-start justify-between gap-3">
             <div className="flex items-start gap-2">
               <AlertTriangle size={16} className="mt-0.5 flex-shrink-0 text-[#ff4c56]" />
@@ -1130,7 +1130,7 @@ export function TradesPage() {
       </div>
 
       {sequenceTotal > 0 && (
-        <div className="rounded-[1.35rem] border border-[var(--accent-primary)]/30 bg-[radial-gradient(circle_at_top_right,rgba(255, 215, 0, 0.18),transparent_32%),linear-gradient(145deg,#2b2529,#090b10_64%,#262124)] p-4 shadow-[0_20px_55px_rgba(15, 13, 14, 0.32)]">
+        <div className="rounded-[1.35rem] border border-[var(--accent-primary)]/30 bg-[radial-gradient(circle_at_top_right,rgba(255,215,0,0.18),transparent_32%),linear-gradient(145deg,#2b2529,#090b10_64%,#262124)] p-4 shadow-[0_20px_55px_rgba(15, 13, 14, 0.32)]">
           <div className="flex items-start justify-between gap-3">
             <div>
               <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-[var(--accent-primary)]">{t('tradePromoterCampaignSequence')}</p>
@@ -1296,7 +1296,7 @@ export function TradesPage() {
               className={`relative overflow-hidden rounded-[1.35rem] border bg-[#1c181b] shadow-[0_14px_38px_rgba(15, 13, 14, 0.24)] transition-all ${lockedBySequence ? 'cursor-default border-white/[0.05]' : isCompleted ? 'cursor-default border-[#00f5be]/25 bg-[#00f5be]/[0.035]' : 'cursor-pointer border-white/[0.07] hover:border-[var(--accent-primary)]/45 hover:shadow-[0_22px_55px_rgba(15, 13, 14, 0.34)]'} ${isBuying ? 'border-[#ffd700]/50' : ''} ${isCurrentOrder && !isBuying && !isCompleted ? 'border-[var(--accent-primary)]/55 ring-1 ring-[var(--accent-primary)]/15' : ''}`}>
 
               <div className="relative h-48 overflow-hidden bg-[#1c181b] md:h-56">
-                <div className={`absolute inset-0 ${lockedBySequence ? 'bg-[radial-gradient(circle_at_center,rgba(255, 215, 0, 0.08),transparent_36%),linear-gradient(145deg,#221d21,#231e22)]' : 'bg-[radial-gradient(circle_at_18%_18%,rgba(0, 102, 255, 0.28),transparent_34%),radial-gradient(circle_at_82%_8%,rgba(6, 218, 246, 0.20),transparent_28%),linear-gradient(145deg,#221d21,#161215)]'}`} />
+                <div className={`absolute inset-0 ${lockedBySequence ? 'bg-[radial-gradient(circle_at_center,rgba(255,215,0,0.08),transparent_36%),linear-gradient(145deg,#221d21,#231e22)]' : 'bg-[radial-gradient(circle_at_18%_18%,rgba(0,102,255,0.28),transparent_34%),radial-gradient(circle_at_82%_8%,rgba(6,218,246,0.20),transparent_28%),linear-gradient(145deg,#221d21,#161215)]'}`} />
                 <div className="absolute inset-0 opacity-45">
                   <div className="absolute left-8 top-12 h-24 w-24 rounded-full border border-white/10" />
                   <div className="absolute right-8 top-8 h-28 w-28 rounded-full border border-[var(--accent-primary)]/20" />
@@ -1473,7 +1473,7 @@ export function TradesPage() {
               )}
 
               {!getUserTradeForOpportunity(selectedTrade.id) && !(evaluationPreparingId === selectedTrade.id) && (
-              <div className="mb-4 overflow-hidden rounded-2xl border border-[#06daf6]/20 bg-[linear-gradient(145deg,rgba(6, 218, 246, 0.09),rgba(255,255,255,0.015))]">
+              <div className="mb-4 overflow-hidden rounded-2xl border border-[#06daf6]/20 bg-[linear-gradient(145deg,rgba(6,218,246,0.09),rgba(255,255,255,0.015))]">
                 <div className="flex items-center gap-2 border-b border-white/[0.06] px-3 py-2">
                   <Star size={13} className="fill-[var(--accent-primary)] text-[var(--accent-primary)]" />
                   <span className="text-[10px] font-black uppercase tracking-[0.16em] text-[#06daf6]">{t('tradeVisibilityOpportunity')}</span>
@@ -1607,8 +1607,8 @@ export function TradesPage() {
                 return (
                   <div className={`overflow-hidden rounded-2xl border ${
                     isPriorityListing
-                      ? 'border-[#ffd700]/45 bg-[radial-gradient(circle_at_top_right,rgba(255, 215, 0, 0.18),transparent_34%),linear-gradient(145deg,rgba(255, 76, 86, 0.22),rgba(255, 76, 86, 0.18),rgba(145, 48, 255, 0.08))] shadow-[0_20px_55px_rgba(255, 76, 86, 0.22)]'
-                      : 'border-[#06daf6]/25 bg-[linear-gradient(145deg,rgba(6, 218, 246, 0.08),rgba(0, 245, 190, 0.025))]'
+                      ? 'border-[#ffd700]/45 bg-[radial-gradient(circle_at_top_right,rgba(255,215,0,0.18),transparent_34%),linear-gradient(145deg,rgba(255,76,86,0.22),rgba(255,76,86,0.18),rgba(145,48,255,0.08))] shadow-[0_20px_55px_rgba(255, 76, 86, 0.22)]'
+                      : 'border-[#06daf6]/25 bg-[linear-gradient(145deg,rgba(6,218,246,0.08),rgba(0,245,190,0.025))]'
                   }`}>
                     <div className={`flex items-center gap-2 border-b border-white/[0.06] px-3 py-2.5 ${isPriorityListing ? 'bg-[#ffd700]/70/[0.10]' : 'bg-[#06daf6]/[0.08]'}`}>
                       <Briefcase size={14} className={isPriorityListing ? 'text-[#ffd700]/90' : 'text-[#06daf6]'}/>

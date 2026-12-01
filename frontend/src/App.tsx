@@ -1518,7 +1518,7 @@ function RouteLoading() {
             <circle
               cx="28" cy="28" r="24"
               fill="none"
-              stroke="rgba(255, 215, 0, 0.15)"
+              stroke="rgba(255,215,0,0.15)"
               strokeWidth="2"
             />
             <circle
@@ -2163,7 +2163,7 @@ function AuthenticatedApp() {
         <div className="relative flex flex-col items-center gap-4">
           <div className="relative">
             <svg width="64" height="64" viewBox="0 0 64 64" style={{ animation: 'spin 1.2s linear infinite' }}>
-              <circle cx="32" cy="32" r="28" fill="none" stroke="rgba(255, 215, 0, 0.12)" strokeWidth="2" />
+              <circle cx="32" cy="32" r="28" fill="none" stroke="rgba(255,215,0,0.12)" strokeWidth="2" />
               <circle cx="32" cy="32" r="28" fill="none" stroke="#ffd700" strokeWidth="2.5" strokeDasharray="70 106" strokeLinecap="round" />
             </svg>
             <div className="absolute inset-0 flex items-center justify-center">

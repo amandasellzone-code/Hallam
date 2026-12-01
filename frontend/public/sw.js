@@ -1,10 +1,12 @@
-const CACHE_NAME = 'marketflow-v7';
+const CACHE_NAME = 'hallam-station-v8';
 const STATIC_ASSETS = [
   '/manifest.json',
   '/icons/icon-192.png',
   '/icons/icon-512.png',
-  '/images/marketflow-logo.png'
+  '/images/hallam-brand-card.jpg'
 ];
+
+const OFFLINE_PAGE = '<!doctype html><title>Hallam Station offline</title><body style="background:#231e22;color:#fff;font-family:Arial,sans-serif;padding:24px">Hallam Station est hors ligne. Reconnectez-vous puis rechargez la page.</body>';
 
 // Install event - cache static assets
 self.addEventListener('install', (event) => {
@@ -44,7 +46,7 @@ self.addEventListener('fetch', (event) => {
   if (event.request.mode === 'navigate' || url.pathname === '/' || url.pathname === '/index.html') {
     event.respondWith(
       fetch(event.request, { cache: 'no-store' }).catch(() => new Response(
-        '<!doctype html><title>Marketflow offline</title><body style="background:#231e22;color:#fff;font-family:Arial,sans-serif;padding:24px">Marketflow is offline. Reconnect and reload.</body>',
+        OFFLINE_PAGE,
         { headers: { 'Content-Type': 'text/html; charset=utf-8' } },
       ))
     );
@@ -69,7 +71,7 @@ self.addEventListener('fetch', (event) => {
       return fetch(event.request).catch(() => {
         if (event.request.mode === 'navigate') {
           return new Response(
-            '<!doctype html><title>Marketflow offline</title><body style="background:#231e22;color:#fff;font-family:Arial,sans-serif;padding:24px">Marketflow is offline. Reconnect and reload.</body>',
+            OFFLINE_PAGE,
             { headers: { 'Content-Type': 'text/html; charset=utf-8' } },
           );
         }
@@ -83,14 +85,14 @@ self.addEventListener('push', (event) => {
   try {
     payload = event.data ? event.data.json() : {};
   } catch {
-    payload = { title: 'Marketflow', body: event.data ? event.data.text() : '' };
+    payload = { title: 'Hallam Station', body: event.data ? event.data.text() : '' };
   }
 
-  const title = payload.title || 'Marketflow';
+  const title = payload.title || 'Hallam Station';
   const options = {
-    body: payload.body || payload.message || 'You have a new Marketflow update.',
-    icon: '/images/marketflow-logo.png',
-    badge: '/images/marketflow-logo.png',
+    body: payload.body || payload.message || 'Vous avez une nouvelle notification Hallam Station.',
+    icon: '/icons/icon-192.png',
+    badge: '/icons/icon-192.png',
     data: {
       url: payload.url || '/',
     },

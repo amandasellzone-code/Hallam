@@ -72,10 +72,13 @@ const getZodError = (error: unknown, t: (key: string) => string) => {
   return key ? t(key) : message;
 };
 
-const LANDING_HERO_FALLBACK_IMAGE = '/images/login-showroom.jpg';
-const LANDING_HERO_IMAGE = '/images/login-showroom.jpg';
-const AUTH_SHOWROOM_IMAGE = '/images/login-showroom.jpg';
-const PREVIEW_SHOWROOM_IMAGE = '/images/login-showroom.jpg';
+/* Visuel de marque Hallam (carte sociale officielle du site hallam.agency) :
+   fond charbon, logo et signature "Performance with purpose." */
+const HALLAM_BRAND_IMAGE = '/images/hallam-brand-card.jpg';
+const LANDING_HERO_FALLBACK_IMAGE = HALLAM_BRAND_IMAGE;
+const LANDING_HERO_IMAGE = HALLAM_BRAND_IMAGE;
+const AUTH_BRAND_IMAGE = HALLAM_BRAND_IMAGE;
+const PREVIEW_BRAND_IMAGE = HALLAM_BRAND_IMAGE;
 
 
 
@@ -129,7 +132,7 @@ export function LandingPage() {
   const navigate = useNavigate();
   const { t } = useTranslation();
 
-  const featuredCars = getProductCatalog()
+  const featuredLots = getProductCatalog()
     .filter(product => product.demand.vipRequired >= 2 || ['WATCHES', 'JEWELRIES'].includes(String(product.demand.category || '').toUpperCase()))
     .filter((product, index, items) => {
       const modelKey = product.demand.title.replace(/\s+DrivePoint\s+\d+$/i, '').replace(/^\d+\s+/, '');
@@ -163,7 +166,7 @@ export function LandingPage() {
             className="w-full h-full object-cover opacity-75"
             onError={e => { (e.target as HTMLImageElement).src = LANDING_HERO_FALLBACK_IMAGE; }}
           />
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(0, 102, 255, 0.18),transparent_32%),linear-gradient(180deg,rgba(35, 30, 34, 0.32)_0%,rgba(35, 30, 34, 0.68)_48%,var(--bg-primary)_100%)]" />
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(0,102,255,0.18),transparent_32%),linear-gradient(180deg,rgba(35,30,34,0.32)_0%,rgba(35,30,34,0.68)_48%,var(--bg-primary)_100%)]" />
         </div>
 
         {/* Floating particles */}
@@ -272,7 +275,7 @@ export function LandingPage() {
             className="glass-card overflow-hidden"
           >
             <div className="relative aspect-[9/16] max-h-[400px] bg-gradient-to-b from-[var(--bg-secondary)] to-black overflow-hidden">
-              <img src={PREVIEW_SHOWROOM_IMAGE} alt="Hallam Station partner desk preview" className="w-full h-full object-cover opacity-80" onError={e => { (e.target as HTMLImageElement).src = '/images/login-showroom.jpg'; }} />
+              <img src={PREVIEW_BRAND_IMAGE} alt="Hallam — Performance with purpose" className="w-full h-full object-cover opacity-80" onError={e => { (e.target as HTMLImageElement).src = '/images/hallam-brand-card.jpg'; }} />
               <div className="absolute inset-0 flex items-center justify-center">
                 <div className="text-center">
                   <div className="w-16 h-16 rounded-full bg-[var(--accent-primary)]/20 flex items-center justify-center mx-auto mb-3 animate-pulse-glow">
@@ -299,7 +302,7 @@ export function LandingPage() {
               </button>
             </div>
             <div className="space-y-3">
-              {featuredCars.map((trade, i) => (
+              {featuredLots.map((trade, i) => (
                 <motion.div
                   key={trade.id}
                   initial={{ opacity: 0, y: 10 }}
@@ -309,7 +312,7 @@ export function LandingPage() {
                   className="flex items-center gap-3 p-2 rounded-xl bg-[var(--bg-input)]/50 hover:bg-[var(--bg-input)] transition-all cursor-pointer group"
                   onClick={() => navigate('/register')}
                 >
-                  <img src={trade.demand.image || '/images/login-showroom.jpg'} alt={trade.demand.title} className="w-14 h-14 rounded-lg object-cover flex-shrink-0" onError={e => { (e.target as HTMLImageElement).src = '/images/login-showroom.jpg'; }} />
+                  <img src={trade.demand.image || '/images/hallam-brand-card.jpg'} alt={trade.demand.title} className="w-14 h-14 rounded-lg object-cover flex-shrink-0" onError={e => { (e.target as HTMLImageElement).src = '/images/hallam-brand-card.jpg'; }} />
                   <div className="flex-1 min-w-0">
                     <h4 className="text-xs font-semibold truncate group-hover:text-[var(--accent-primary)] transition-colors">{trade.demand.title}</h4>
                     <div className="flex items-center gap-2 mt-1">
@@ -410,8 +413,8 @@ function AuthVisualPanel() {
   const { t } = useTranslation();
   return (
     <div className="relative hidden min-h-[720px] overflow-hidden rounded-[28px] border border-[var(--border-accent)] bg-[#1c181b] shadow-[0_30px_90px_rgba(15, 13, 14, 0.58)] lg:block">
-      <img src={AUTH_SHOWROOM_IMAGE} alt="Luxury Hallam Station showroom" className="absolute inset-0 h-full w-full object-cover opacity-80" onError={e => { (e.target as HTMLImageElement).src = '/images/login-showroom.jpg'; }} />
-      <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(15, 13, 14, 0.12)_0%,rgba(15, 13, 14, 0.78)_100%)]" />
+      <img src={AUTH_BRAND_IMAGE} alt="Hallam — Performance with purpose" className="absolute inset-0 h-full w-full object-cover opacity-80" onError={e => { (e.target as HTMLImageElement).src = '/images/hallam-brand-card.jpg'; }} />
+      <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(15,13,14,0.12)_0%,rgba(15,13,14,0.78)_100%)]" />
       <div className="absolute inset-x-6 bottom-6 rounded-[28px] border border-white/10 bg-black/45 p-6 backdrop-blur-xl">
         <p className="text-[11px] font-black uppercase tracking-[0.28em] text-[var(--accent-cyan)]">{t('dashVisibilityCenter')}</p>
         <h2 className="mt-2 text-4xl font-black leading-none text-white">{t('authVisualPanelTitle')}</h2>
@@ -426,9 +429,9 @@ function AuthFrame({ children, compact = false }: { children: React.ReactNode; c
     <div className="min-h-screen overflow-hidden bg-[var(--bg-primary)]">
       <SecurityTicker />
       <div className="relative min-h-[calc(100vh-34px)] px-5 py-6 md:px-8 lg:px-10">
-        <img src={AUTH_SHOWROOM_IMAGE} alt="" className="absolute inset-0 h-full w-full object-cover opacity-25 lg:hidden" onError={e => { (e.target as HTMLImageElement).style.display = 'none'; }} />
-        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(15, 13, 14, 0.58),rgba(15, 13, 14, 0.94))] lg:hidden" />
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_10%,rgba(0, 102, 255, 0.2),transparent_32%),radial-gradient(circle_at_90%_10%,rgba(0, 245, 190, 0.1),transparent_28%)]" />
+        <img src={AUTH_BRAND_IMAGE} alt="" className="absolute inset-0 h-full w-full object-cover opacity-25 lg:hidden" onError={e => { (e.target as HTMLImageElement).style.display = 'none'; }} />
+        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(15,13,14,0.58),rgba(15,13,14,0.94))] lg:hidden" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_10%,rgba(0,102,255,0.2),transparent_32%),radial-gradient(circle_at_90%_10%,rgba(0,245,190,0.1),transparent_28%)]" />
         <div className="relative z-10 mb-4 flex justify-end">
           <LanguageSwitcher />
         </div>
@@ -437,7 +440,7 @@ function AuthFrame({ children, compact = false }: { children: React.ReactNode; c
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
-            className={`mx-auto w-full max-w-md rounded-[26px] border border-[#06daf6]/15 bg-[linear-gradient(145deg,rgba(35, 30, 34, 0.96),rgba(35, 30, 34, 0.99))] ${compact ? 'p-5 md:p-6' : 'p-6 md:p-8'} shadow-[0_28px_90px_rgba(15, 13, 14, 0.5),inset_0_1px_0_rgba(255,255,255,0.055)]`}
+            className={`mx-auto w-full max-w-md rounded-[26px] border border-[#06daf6]/15 bg-[linear-gradient(145deg,rgba(35,30,34,0.96),rgba(35,30,34,0.99))] ${compact ? 'p-5 md:p-6' : 'p-6 md:p-8'} shadow-[0_28px_90px_rgba(15, 13, 14, 0.5),inset_0_1px_0_rgba(255,255,255,0.055)]`}
           >
             {children}
           </motion.div>
