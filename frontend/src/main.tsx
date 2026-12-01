@@ -12,7 +12,7 @@ const showStartupError = (error: unknown) => {
   if (!rootElement) return
 
   rootElement.innerHTML = `
-    <div style="min-height:100vh;background:#0f0d0e;color:#ffffff;display:grid;place-items:center;padding:24px;font-family:Inter,Arial,sans-serif;">
+    <div style="min-height:100vh;background:#231e22;color:#ffffff;display:grid;place-items:center;padding:24px;font-family:Inter,Arial,sans-serif;">
       <div style="max-width:460px;width:100%;border:1px solid rgba(0, 102, 255, .35);background:rgba(35, 30, 34, .82);border-radius:24px;padding:28px;box-shadow:0 24px 80px rgba(15, 13, 14, .35);">
         <div style="font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#0066ff;font-weight:800;margin-bottom:10px;">Hallam startup guard</div>
         <h1 style="font-size:24px;line-height:1.15;margin:0 0 10px;">The app could not finish loading.</h1>
@@ -105,7 +105,7 @@ class StartupErrorBoundary extends Component<{ children: ReactNode }, { error: E
   render() {
     if (this.state.error) {
       return (
-        <div style={{ minHeight: '100vh', background: '#0f0d0e', color: '#ffffff', display: 'grid', placeItems: 'center', padding: 24, fontFamily: 'Inter, Arial, sans-serif' }}>
+        <div style={{ minHeight: '100vh', background: '#231e22', color: '#ffffff', display: 'grid', placeItems: 'center', padding: 24, fontFamily: 'Inter, Arial, sans-serif' }}>
           <div style={{ maxWidth: 460, width: '100%', border: '1px solid rgba(0, 102, 255, .35)', background: 'rgba(35, 30, 34, .82)', borderRadius: 24, padding: 28, boxShadow: '0 24px 80px rgba(15, 13, 14, .35)' }}>
             <div style={{ fontSize: 12, letterSpacing: '.18em', textTransform: 'uppercase', color: '#0066ff', fontWeight: 800, marginBottom: 10 }}>Hallam</div>
             <h1 style={{ fontSize: 24, lineHeight: 1.15, margin: '0 0 10px' }}>This page could not be loaded.</h1>

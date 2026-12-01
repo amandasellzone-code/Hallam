@@ -254,7 +254,7 @@ export function AdminPlatformPage() {
           <span className="text-sm font-semibold">Platform Settings</span>
         </div>
         <div className="flex items-center gap-3">
-          {savedMsg && <span className="text-xs text-green-400">{savedMsg}</span>}
+          {savedMsg && <span className="text-xs text-[#00f5be]">{savedMsg}</span>}
           <button onClick={saveAll} className="btn-primary text-xs px-4 py-2 flex items-center gap-1.5">
             <CheckCircle size={14} /> Save All
           </button>
@@ -347,7 +347,7 @@ export function AdminPlatformPage() {
           ))}
         </div>
 
-        <div className="mt-4 rounded-lg border border-emerald-400/15 bg-emerald-400/[0.04] px-3 py-2 text-[10px] text-emerald-200">
+        <div className="mt-4 rounded-lg border border-[#00f5be]/15 bg-[#00f5be]/70/[0.04] px-3 py-2 text-[10px] text-[#00f5be]/90">
           The saved policy applies to campaigns launched after the change. Already active campaigns retain the net result recorded when they were launched.
         </div>
       </div>
@@ -446,7 +446,7 @@ export function AdminPlatformPage() {
                 type="button"
                 onClick={() => setSalaryMilestones(normalizeSalaryMilestones(salaryMilestones.filter((_, itemIndex) => itemIndex !== index)))}
                 disabled={salaryMilestones.length <= 1}
-                className="rounded-lg bg-red-500/10 px-3 py-2 text-[10px] font-semibold text-red-300 disabled:cursor-not-allowed disabled:opacity-40"
+                className="rounded-lg bg-[#ff4c56]/10 px-3 py-2 text-[10px] font-semibold text-[#ff4c56] disabled:cursor-not-allowed disabled:opacity-40"
               >
                 Remove
               </button>
@@ -478,7 +478,7 @@ export function AdminPlatformPage() {
                   <button onClick={triggerFileInput} className="px-3 py-1.5 rounded-lg bg-[var(--accent-primary)] text-black text-xs font-medium flex items-center gap-1.5">
                     <Upload size={14} /> Change
                   </button>
-                  <button onClick={() => setCertImage('')} className="px-3 py-1.5 rounded-lg bg-red-500/20 text-red-400 text-xs font-medium flex items-center gap-1.5 hover:bg-red-500/30">
+                  <button onClick={() => setCertImage('')} className="px-3 py-1.5 rounded-lg bg-[#ff4c56]/20 text-[#ff4c56] text-xs font-medium flex items-center gap-1.5 hover:bg-[#ff4c56]/30">
                     <Trash2 size={14} /> Remove
                   </button>
                 </div>
@@ -536,7 +536,7 @@ export function AdminPlatformPage() {
             disabled={welcomeBonusSaving}
             className={`rounded-full px-4 py-2 text-[10px] font-black uppercase tracking-[0.14em] transition-colors ${
               welcomeBonusEnabled
-                ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-400/25'
+                ? 'bg-[#00f5be]/15 text-[#00f5be] border border-[#00f5be]/25'
                 : 'bg-white/[0.04] text-[var(--text-muted)] border border-white/[0.08]'
             }`}
           >
@@ -638,7 +638,7 @@ function SupportChannelToggle({ enabled, onChange }: { enabled: boolean; onChang
       onClick={() => onChange(!enabled)}
       className={`rounded-full border px-3 py-1.5 text-[10px] font-black uppercase tracking-[0.14em] transition-colors ${
         enabled
-          ? 'border-emerald-400/25 bg-emerald-500/15 text-emerald-300'
+          ? 'border-[#00f5be]/25 bg-[#00f5be]/15 text-[#00f5be]'
           : 'border-white/[0.08] bg-white/[0.04] text-[var(--text-muted)]'
       }`}
     >
@@ -815,7 +815,7 @@ export function AdminContactsPage() {
 
   return (
     <div className="space-y-4 max-w-2xl">
-      <div className={`rounded-xl border p-3 text-xs ${source === 'backend' ? 'border-green-500/20 bg-green-500/10 text-green-300' : 'border-amber-500/20 bg-amber-500/10 text-amber-300'}`}>
+      <div className={`rounded-xl border p-3 text-xs ${source === 'backend' ? 'border-[#00f5be]/20 bg-[#00f5be]/10 text-[#00f5be]' : 'border-[#ffd700]/20 bg-[#ffd700]/10 text-[#ffd700]'}`}>
         Contacts source: {source === 'backend' ? 'backend database' : 'local fallback'}{error ? ` - ${error}` : ''}
       </div>
       <div className="bg-[#221d21] border border-white/[0.06] rounded-xl p-5">
@@ -827,11 +827,11 @@ export function AdminContactsPage() {
       </div>
       <div className="bg-[#221d21] border border-white/[0.06] rounded-xl p-5">
         <div className="mb-3 flex items-center justify-between gap-3">
-          <h3 className="font-semibold text-sm flex items-center gap-2"><MessageCircle size={16} className="text-green-400" /> Live Chat / Crisp</h3>
+          <h3 className="font-semibold text-sm flex items-center gap-2"><MessageCircle size={16} className="text-[#00f5be]" /> Live Chat / Crisp</h3>
           <SupportChannelToggle enabled={contacts.liveChatEnabled === true} onChange={enabled => setContacts({ ...contacts, liveChatEnabled: enabled })} />
         </div>
         <div className="space-y-3">
-          <button type="button" onClick={openCrispAdminInbox} className="w-full rounded-lg border border-green-500/20 bg-green-500/10 px-4 py-2.5 text-left text-xs text-green-300 hover:bg-green-500/15 transition-colors flex items-center justify-between">
+          <button type="button" onClick={openCrispAdminInbox} className="w-full rounded-lg border border-[#00f5be]/20 bg-[#00f5be]/10 px-4 py-2.5 text-left text-xs text-[#00f5be] hover:bg-[#00f5be]/15 transition-colors flex items-center justify-between">
             <span>Open Crisp admin inbox</span>
             <ExternalLink size={14} />
           </button>
@@ -840,7 +840,7 @@ export function AdminContactsPage() {
       </div>
       <div className="bg-[#221d21] border border-white/[0.06] rounded-xl p-5">
         <div className="mb-3 flex items-center justify-between gap-3">
-          <h3 className="font-semibold text-sm flex items-center gap-2"><Smartphone size={16} className="text-green-400" /> WhatsApp Support</h3>
+          <h3 className="font-semibold text-sm flex items-center gap-2"><Smartphone size={16} className="text-[#00f5be]" /> WhatsApp Support</h3>
           <SupportChannelToggle enabled={contacts.whatsappEnabled === true} onChange={enabled => setContacts({ ...contacts, whatsappEnabled: enabled })} />
         </div>
         <div className="space-y-3">
@@ -853,7 +853,7 @@ export function AdminContactsPage() {
       </div>
       <div className="bg-[#221d21] border border-white/[0.06] rounded-xl p-5">
         <div className="mb-3 flex items-center justify-between gap-3">
-          <h3 className="font-semibold text-sm flex items-center gap-2"><Send size={16} className="text-blue-400" /> Telegram Support</h3>
+          <h3 className="font-semibold text-sm flex items-center gap-2"><Send size={16} className="text-[#0066ff]" /> Telegram Support</h3>
           <SupportChannelToggle enabled={contacts.telegramEnabled === true} onChange={enabled => setContacts({ ...contacts, telegramEnabled: enabled })} />
         </div>
         <div className="space-y-3">
@@ -867,17 +867,17 @@ export function AdminContactsPage() {
       <div className="bg-[#221d21] border border-white/[0.06] rounded-xl p-5">
         <div className="flex items-center justify-between gap-3">
           <div>
-            <h3 className="font-semibold text-sm flex items-center gap-2"><HelpCircle size={16} className="text-purple-300" /> FAQ / Help</h3>
+            <h3 className="font-semibold text-sm flex items-center gap-2"><HelpCircle size={16} className="text-[#9130ff]" /> FAQ / Help</h3>
             <p className="mt-1 text-[10px] text-[var(--text-muted)]">Show or hide the FAQ tab in the user support center.</p>
           </div>
           <SupportChannelToggle enabled={contacts.faqEnabled === true} onChange={enabled => setContacts({ ...contacts, faqEnabled: enabled })} />
         </div>
       </div>
       <div className="bg-[#221d21] border border-white/[0.06] rounded-xl p-5">
-        <h3 className="font-semibold text-sm mb-3 flex items-center gap-2"><Phone size={16} className="text-blue-400" /> Phone Support</h3>
+        <h3 className="font-semibold text-sm mb-3 flex items-center gap-2"><Phone size={16} className="text-[#0066ff]" /> Phone Support</h3>
         <div className="space-y-3"><label className="text-xs text-[var(--text-muted)] block">Phone</label><input value={contacts.phone} onChange={e => setContacts({ ...contacts, phone: e.target.value })} className="w-full text-sm bg-[#262124] border border-white/[0.06] rounded-lg px-4 py-2.5" /><label className="text-xs text-[var(--text-muted)] block">Hours</label><input value={contacts.phoneHours} onChange={e => setContacts({ ...contacts, phoneHours: e.target.value })} className="w-full text-sm bg-[#262124] border border-white/[0.06] rounded-lg px-4 py-2.5" /></div>
       </div>
-      {saved && <div className="text-xs text-green-400 bg-green-500/10 border border-green-500/20 rounded-lg p-3">Contact settings saved.</div>}
+      {saved && <div className="text-xs text-[#00f5be] bg-[#00f5be]/10 border border-[#00f5be]/20 rounded-lg p-3">Contact settings saved.</div>}
       <button onClick={handleSave} disabled={loading} className="btn-primary w-full text-xs disabled:opacity-60">{loading ? 'Saving...' : 'Save Contact Settings'}</button>
     </div>
   );

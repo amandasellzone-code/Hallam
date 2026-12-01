@@ -243,16 +243,16 @@ export function RecordsPage() {
 
   const statusColor = (s: string) => {
     switch (normalizeRecordStatus(s)) {
-      case 'buying': return 'text-orange-400 bg-orange-500/10';
-      case 'payment_pending': return 'text-purple-400 bg-purple-500/10';
-      case 'pending': return 'text-purple-400 bg-purple-500/10';
-      case 'active': return 'text-blue-400 bg-blue-500/10';
-      case 'ready_to_fulfill': return 'text-blue-400 bg-blue-500/10';
-      case 'payment_approved': return 'text-green-400 bg-green-500/10';
-      case 'approved': return 'text-green-400 bg-green-500/10';
-      case 'completed': return 'text-green-400 bg-green-500/10';
-      case 'fulfilled': return 'text-green-400 bg-green-500/10';
-      case 'cancelled': return 'text-red-400 bg-red-500/10';
+      case 'buying': return 'text-[#ffd700] bg-[#ffd700]/10';
+      case 'payment_pending': return 'text-[#9130ff] bg-[#9130ff]/10';
+      case 'pending': return 'text-[#9130ff] bg-[#9130ff]/10';
+      case 'active': return 'text-[#0066ff] bg-[#0066ff]/10';
+      case 'ready_to_fulfill': return 'text-[#0066ff] bg-[#0066ff]/10';
+      case 'payment_approved': return 'text-[#00f5be] bg-[#00f5be]/10';
+      case 'approved': return 'text-[#00f5be] bg-[#00f5be]/10';
+      case 'completed': return 'text-[#00f5be] bg-[#00f5be]/10';
+      case 'fulfilled': return 'text-[#00f5be] bg-[#00f5be]/10';
+      case 'cancelled': return 'text-[#ff4c56] bg-[#ff4c56]/10';
       default: return 'text-[var(--text-secondary)] bg-[var(--bg-input)]';
     }
   };
@@ -291,8 +291,8 @@ export function RecordsPage() {
 
       <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="grid grid-cols-2 gap-2">
         {[
-          { key: 'pending' as const, label: t('pending'), count: pendingCount, color: 'text-purple-400', border: 'border-purple-400/30', bg: 'bg-purple-400/10' },
-          { key: 'completed' as const, label: t('recStatusCompleted'), count: completedCount, color: 'text-green-400', border: 'border-green-400/30', bg: 'bg-green-400/10' },
+          { key: 'pending' as const, label: t('pending'), count: pendingCount, color: 'text-[#9130ff]', border: 'border-[#9130ff]/30', bg: 'bg-[#9130ff]/10' },
+          { key: 'completed' as const, label: t('recStatusCompleted'), count: completedCount, color: 'text-[#00f5be]', border: 'border-[#00f5be]/30', bg: 'bg-[#00f5be]/10' },
         ].map(f => (
           <button
             key={f.key}
@@ -326,7 +326,7 @@ export function RecordsPage() {
 
       {!recordsLoading && userTrades.length > 0 && visibleUserTrades.length === 0 && (
         <div className="glass-card p-6 text-center">
-          <div className="w-14 h-14 rounded-full bg-purple-500/10 flex items-center justify-center mx-auto mb-3"><ClipboardList size={24} className="text-purple-300" /></div>
+          <div className="w-14 h-14 rounded-full bg-[#9130ff]/10 flex items-center justify-center mx-auto mb-3"><ClipboardList size={24} className="text-[#9130ff]" /></div>
           <p className="text-sm font-semibold mb-1">{tpl(t('recNoStatusCampaigns'), { status: statusFilter === 'pending' ? t('pending').toLowerCase() : t('recStatusCompleted').toLowerCase() })}</p>
           <p className="text-xs text-[var(--text-secondary)]">{t('recSwitchTabsOrRefresh')}</p>
         </div>
@@ -347,7 +347,7 @@ export function RecordsPage() {
                 {trade.demandImage ? (
                   <img src={trade.demandImage} alt={trade.demandTitle} className="w-full h-full object-cover" onError={e => { (e.currentTarget as HTMLImageElement).style.display = 'none'; }} />
                 ) : (
-                  <div className="flex h-full w-full items-center justify-center bg-purple-500/10 text-purple-200">
+                  <div className="flex h-full w-full items-center justify-center bg-[#9130ff]/10 text-[#9130ff]/90">
                     <Star size={18} />
                   </div>
                 )}
@@ -368,7 +368,7 @@ export function RecordsPage() {
 
             <div className="mt-3 rounded-2xl border border-white/[0.07] bg-black/20 p-3">
               <div className="mb-2 flex items-center justify-between gap-2">
-                <span className="text-[9px] font-black uppercase tracking-[0.18em] text-purple-200">{t('recCampaignCode')}</span>
+                <span className="text-[9px] font-black uppercase tracking-[0.18em] text-[#9130ff]/90">{t('recCampaignCode')}</span>
                 <span className="font-mono text-[10px] font-bold text-white/80">{getCampaignCode(trade)}</span>
               </div>
               <div className="grid grid-cols-3 gap-2 text-center">
@@ -378,7 +378,7 @@ export function RecordsPage() {
                 </div>
                 <div className="rounded-xl bg-white/[0.04] px-2 py-2">
                   <p className="text-[8px] uppercase tracking-wide text-[var(--text-muted)]">{t('recNetResultLabel')}</p>
-                  <p className="mt-0.5 text-xs font-black text-emerald-300">${Number(trade.netProfit || 0).toLocaleString()}</p>
+                  <p className="mt-0.5 text-xs font-black text-[#00f5be]">${Number(trade.netProfit || 0).toLocaleString()}</p>
                 </div>
                 <div className="rounded-xl bg-white/[0.04] px-2 py-2">
                   <p className="text-[8px] uppercase tracking-wide text-[var(--text-muted)]">{t('recReturnLabel')}</p>
@@ -391,7 +391,7 @@ export function RecordsPage() {
               <div className="mt-2" onClick={e => e.stopPropagation()}>
                 <button
                   onClick={() => { setSelectedTrade(trade); }}
-                  className="w-full py-2 rounded-xl bg-blue-500/15 text-blue-400 text-xs font-bold hover:bg-blue-500/25 transition-colors"
+                  className="w-full py-2 rounded-xl bg-[#0066ff]/15 text-[#0066ff] text-xs font-bold hover:bg-[#0066ff]/25 transition-colors"
                 >
                   <Zap size={12} className="inline mr-1" /> {t('tradeCompleteCampaignBtn')}
                 </button>
@@ -399,13 +399,13 @@ export function RecordsPage() {
             )}
 
             {getRecordBucket(trade) === 'pending' && normalizeRecordStatus(trade.status) !== 'buying' && (
-              <div className="mt-2 rounded-xl border border-purple-400/15 bg-purple-500/10 px-3 py-2 text-center">
-                <span className="text-[10px] font-bold text-purple-300">{t('recCampaignPendingCompletion')}</span>
+              <div className="mt-2 rounded-xl border border-[#9130ff]/15 bg-[#9130ff]/10 px-3 py-2 text-center">
+                <span className="text-[10px] font-bold text-[#9130ff]">{t('recCampaignPendingCompletion')}</span>
               </div>
             )}
             {getRecordBucket(trade) === 'completed' && (
-              <div className="mt-2 rounded-xl border border-green-400/15 bg-green-500/10 px-3 py-2 text-center">
-                <span className="text-[10px] text-green-400 flex items-center justify-center gap-1"><CheckCircle size={10} /> {tpl(t('recCampaignCredited'), { value: `$${(trade.totalInvested + (trade.netProfit || 0)).toLocaleString()}` })}</span>
+              <div className="mt-2 rounded-xl border border-[#00f5be]/15 bg-[#00f5be]/10 px-3 py-2 text-center">
+                <span className="text-[10px] text-[#00f5be] flex items-center justify-center gap-1"><CheckCircle size={10} /> {tpl(t('recCampaignCredited'), { value: `$${(trade.totalInvested + (trade.netProfit || 0)).toLocaleString()}` })}</span>
               </div>
             )}
 
@@ -432,7 +432,7 @@ export function RecordsPage() {
                   {selectedTrade.demandImage ? (
                     <img src={selectedTrade.demandImage} alt={selectedTrade.demandTitle} className="w-full h-full object-cover" onError={e => { (e.currentTarget as HTMLImageElement).style.display = 'none'; }} />
                   ) : (
-                    <div className="flex h-full w-full items-center justify-center bg-purple-500/10 text-purple-200">
+                    <div className="flex h-full w-full items-center justify-center bg-[#9130ff]/10 text-[#9130ff]/90">
                       <Star size={22} />
                     </div>
                   )}
@@ -449,16 +449,16 @@ export function RecordsPage() {
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-purple-300/15 bg-purple-500/[0.08] p-3">
+              <div className="rounded-2xl border border-[#9130ff]/15 bg-[#9130ff]/[0.08] p-3">
                 <div className="mb-2 flex items-center gap-2">
-                  <ShieldCheck size={15} className="text-purple-200" />
+                  <ShieldCheck size={15} className="text-[#9130ff]/90" />
                   <div>
                     <p className="text-xs font-black text-white">{t('recHallamStationCampaignRecord')}</p>
                     <p className="text-[9px] text-[var(--text-muted)]">{t('recStructuredPromoterActivity')}</p>
                   </div>
                 </div>
                 <div className="rounded-xl bg-black/25 px-3 py-2">
-                  <p className="text-[9px] font-black uppercase tracking-[0.18em] text-purple-200">{t('recCampaignCode')}</p>
+                  <p className="text-[9px] font-black uppercase tracking-[0.18em] text-[#9130ff]/90">{t('recCampaignCode')}</p>
                   <p className="mt-1 break-all font-mono text-xs font-bold text-white">{getCampaignCode(selectedTrade)}</p>
                 </div>
               </div>
@@ -480,7 +480,7 @@ export function RecordsPage() {
 
               <div className="rounded-2xl border border-white/[0.07] bg-[#221d21] p-3">
                 <div className="mb-2 flex items-center gap-2">
-                  <BadgeCheck size={15} className="text-sky-300" />
+                  <BadgeCheck size={15} className="text-[#06daf6]" />
                   <p className="text-xs font-black text-white">{t('recPromoterEvaluation')}</p>
                 </div>
                 <div className="mb-2 flex items-center justify-between rounded-xl bg-black/25 px-3 py-2">
@@ -497,7 +497,7 @@ export function RecordsPage() {
 
               <div className="rounded-2xl border border-white/[0.07] bg-[#221d21] p-3">
                 <div className="mb-2 flex items-center gap-2">
-                  <Layers size={15} className="text-emerald-300" />
+                  <Layers size={15} className="text-[#00f5be]" />
                   <p className="text-xs font-black text-white">{t('recVisibilityCoverage')}</p>
                 </div>
                 <div className="grid grid-cols-2 gap-2">
@@ -505,7 +505,7 @@ export function RecordsPage() {
                     <div key={channel.label} className="flex items-center gap-2 rounded-xl bg-black/25 px-2 py-2">
                       <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md text-xs font-black text-white" style={{ backgroundColor: channel.color }}>{channel.mark}</span>
                       <span className="min-w-0 flex-1 truncate text-[10px] font-bold text-white">{channel.label}</span>
-                      <CheckCircle size={12} className="shrink-0 text-emerald-300" />
+                      <CheckCircle size={12} className="shrink-0 text-[#00f5be]" />
                     </div>
                   ))}
                 </div>
@@ -534,32 +534,32 @@ export function RecordsPage() {
                 <div className="bg-[#221d21] rounded-lg p-3 space-y-1.5">
                   <p className="text-xs font-semibold mb-1">{t('recCampaignResult')}</p>
                   <div className="flex justify-between text-xs"><span className="text-[var(--text-secondary)]">{t('recCampaignValueColon')}</span><span>${selectedTrade.demandPricePerLot.toLocaleString()}</span></div>
-                  <div className="flex justify-between text-xs font-bold pt-1.5 border-t border-white/10"><span>{t('recNetResultColonCaps')}</span><span className="text-green-400">${selectedTrade.netProfit?.toLocaleString()}</span></div>
+                  <div className="flex justify-between text-xs font-bold pt-1.5 border-t border-white/10"><span>{t('recNetResultColonCaps')}</span><span className="text-[#00f5be]">${selectedTrade.netProfit?.toLocaleString()}</span></div>
                   <div className="flex justify-between text-xs pt-0.5 border-t border-white/5"><span className="text-[var(--text-secondary)]">{t('recTotalReturnColon')}</span><span className="text-[var(--accent-primary)] font-bold">${(selectedTrade.totalInvested + (selectedTrade.netProfit || 0)).toLocaleString()}</span></div>
                 </div>
               )}
 
               {recordError && (
-                <div className="rounded-lg border border-red-500/20 bg-red-500/10 p-3 text-xs font-semibold text-red-300">
+                <div className="rounded-lg border border-[#ff4c56]/20 bg-[#ff4c56]/10 p-3 text-xs font-semibold text-[#ff4c56]">
                   {recordError}
                 </div>
               )}
 
               {isFulfillableStatus(selectedTrade.status) && (
-                <div className="glass-card p-4 border border-blue-500/30 bg-blue-500/5">
-                  <div className="flex items-center gap-2 mb-2"><Briefcase size={18} className="text-blue-400" /><h3 className="text-sm font-bold text-blue-400">{t('tradeCompleteCampaignBtn')}</h3></div>
+                <div className="glass-card p-4 border border-[#0066ff]/30 bg-[#0066ff]/5">
+                  <div className="flex items-center gap-2 mb-2"><Briefcase size={18} className="text-[#0066ff]" /><h3 className="text-sm font-bold text-[#0066ff]">{t('tradeCompleteCampaignBtn')}</h3></div>
                   <p className="text-xs text-[var(--text-secondary)] mb-2">{t('recActiveCompleteNowDesc')}</p>
                   <div className="text-xs space-y-1 mb-3 bg-[var(--bg-input)] rounded-lg p-2">
                     <div className="flex justify-between"><span className="text-[var(--text-secondary)]">{t('tradeCampaignValue')}:</span><span className="font-bold">${selectedTrade.totalInvested.toLocaleString()}</span></div>
-                    <div className="flex justify-between"><span className="text-[var(--text-secondary)]">{t('recCurrentBalanceColon')}</span><span className={`font-bold ${(user?.balance || 0) < 0 ? 'text-red-400' : 'text-green-400'}`}>${Number(user?.balance || 0).toLocaleString()}</span></div>
-                    <div className="flex justify-between"><span className="text-[var(--text-secondary)]">{t('recReservedBalanceColon')}</span><span className="font-bold text-orange-300">${Number((selectedTrade as any).frozenBalance || 0).toLocaleString()}</span></div>
-                    <div className="flex justify-between"><span className="text-[var(--text-secondary)]">{t('recNetResultColon')}</span><span className="font-bold text-green-400">${buildProfitBreakdown(selectedTrade).netProfit.toLocaleString()}</span></div>
+                    <div className="flex justify-between"><span className="text-[var(--text-secondary)]">{t('recCurrentBalanceColon')}</span><span className={`font-bold ${(user?.balance || 0) < 0 ? 'text-[#ff4c56]' : 'text-[#00f5be]'}`}>${Number(user?.balance || 0).toLocaleString()}</span></div>
+                    <div className="flex justify-between"><span className="text-[var(--text-secondary)]">{t('recReservedBalanceColon')}</span><span className="font-bold text-[#ffd700]">${Number((selectedTrade as any).frozenBalance || 0).toLocaleString()}</span></div>
+                    <div className="flex justify-between"><span className="text-[var(--text-secondary)]">{t('recNetResultColon')}</span><span className="font-bold text-[#00f5be]">${buildProfitBreakdown(selectedTrade).netProfit.toLocaleString()}</span></div>
                     <div className="flex justify-between"><span className="text-[var(--text-secondary)]">{t('recSourceColon')}</span><span>{selectedTrade.purchases[0]?.supplierName}</span></div>
                   </div>
                   <button
                     onClick={handleFulfillFromRecord}
                     disabled={fulfillSubmitting}
-                    className="btn-primary w-full py-3 bg-blue-500 hover:bg-blue-600 text-sm disabled:opacity-60"
+                    className="btn-primary w-full py-3 bg-[#0066ff] hover:bg-[#0058db] text-sm disabled:opacity-60"
                   >
                     <Zap size={16} className="inline mr-1" /> {fulfillSubmitting ? t('tradeCompletingCampaign') : t('tradeCompleteCampaignBtn')}
                   </button>
@@ -568,15 +568,15 @@ export function RecordsPage() {
 
               {/* Status-specific info */}
               {selectedTrade.status === 'payment_pending' && (
-                <div className="bg-orange-500/5 border border-orange-500/10 rounded-lg p-3 text-center">
-                  <p className="text-xs text-orange-400">{t('recCampaignStillPending')}</p>
+                <div className="bg-[#ffd700]/5 border border-[#ffd700]/10 rounded-lg p-3 text-center">
+                  <p className="text-xs text-[#ffd700]">{t('recCampaignStillPending')}</p>
                   <p className="text-[10px] text-[var(--text-muted)] mt-0.5">{tpl(t('recExpectedPrefix'), { value: `$${(selectedTrade.totalInvested + (selectedTrade.netProfit || 0)).toLocaleString()}` })}</p>
                 </div>
               )}
               {selectedTrade.status === 'payment_approved' && (
-                <div className="bg-green-500/5 border border-green-500/10 rounded-lg p-3 text-center">
-                  <p className="text-xs text-green-400 flex items-center justify-center gap-1"><CheckCircle size={12} /> {t('recCampaignCreditedHeading')}</p>
-                  <p className="text-sm font-bold text-green-400 mt-1">${(selectedTrade.totalInvested + (selectedTrade.netProfit || 0)).toLocaleString()}</p>
+                <div className="bg-[#00f5be]/5 border border-[#00f5be]/10 rounded-lg p-3 text-center">
+                  <p className="text-xs text-[#00f5be] flex items-center justify-center gap-1"><CheckCircle size={12} /> {t('recCampaignCreditedHeading')}</p>
+                  <p className="text-sm font-bold text-[#00f5be] mt-1">${(selectedTrade.totalInvested + (selectedTrade.netProfit || 0)).toLocaleString()}</p>
                   <p className="text-[10px] text-[var(--text-muted)]">{t('recCreditedToBalance')}</p>
                 </div>
               )}

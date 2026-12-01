@@ -162,9 +162,9 @@ function StatTile({
 }) {
   const tones = {
     gold: 'border-[var(--border-accent)] bg-[var(--accent-primary)]/[0.09] text-[var(--accent-cyan)]',
-    green: 'border-emerald-400/20 bg-emerald-500/[0.09] text-emerald-300',
-    blue: 'border-sky-400/20 bg-sky-500/[0.09] text-sky-300',
-    red: 'border-red-400/20 bg-red-500/[0.09] text-red-300',
+    green: 'border-[#00f5be]/20 bg-[#00f5be]/[0.09] text-[#00f5be]',
+    blue: 'border-[#06daf6]/20 bg-[#06daf6]/[0.09] text-[#06daf6]',
+    red: 'border-[#ff4c56]/20 bg-[#ff4c56]/[0.09] text-[#ff4c56]',
   };
 
   return (
@@ -213,7 +213,7 @@ function ProductStockCard({ product, index, t }: { product: ReturnType<typeof ge
         <p className="mt-1 text-[11px] text-[var(--text-muted)]">{product.demand.category} - {product.demand.country}</p>
         <div className="mt-3 flex items-center justify-between rounded-2xl border border-white/[0.06] bg-white/[0.035] px-3 py-2">
           <span className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[var(--accent-cyan)]">{t('dashDealerSignal')}</span>
-          <span className={`text-xs font-black ${signal >= 0 ? 'text-emerald-300' : 'text-red-300'}`}>
+          <span className={`text-xs font-black ${signal >= 0 ? 'text-[#00f5be]' : 'text-[#ff4c56]'}`}>
             {signal >= 0 ? '+' : ''}{signal}%
           </span>
         </div>
@@ -393,8 +393,8 @@ export function DashboardPage() {
                   }}
                   className={`inline-flex items-center gap-1 rounded-full border px-3 py-1 text-[11px] font-bold transition ${
                     kycApproved
-                      ? 'cursor-default border-emerald-400/20 bg-emerald-500/10 text-emerald-300'
-                      : 'border-red-400/25 bg-red-500/10 text-red-300 hover:bg-red-500/15'
+                      ? 'cursor-default border-[#00f5be]/20 bg-[#00f5be]/10 text-[#00f5be]'
+                      : 'border-[#ff4c56]/25 bg-[#ff4c56]/10 text-[#ff4c56] hover:bg-[#ff4c56]/15'
                   }`}
                   aria-label={kycApproved ? t('dashKycVerifiedAria') : `${kycBadgeLabel}. Open KYC verification`}
                 >
@@ -411,7 +411,7 @@ export function DashboardPage() {
               <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[var(--text-muted)]">
                 {currentBalance < 0 ? t('dashRequiredBalance') : t('dashAvailableBalance')}
               </p>
-              <p className={`tabular mt-1 text-[42px] font-black leading-none tracking-tight sm:text-5xl ${currentBalance < 0 ? 'text-red-300' : 'text-white'}`}>
+              <p className={`tabular mt-1 text-[42px] font-black leading-none tracking-tight sm:text-5xl ${currentBalance < 0 ? 'text-[#ff4c56]' : 'text-white'}`}>
                 {formatCurrency(currentBalance)}
               </p>
               <p className="mt-2 max-w-[26rem] text-xs leading-relaxed text-[var(--text-secondary)]">
@@ -520,7 +520,7 @@ export function DashboardPage() {
             return (
               <div
                 key={index}
-                className={`rounded-2xl border px-3 py-3 text-center ${complete ? 'border-emerald-400/25 bg-emerald-500/10 text-emerald-200' : 'border-white/[0.07] bg-white/[0.025] text-[var(--text-secondary)]'}`}
+                className={`rounded-2xl border px-3 py-3 text-center ${complete ? 'border-[#00f5be]/25 bg-[#00f5be]/10 text-[#00f5be]/90' : 'border-white/[0.07] bg-white/[0.025] text-[var(--text-secondary)]'}`}
               >
                 <p className="text-xs font-black">{tpl(t('dashSequenceLabel'), { n: index + 1 })}</p>
                 <p className="text-[10px]">+{value}%</p>

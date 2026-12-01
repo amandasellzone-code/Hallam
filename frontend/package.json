@@ -19,11 +19,7 @@
     "mobile:sync:ios": "npm run build && cap sync ios && npm run mobile:prepare",
     "mobile:prepare": "node scripts/prepare-native-bundle.mjs",
     "mobile:open": "cap open android",
-    "mobile:open:ios": "cap open ios",
-    "catalog:audit": "node scripts/import-kimi-vehicle-catalog.mjs",
-    "catalog:report": "node scripts/import-kimi-vehicle-catalog.mjs --report",
-    "catalog:stage-images": "node scripts/stage-kimi-vehicle-images.mjs",
-    "catalog:import": "node scripts/import-kimi-vehicle-catalog.mjs --apply"
+    "mobile:open:ios": "cap open ios"
   },
   "dependencies": {
     "@aparajita/capacitor-biometric-auth": "^10.0.0",

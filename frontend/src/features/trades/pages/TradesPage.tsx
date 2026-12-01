@@ -134,8 +134,8 @@ function CampaignLaunchProgress({
   return (
     <div className={`mb-4 overflow-hidden rounded-2xl border ${
       reserved
-        ? 'border-amber-300/40 bg-[radial-gradient(circle_at_top_right,rgba(255, 215, 0, 0.20),transparent_34%),linear-gradient(145deg,rgba(255, 76, 86, 0.28),rgba(255, 76, 86, 0.88))]'
-        : 'border-purple-300/35 bg-[radial-gradient(circle_at_top_right,rgba(0, 102, 255, 0.20),transparent_32%),linear-gradient(145deg,rgba(35, 30, 34, 0.92),rgba(0, 102, 255, 0.96))]'
+        ? 'border-[#ffd700]/40 bg-[radial-gradient(circle_at_top_right,rgba(255, 215, 0, 0.20),transparent_34%),linear-gradient(145deg,rgba(255, 76, 86, 0.28),rgba(255, 76, 86, 0.88))]'
+        : 'border-[#9130ff]/35 bg-[radial-gradient(circle_at_top_right,rgba(0, 102, 255, 0.20),transparent_32%),linear-gradient(145deg,rgba(35, 30, 34, 0.92),rgba(0, 102, 255, 0.96))]'
     }`}>
       <div className="border-b border-white/[0.08] px-4 py-3">
         <div className="flex items-center justify-between gap-3">
@@ -154,7 +154,7 @@ function CampaignLaunchProgress({
         </div>
         <div className="mt-3 h-2 overflow-hidden rounded-full bg-black/35">
           <motion.div
-            className={`h-full rounded-full ${reserved ? 'bg-gradient-to-r from-amber-300 to-orange-500' : 'bg-gradient-to-r from-purple-400 to-cyan-300'}`}
+            className={`h-full rounded-full ${reserved ? 'bg-gradient-to-r from-[#ffd700] to-[#ffd700]' : 'bg-gradient-to-r from-[#9130ff] to-[#06daf6]'}`}
             animate={{ width: `${Math.min(progress, reserved ? 72 : 100)}%` }}
             transition={{ duration: 0.18 }}
           />
@@ -169,7 +169,7 @@ function CampaignLaunchProgress({
           </div>
           <div className="rounded-2xl border border-white/[0.07] bg-black/25 p-3">
             <p className="text-[9px] font-bold uppercase tracking-[0.18em] text-white/45">{t('tradeBalanceFlow')}</p>
-            <p className={`mt-1 text-lg font-black ${reserved || balanceAfterLaunch < 0 ? 'text-amber-200' : 'text-emerald-300'}`}>
+            <p className={`mt-1 text-lg font-black ${reserved || balanceAfterLaunch < 0 ? 'text-[#ffd700]/90' : 'text-[#00f5be]'}`}>
               ${shownTransfer.toLocaleString()}
             </p>
           </div>
@@ -178,11 +178,11 @@ function CampaignLaunchProgress({
         <div className="rounded-2xl border border-white/[0.07] bg-black/25 p-3">
           <div className="flex items-center justify-between text-[10px]">
             <span className="font-bold text-white/55">{t('tradeBalanceAfterLaunch')}</span>
-            <span className={`font-black ${balanceAfterLaunch < 0 ? 'text-red-300' : 'text-emerald-300'}`}>${balanceAfterLaunch.toLocaleString()}</span>
+            <span className={`font-black ${balanceAfterLaunch < 0 ? 'text-[#ff4c56]' : 'text-[#00f5be]'}`}>${balanceAfterLaunch.toLocaleString()}</span>
           </div>
           <div className="mt-2 flex items-center justify-between text-[10px]">
             <span className="font-bold text-white/55">{t('tradeReservedAmount')}</span>
-            <span className={`font-black ${frozenAmount > 0 ? 'text-amber-200' : 'text-white'}`}>${frozenAmount.toLocaleString()}</span>
+            <span className={`font-black ${frozenAmount > 0 ? 'text-[#ffd700]/90' : 'text-white'}`}>${frozenAmount.toLocaleString()}</span>
           </div>
         </div>
 
@@ -193,9 +193,9 @@ function CampaignLaunchProgress({
             return (
               <div key={step.label} className="flex items-center gap-2 rounded-xl bg-white/[0.035] px-3 py-2">
                 {done ? (
-                  <CheckCircle2 size={15} className={reserved && step.doneAt >= 64 ? 'text-amber-200' : 'text-emerald-300'} />
+                  <CheckCircle2 size={15} className={reserved && step.doneAt >= 64 ? 'text-[#ffd700]/90' : 'text-[#00f5be]'} />
                 ) : (
-                  <span className={`h-3.5 w-3.5 rounded-full border ${active ? 'animate-spin border-cyan-300 border-t-transparent' : 'border-white/20'}`} />
+                  <span className={`h-3.5 w-3.5 rounded-full border ${active ? 'animate-spin border-[#06daf6]/60 border-t-transparent' : 'border-white/20'}`} />
                 )}
                 <span className={`text-[11px] font-bold ${done || active ? 'text-white' : 'text-white/45'}`}>{step.label}</span>
               </div>
@@ -204,9 +204,9 @@ function CampaignLaunchProgress({
         </div>
 
         {reserved && progress >= 64 ? (
-          <div className="rounded-2xl border border-amber-300/30 bg-amber-300/[0.08] p-3">
-            <p className="text-[10px] font-black uppercase tracking-[0.18em] text-amber-200">{t('tradeExclusiveReserved')}</p>
-            <p className="mt-1 text-[10px] leading-relaxed text-amber-50/80">
+          <div className="rounded-2xl border border-[#ffd700]/30 bg-[#ffd700]/70/[0.08] p-3">
+            <p className="text-[10px] font-black uppercase tracking-[0.18em] text-[#ffd700]/90">{t('tradeExclusiveReserved')}</p>
+            <p className="mt-1 text-[10px] leading-relaxed text-[#ffd700]/80">
               {t('tradeExclusiveReservedDesc')}
             </p>
           </div>
@@ -1077,29 +1077,29 @@ export function TradesPage() {
       </div>
 
       {tradeError && (
-        <div className="rounded-xl border border-red-500/30 bg-red-500/[0.06] px-4 py-3 text-xs text-red-300 flex items-start gap-2">
+        <div className="rounded-xl border border-[#ff4c56]/30 bg-[#ff4c56]/[0.06] px-4 py-3 text-xs text-[#ff4c56] flex items-start gap-2">
           <AlertTriangle size={14} className="mt-0.5 flex-shrink-0" /><span>{tradeError}</span>
         </div>
       )}
 
       {(user?.balance || 0) < 0 && (
-        <div className="rounded-2xl border border-red-500/35 bg-[linear-gradient(135deg,rgba(255, 76, 86, 0.12),rgba(255, 76, 86, 0.08))] px-4 py-3 shadow-[0_14px_35px_rgba(255, 76, 86, 0.22)]">
+        <div className="rounded-2xl border border-[#ff4c56]/35 bg-[linear-gradient(135deg,rgba(255, 76, 86, 0.12),rgba(255, 76, 86, 0.08))] px-4 py-3 shadow-[0_14px_35px_rgba(255, 76, 86, 0.22)]">
           <div className="flex items-start justify-between gap-3">
             <div className="flex items-start gap-2">
-              <AlertTriangle size={16} className="mt-0.5 flex-shrink-0 text-red-300" />
+              <AlertTriangle size={16} className="mt-0.5 flex-shrink-0 text-[#ff4c56]" />
               <div>
-                <p className="text-xs font-black uppercase tracking-[0.18em] text-red-300">{t('dashRequiredBalance')}</p>
-                <p className="mt-1 text-[11px] leading-relaxed text-red-100/85">
+                <p className="text-xs font-black uppercase tracking-[0.18em] text-[#ff4c56]">{t('dashRequiredBalance')}</p>
+                <p className="mt-1 text-[11px] leading-relaxed text-[#ff4c56]/85">
                   {t('tradeReservedBalanceRequiredDesc')}
                 </p>
               </div>
             </div>
             <div className="shrink-0 text-right">
-              <p className="text-[10px] text-red-200/70">{t('tradeCurrentBalance')}</p>
-              <p className="text-lg font-black text-red-300">${Number(user?.balance || 0).toLocaleString()}</p>
+              <p className="text-[10px] text-[#ff4c56]/70">{t('tradeCurrentBalance')}</p>
+              <p className="text-lg font-black text-[#ff4c56]">${Number(user?.balance || 0).toLocaleString()}</p>
             </div>
           </div>
-          <button onClick={() => navigate('/wallet')} className="mt-3 w-full rounded-xl bg-red-400 px-3 py-2 text-xs font-black text-black">
+          <button onClick={() => navigate('/wallet')} className="mt-3 w-full rounded-xl bg-[#ff4c56]/70 px-3 py-2 text-xs font-black text-black">
             {t('tradeAddBalance')}
           </button>
         </div>
@@ -1150,7 +1150,7 @@ export function TradesPage() {
           </div>
           <div className="mt-4 h-3 overflow-hidden rounded-full bg-white/[0.06]">
             <div
-              className="h-full rounded-full bg-gradient-to-r from-[var(--accent-primary)] via-[#ffd700] to-green-400 transition-all duration-500"
+              className="h-full rounded-full bg-gradient-to-r from-[var(--accent-primary)] via-[#ffd700] to-[#00f5be] transition-all duration-500"
               style={{ width: `${sequenceProgress}%` }}
             />
           </div>
@@ -1164,7 +1164,7 @@ export function TradesPage() {
                   key={`progress-${trade.id}`}
                   className={`h-8 rounded-lg border flex items-center justify-center text-[10px] font-black ${
                     done
-                      ? 'border-green-500/30 bg-green-500/15 text-green-300'
+                      ? 'border-[#00f5be]/30 bg-[#00f5be]/15 text-[#00f5be]'
                       : current
                       ? 'border-[var(--accent-primary)]/60 bg-[var(--accent-primary)]/[0.18] text-[var(--accent-primary)] shadow-[0_0_0_2px_rgba(255, 215, 0, 0.08)]'
                       : 'border-white/[0.06] bg-black/30 text-[var(--text-disabled)]'
@@ -1179,8 +1179,8 @@ export function TradesPage() {
       )}
 
       {sequenceComplete && (
-        <div className="rounded-2xl border border-green-500/30 bg-green-500/[0.08] px-4 py-3">
-          <p className="text-sm font-bold text-green-300">{t('tradeSequenceCompleteHeading')}</p>
+        <div className="rounded-2xl border border-[#00f5be]/30 bg-[#00f5be]/[0.08] px-4 py-3">
+          <p className="text-sm font-bold text-[#00f5be]">{t('tradeSequenceCompleteHeading')}</p>
           <p className="mt-1 text-xs text-[var(--text-secondary)]">{t('tradeSequenceCompleteFooter')}</p>
         </div>
       )}
@@ -1189,15 +1189,15 @@ export function TradesPage() {
       {userTrades.filter(t => ACTIVE_ORDER_STATUSES.has(String(t.status))).length > 0 && (
         <div className="space-y-3">
           <div className="flex items-center gap-2 mb-1">
-            <div className="w-2 h-2 rounded-full bg-orange-400 animate-pulse" />
-            <p className="text-xs font-bold text-orange-400 tracking-wide uppercase">{tpl(t('tradeActiveCampaignsHeading'), { n: userTrades.filter(t => ACTIVE_ORDER_STATUSES.has(String(t.status))).length })}</p>
+            <div className="w-2 h-2 rounded-full bg-[#ffd700]/70 animate-pulse" />
+            <p className="text-xs font-bold text-[#ffd700] tracking-wide uppercase">{tpl(t('tradeActiveCampaignsHeading'), { n: userTrades.filter(t => ACTIVE_ORDER_STATUSES.has(String(t.status))).length })}</p>
           </div>
           {userTrades.filter(t => ACTIVE_ORDER_STATUSES.has(String(t.status))).map(ut => {
             const prog = Math.min(100, (ut.totalLotsPurchased / ut.demandTotalLots) * 100);
             return (
-              <div key={ut.id} className="glass-card p-0 overflow-hidden border border-orange-500/20 hover:border-orange-500/40 transition-all">
-                <div className="bg-orange-500/10 px-3 py-1.5 flex items-center justify-between">
-                  <span className="text-[10px] font-bold text-orange-400 flex items-center gap-1"><ShoppingCart size={10} /> {t('tradeActiveBadge')}</span>
+              <div key={ut.id} className="glass-card p-0 overflow-hidden border border-[#ffd700]/20 hover:border-[#ffd700]/40 transition-all">
+                <div className="bg-[#ffd700]/10 px-3 py-1.5 flex items-center justify-between">
+                  <span className="text-[10px] font-bold text-[#ffd700] flex items-center gap-1"><ShoppingCart size={10} /> {t('tradeActiveBadge')}</span>
                   <span className="text-[10px] text-[var(--text-muted)]">{new Date(ut.createdAt).toLocaleDateString()}</span>
                 </div>
                 <div className="p-3 flex gap-3">
@@ -1211,7 +1211,7 @@ export function TradesPage() {
                       <div className="flex-1 h-2 bg-[var(--bg-input)] rounded-full overflow-hidden">
                         <div className="h-full rounded-full transition-all" style={{ width: `${prog}%`, background: 'linear-gradient(90deg,#ffd700,#ffd700)' }} />
                       </div>
-                      <span className="text-[10px] font-bold text-orange-400 flex-shrink-0">{ut.totalLotsPurchased}/{ut.demandTotalLots}</span>
+                      <span className="text-[10px] font-bold text-[#ffd700] flex-shrink-0">{ut.totalLotsPurchased}/{ut.demandTotalLots}</span>
                     </div>
                     <div className="flex items-center gap-3 mt-2">
                       <div><span className="text-[9px] text-[var(--text-muted)]">{t('tradeInvested')}</span><p className="text-xs font-bold text-[var(--accent-primary)]">${ut.totalInvested.toLocaleString()}</p></div>
@@ -1225,7 +1225,7 @@ export function TradesPage() {
                     const opp = filteredTrades.find(t => t.id === ut.opportunityId || t.id.replace(/^assigned-/, '') === ut.opportunityId) || trades.find(t => t.id === ut.opportunityId);
                     if (opp) setSelectedTrade(opp);
                   }}
-                    className="w-full py-2 rounded-xl bg-blue-500/15 text-blue-400 text-xs font-bold hover:bg-blue-500/25 transition-colors flex items-center justify-center gap-1">
+                    className="w-full py-2 rounded-xl bg-[#0066ff]/15 text-[#0066ff] text-xs font-bold hover:bg-[#0066ff]/25 transition-colors flex items-center justify-center gap-1">
                     <Zap size={12} /> {t('tradeCompleteCampaignBtn')}
                   </button>
                 </div>
@@ -1243,17 +1243,17 @@ export function TradesPage() {
       )}
 
       {user && !isKYCVerified(user) && (
-        <div className={`rounded-xl border overflow-hidden ${isKycPending ? 'border-orange-500/30 bg-orange-500/[0.05]' : 'border-red-500/30 bg-red-500/[0.05]'}`}>
-          <div className={`flex items-center gap-2 px-4 py-2 ${isKycPending ? 'bg-orange-500/10' : 'bg-red-500/10'}`}>
-            <Shield size={14} className={isKycPending ? 'text-orange-400' : 'text-red-400'} />
-            <span className={`text-xs font-bold ${isKycPending ? 'text-orange-400' : 'text-red-400'}`}>{isKycPending ? t('tradeKycPendingBadge') : t('tradeKycRequiredBadge')}</span>
+        <div className={`rounded-xl border overflow-hidden ${isKycPending ? 'border-[#ffd700]/30 bg-[#ffd700]/[0.05]' : 'border-[#ff4c56]/30 bg-[#ff4c56]/[0.05]'}`}>
+          <div className={`flex items-center gap-2 px-4 py-2 ${isKycPending ? 'bg-[#ffd700]/10' : 'bg-[#ff4c56]/10'}`}>
+            <Shield size={14} className={isKycPending ? 'text-[#ffd700]' : 'text-[#ff4c56]'} />
+            <span className={`text-xs font-bold ${isKycPending ? 'text-[#ffd700]' : 'text-[#ff4c56]'}`}>{isKycPending ? t('tradeKycPendingBadge') : t('tradeKycRequiredBadge')}</span>
           </div>
           <div className="p-4">
             <p className="text-xs text-[var(--text-secondary)] mb-3">
               {isKycPending ? t('tradeKycDocsReviewed') : t('tradeKycMandatory')}
             </p>
             {!isKycPending && (
-              <button onClick={() => navigate('/kyc')} className="w-full py-2.5 rounded-xl bg-red-500 text-white text-xs font-bold hover:bg-red-600 transition-colors flex items-center justify-center gap-1.5">
+              <button onClick={() => navigate('/kyc')} className="w-full py-2.5 rounded-xl bg-[#ff4c56] text-white text-xs font-bold hover:bg-[#ff4c56] transition-colors flex items-center justify-center gap-1.5">
                 <Shield size={14} /> {t('tradeCompleteKycNow')}
               </button>
             )}
@@ -1293,10 +1293,10 @@ export function TradesPage() {
                 setSelectedSupplier(null);
                 setBuyLotCount(1);
               }}
-              className={`relative overflow-hidden rounded-[1.35rem] border bg-[#1c181b] shadow-[0_14px_38px_rgba(15, 13, 14, 0.24)] transition-all ${lockedBySequence ? 'cursor-default border-white/[0.05]' : isCompleted ? 'cursor-default border-green-500/25 bg-green-500/[0.035]' : 'cursor-pointer border-white/[0.07] hover:border-[var(--accent-primary)]/45 hover:shadow-[0_22px_55px_rgba(15, 13, 14, 0.34)]'} ${isBuying ? 'border-orange-500/50' : ''} ${isCurrentOrder && !isBuying && !isCompleted ? 'border-[var(--accent-primary)]/55 ring-1 ring-[var(--accent-primary)]/15' : ''}`}>
+              className={`relative overflow-hidden rounded-[1.35rem] border bg-[#1c181b] shadow-[0_14px_38px_rgba(15, 13, 14, 0.24)] transition-all ${lockedBySequence ? 'cursor-default border-white/[0.05]' : isCompleted ? 'cursor-default border-[#00f5be]/25 bg-[#00f5be]/[0.035]' : 'cursor-pointer border-white/[0.07] hover:border-[var(--accent-primary)]/45 hover:shadow-[0_22px_55px_rgba(15, 13, 14, 0.34)]'} ${isBuying ? 'border-[#ffd700]/50' : ''} ${isCurrentOrder && !isBuying && !isCompleted ? 'border-[var(--accent-primary)]/55 ring-1 ring-[var(--accent-primary)]/15' : ''}`}>
 
               <div className="relative h-48 overflow-hidden bg-[#1c181b] md:h-56">
-                <div className={`absolute inset-0 ${lockedBySequence ? 'bg-[radial-gradient(circle_at_center,rgba(255, 215, 0, 0.08),transparent_36%),linear-gradient(145deg,#221d21,#0f0d0e)]' : 'bg-[radial-gradient(circle_at_18%_18%,rgba(0, 102, 255, 0.28),transparent_34%),radial-gradient(circle_at_82%_8%,rgba(6, 218, 246, 0.20),transparent_28%),linear-gradient(145deg,#221d21,#161215)]'}`} />
+                <div className={`absolute inset-0 ${lockedBySequence ? 'bg-[radial-gradient(circle_at_center,rgba(255, 215, 0, 0.08),transparent_36%),linear-gradient(145deg,#221d21,#231e22)]' : 'bg-[radial-gradient(circle_at_18%_18%,rgba(0, 102, 255, 0.28),transparent_34%),radial-gradient(circle_at_82%_8%,rgba(6, 218, 246, 0.20),transparent_28%),linear-gradient(145deg,#221d21,#161215)]'}`} />
                 <div className="absolute inset-0 opacity-45">
                   <div className="absolute left-8 top-12 h-24 w-24 rounded-full border border-white/10" />
                   <div className="absolute right-8 top-8 h-28 w-28 rounded-full border border-[var(--accent-primary)]/20" />
@@ -1317,10 +1317,10 @@ export function TradesPage() {
                   <p className="text-2xl font-black leading-none text-white">#{String(orderPosition).padStart(2, '0')}</p>
                 </div>
                 <div className="absolute right-3 top-3">
-                  {isCompleted && <span className="rounded-full bg-green-500/20 px-3 py-1 text-[10px] font-black text-green-300"><CheckCircle size={12} className="inline mr-1" />{t('tradeCompletedBadge')}</span>}
+                  {isCompleted && <span className="rounded-full bg-[#00f5be]/20 px-3 py-1 text-[10px] font-black text-[#00f5be]"><CheckCircle size={12} className="inline mr-1" />{t('tradeCompletedBadge')}</span>}
                   {lockedBySequence && <span className="rounded-full border border-white/15 bg-black/75 px-3 py-1 text-[10px] font-black text-white/80 backdrop-blur"><Lock size={12} className="inline mr-1" />{t('tradeLockedBadge')}</span>}
                   {isCurrentOrder && !isBuying && !isCompleted && <span className="rounded-full bg-[var(--accent-primary)] px-3 py-1 text-[10px] font-black text-black"><Zap size={12} className="inline mr-1" />{t('tradeNextBadge')}</span>}
-                  {isBuying && <span className="rounded-full bg-orange-500/25 px-3 py-1 text-[10px] font-black text-orange-300"><ShoppingCart size={12} className="inline mr-1" />{t('pending')}</span>}
+                  {isBuying && <span className="rounded-full bg-[#ffd700]/25 px-3 py-1 text-[10px] font-black text-[#ffd700]"><ShoppingCart size={12} className="inline mr-1" />{t('pending')}</span>}
                 </div>
                 {lockedBySequence && (
                   <div className="absolute inset-0 flex items-center justify-center bg-black/45 px-4 backdrop-blur-[2px]">
@@ -1345,16 +1345,16 @@ export function TradesPage() {
                       <p className="mt-1 text-xs text-[var(--text-secondary)]">{t('tradeCompleteCurrentToReveal')}</p>
                     )}
                   </div>
-                  <span className={`text-[10px] px-2 py-0.5 rounded-full flex-shrink-0 font-bold ${lockedBySequence ? 'bg-white/10 text-white/70' : 'bg-green-500/20 text-green-400'}`}>
+                  <span className={`text-[10px] px-2 py-0.5 rounded-full flex-shrink-0 font-bold ${lockedBySequence ? 'bg-white/10 text-white/70' : 'bg-[#00f5be]/20 text-[#00f5be]'}`}>
                     {lockedBySequence ? t('tradeHiddenBadge') : t('tradeAvailableBadge')}
                   </span>
                 </div>
 
                 {/* â”€â”€ FLUCTUATION CHART ONLY â€” prix cachÃ©s jusqu'au fulfill â”€â”€ */}
-                {!lockedBySequence && <div className={`mt-3 rounded-2xl p-3 transition-colors duration-300 ${liveDir==='up' ? 'bg-green-500/10 border border-green-500/20' : liveDir==='down' ? 'bg-red-500/10 border border-red-500/20' : 'bg-white/[0.045] border border-white/[0.06]'}`}>
+                {!lockedBySequence && <div className={`mt-3 rounded-2xl p-3 transition-colors duration-300 ${liveDir==='up' ? 'bg-[#00f5be]/10 border border-[#00f5be]/20' : liveDir==='down' ? 'bg-[#ff4c56]/10 border border-[#ff4c56]/20' : 'bg-white/[0.045] border border-white/[0.06]'}`}>
                   <div className="flex items-center justify-between mb-2">
                     <p className="text-[10px] text-[var(--text-secondary)] font-medium">{t('tradeLiveVisibilitySignal')}</p>
-                    <p className={`text-sm font-bold flex items-center gap-1 tabular-nums ${liveDelta>0 ? 'text-green-400' : liveDelta<0 ? 'text-red-400' : 'text-[var(--text-muted)]'}`}>
+                    <p className={`text-sm font-bold flex items-center gap-1 tabular-nums ${liveDelta>0 ? 'text-[#00f5be]' : liveDelta<0 ? 'text-[#ff4c56]' : 'text-[var(--text-muted)]'}`}>
                       {liveDir==='up' ? <TrendingUp size={12}/> : liveDir==='down' ? <TrendingDown size={12}/> : null}
                       {liveDelta>=0 ? '+' : ''}{liveDelta}%
                     </p>
@@ -1369,8 +1369,8 @@ export function TradesPage() {
                         <span key={idx}
                           className={`flex-1 rounded-sm transition-all duration-500 ${
                             isHigh
-                              ? liveDir==='up' ? 'bg-green-400' : liveDir==='down' ? 'bg-red-400' : 'bg-white/40'
-                              : liveDir==='up' ? 'bg-green-400/40' : liveDir==='down' ? 'bg-red-400/40' : 'bg-white/10'
+                              ? liveDir==='up' ? 'bg-[#00f5be]/70' : liveDir==='down' ? 'bg-[#ff4c56]/70' : 'bg-white/40'
+                              : liveDir==='up' ? 'bg-[#00f5be]/40' : liveDir==='down' ? 'bg-[#ff4c56]/40' : 'bg-white/10'
                           }`}
                           style={{ height: `${height}%` }}
                         />
@@ -1379,7 +1379,7 @@ export function TradesPage() {
                   </div>
                   <div className="flex items-center justify-between mt-1.5">
                     <span className="text-[9px] text-[var(--text-muted)]">{t('tradePromoterDeskActivity')}</span>
-                    <span className={`text-[9px] font-bold ${remainingPct<15 ? 'text-red-400' : remainingPct<40 ? 'text-orange-400' : 'text-[var(--text-muted)]'}`}>
+                    <span className={`text-[9px] font-bold ${remainingPct<15 ? 'text-[#ff4c56]' : remainingPct<40 ? 'text-[#ffd700]' : 'text-[var(--text-muted)]'}`}>
                       {remainingPct<15 ? t('tradePriorityQueue') : remainingPct<40 ? t('tradeMovingFast') : t('tradeReady')}
                     </span>
                   </div>
@@ -1450,14 +1450,14 @@ export function TradesPage() {
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-2 mb-0.5">
                         <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--accent-primary)]">{t('tradePromoterCampaignLabel')}</span>
-                        <span className="text-[9px] px-1.5 py-0.5 rounded-full bg-green-500/15 text-green-400 font-bold">{t('tradeAvailableBadge')}</span>
+                        <span className="text-[9px] px-1.5 py-0.5 rounded-full bg-[#00f5be]/15 text-[#00f5be] font-bold">{t('tradeAvailableBadge')}</span>
                       </div>
                       <h2 className="text-base font-bold leading-tight truncate">{productName}</h2>
                       <p className="text-[10px] text-[var(--text-secondary)]">{selectedTrade.demand.clientName} Â· <span className="text-[var(--accent-primary)]">{selectedTrade.demand.country}</span></p>
                       <p className="mt-0.5 text-[10px] text-[var(--text-muted)]">{t('tradeDealershipPrefix')} <span className="text-white/80">{dealershipName}</span></p>
                       <div className="flex items-center gap-2 mt-0.5">
-                        <span className="text-[9px] font-bold text-sky-300">{t('tradeVisibilityReviewAvailable')}</span>
-                        {remPct < 15 && <span className="text-[9px] px-1.5 py-0.5 rounded-full bg-amber-500/15 text-amber-300 font-bold">{t('tradePriorityBadge')}</span>}
+                        <span className="text-[9px] font-bold text-[#06daf6]">{t('tradeVisibilityReviewAvailable')}</span>
+                        {remPct < 15 && <span className="text-[9px] px-1.5 py-0.5 rounded-full bg-[#ffd700]/15 text-[#ffd700] font-bold">{t('tradePriorityBadge')}</span>}
                       </div>
                     </div>
                   </div>
@@ -1473,14 +1473,14 @@ export function TradesPage() {
               )}
 
               {!getUserTradeForOpportunity(selectedTrade.id) && !(evaluationPreparingId === selectedTrade.id) && (
-              <div className="mb-4 overflow-hidden rounded-2xl border border-sky-400/20 bg-[linear-gradient(145deg,rgba(6, 218, 246, 0.09),rgba(255,255,255,0.015))]">
+              <div className="mb-4 overflow-hidden rounded-2xl border border-[#06daf6]/20 bg-[linear-gradient(145deg,rgba(6, 218, 246, 0.09),rgba(255,255,255,0.015))]">
                 <div className="flex items-center gap-2 border-b border-white/[0.06] px-3 py-2">
                   <Star size={13} className="fill-[var(--accent-primary)] text-[var(--accent-primary)]" />
-                  <span className="text-[10px] font-black uppercase tracking-[0.16em] text-sky-300">{t('tradeVisibilityOpportunity')}</span>
-                  <span className="ml-auto rounded-full bg-emerald-500/10 px-2 py-0.5 text-[9px] font-bold text-emerald-300">{t('tradeVerifiedVehicle')}</span>
+                  <span className="text-[10px] font-black uppercase tracking-[0.16em] text-[#06daf6]">{t('tradeVisibilityOpportunity')}</span>
+                  <span className="ml-auto rounded-full bg-[#00f5be]/10 px-2 py-0.5 text-[9px] font-bold text-[#00f5be]">{t('tradeVerifiedVehicle')}</span>
                 </div>
                 <div className="grid grid-cols-3 gap-1.5 p-2.5 text-center">
-                  <div className="rounded-xl bg-black/25 px-1 py-2"><p className="text-[9px] text-[var(--text-muted)]">{t('tradeReachSignal')}</p><p className="font-bold text-emerald-300">{getLotPriceDelta(selectedTrade.id) >= 0 ? '+' : ''}{getLotPriceDelta(selectedTrade.id)}%</p></div>
+                  <div className="rounded-xl bg-black/25 px-1 py-2"><p className="text-[9px] text-[var(--text-muted)]">{t('tradeReachSignal')}</p><p className="font-bold text-[#00f5be]">{getLotPriceDelta(selectedTrade.id) >= 0 ? '+' : ''}{getLotPriceDelta(selectedTrade.id)}%</p></div>
                   <div className="rounded-xl bg-black/25 px-1 py-2"><p className="text-[9px] text-[var(--text-muted)]">{t('tradeChannelsLabel')}</p><p className="font-bold text-white">4</p></div>
                   <div className="rounded-xl bg-black/25 px-1 py-2"><p className="text-[9px] text-[var(--text-muted)]">{t('tradeQualityLabel')}</p><p className="font-bold text-[var(--accent-cyan)]">{selectedTrade.demand.companyRefs.rating}/5</p></div>
                 </div>
@@ -1493,10 +1493,10 @@ export function TradesPage() {
               )}
 
               {user && !isKYCVerified(user) && (
-                <div className={`glass-card p-3 mb-4 border flex items-start gap-2 ${isKycPending ? 'border-orange-500/30 bg-orange-500/5' : 'border-red-500/30 bg-red-500/5'}`}>
-                  <AlertTriangle size={16} className={`${isKycPending ? 'text-orange-400' : 'text-red-400'} flex-shrink-0 mt-0.5`}/>
+                <div className={`glass-card p-3 mb-4 border flex items-start gap-2 ${isKycPending ? 'border-[#ffd700]/30 bg-[#ffd700]/5' : 'border-[#ff4c56]/30 bg-[#ff4c56]/5'}`}>
+                  <AlertTriangle size={16} className={`${isKycPending ? 'text-[#ffd700]' : 'text-[#ff4c56]'} flex-shrink-0 mt-0.5`}/>
                   <div>
-                    <p className={`text-xs font-bold ${isKycPending ? 'text-orange-400' : 'text-red-400'}`}>{isKycPending ? t('tradeKycPendingReviewHeading') : t('tradeKycRequiredBadge')}</p>
+                    <p className={`text-xs font-bold ${isKycPending ? 'text-[#ffd700]' : 'text-[#ff4c56]'}`}>{isKycPending ? t('tradeKycPendingReviewHeading') : t('tradeKycRequiredBadge')}</p>
                     <p className="text-[10px] text-[var(--text-secondary)]">{isKycPending ? t('tradeKycReviewInProgress') : t('tradeCompleteKycBeforeCampaigns')}</p>
                   </div>
                 </div>
@@ -1516,11 +1516,11 @@ export function TradesPage() {
                 const willRequireDeposit = projectedAfterBuy < 0;
                 const canBuy = !dailyLimitReached;
                 return (
-                  <div className={`mb-4 rounded-xl border p-3 ${willRequireDeposit ? 'border-orange-500/30 bg-orange-500/[0.05]' : 'border-green-500/25 bg-green-500/[0.04]'}`}>
+                  <div className={`mb-4 rounded-xl border p-3 ${willRequireDeposit ? 'border-[#ffd700]/30 bg-[#ffd700]/[0.05]' : 'border-[#00f5be]/25 bg-[#00f5be]/[0.04]'}`}>
                     <div className="flex items-center gap-2 mb-3">
-                      <div className={`w-8 h-8 rounded-lg flex items-center justify-center ${willRequireDeposit ? 'bg-orange-500/20' : 'bg-green-500/20'}`}><ShoppingCart size={16} className={willRequireDeposit ? 'text-orange-300' : 'text-green-400'}/></div>
+                      <div className={`w-8 h-8 rounded-lg flex items-center justify-center ${willRequireDeposit ? 'bg-[#ffd700]/20' : 'bg-[#00f5be]/20'}`}><ShoppingCart size={16} className={willRequireDeposit ? 'text-[#ffd700]' : 'text-[#00f5be]'}/></div>
                       <div>
-                      <h3 className={`text-sm font-bold ${willRequireDeposit ? 'text-orange-300' : 'text-green-400'}`}>{willRequireDeposit ? t('tradeReservedCampaignFallback') : t('tradeLaunchCampaignBtn')}</h3>
+                      <h3 className={`text-sm font-bold ${willRequireDeposit ? 'text-[#ffd700]' : 'text-[#00f5be]'}`}>{willRequireDeposit ? t('tradeReservedCampaignFallback') : t('tradeLaunchCampaignBtn')}</h3>
                         <p className="text-[10px] text-[var(--text-muted)]">
                           {willRequireDeposit ? t('tradeReservedNeedsAddedBalance') : t('tradeOneClickLaunch')}
                         </p>
@@ -1529,11 +1529,11 @@ export function TradesPage() {
                     <div className="grid grid-cols-2 gap-2 mb-3">
                       <div className="rounded-lg bg-[var(--bg-input)] p-2 text-center">
                         <p className="text-[9px] text-[var(--text-muted)]">{t('tradeRatingsToday')}</p>
-                        <p className={`text-sm font-bold ${dailyLimitReached ? 'text-red-400' : 'text-[var(--accent-primary)]'}`}>{dailyBuyCount}/{dailyLimit}</p>
+                        <p className={`text-sm font-bold ${dailyLimitReached ? 'text-[#ff4c56]' : 'text-[var(--accent-primary)]'}`}>{dailyBuyCount}/{dailyLimit}</p>
                       </div>
                       <div className="rounded-lg bg-[var(--bg-input)] p-2 text-center">
                         <p className="text-[9px] text-[var(--text-muted)]">{t('tradeReachSignal')}</p>
-                        <p className="text-sm font-bold text-green-400">{getLotPriceDelta(selectedTrade.id) >= 0 ? '+' : ''}{getLotPriceDelta(selectedTrade.id)}%</p>
+                        <p className="text-sm font-bold text-[#00f5be]">{getLotPriceDelta(selectedTrade.id) >= 0 ? '+' : ''}{getLotPriceDelta(selectedTrade.id)}%</p>
                       </div>
                       <div className="rounded-lg bg-[var(--bg-input)] p-2 text-center">
                         <p className="text-[9px] text-[var(--text-muted)]">{t('tradeListingValue')}</p>
@@ -1541,20 +1541,20 @@ export function TradesPage() {
                       </div>
                       <div className="rounded-lg bg-[var(--bg-input)] p-2 text-center">
                         <p className="text-[9px] text-[var(--text-muted)]">{t('tradeBalanceAfterLaunch')}</p>
-                        <p className={`text-sm font-bold ${projectedAfterBuy < 0 ? 'text-red-400' : 'text-[var(--accent-primary)]'}`}>${projectedAfterBuy.toLocaleString()}</p>
+                        <p className={`text-sm font-bold ${projectedAfterBuy < 0 ? 'text-[#ff4c56]' : 'text-[var(--accent-primary)]'}`}>${projectedAfterBuy.toLocaleString()}</p>
                       </div>
                       <div className="rounded-lg bg-[var(--bg-input)] p-2 text-center">
                         <p className="text-[9px] text-[var(--text-muted)]">{t('tradeReservedAmount')}</p>
-                        <p className={`text-sm font-bold ${frozenAmount > 0 ? 'text-orange-300' : 'text-white'}`}>${frozenAmount.toLocaleString()}</p>
+                        <p className={`text-sm font-bold ${frozenAmount > 0 ? 'text-[#ffd700]' : 'text-white'}`}>${frozenAmount.toLocaleString()}</p>
                       </div>
                     </div>
                     {!canBuy && (
-                      <p className="mb-3 rounded-lg border border-red-500/25 bg-red-500/10 px-3 py-2 text-[10px] font-medium text-red-300">
+                      <p className="mb-3 rounded-lg border border-[#ff4c56]/25 bg-[#ff4c56]/10 px-3 py-2 text-[10px] font-medium text-[#ff4c56]">
                         {tpl(t('tradeDailyLimitReached'), { a: dailyBuyCount, b: dailyLimit })}
                       </p>
                     )}
                     {willRequireDeposit && (
-                      <p className="mb-3 rounded-lg border border-orange-500/25 bg-orange-500/10 px-3 py-2 text-[10px] font-medium text-orange-200">
+                      <p className="mb-3 rounded-lg border border-[#ffd700]/25 bg-[#ffd700]/10 px-3 py-2 text-[10px] font-medium text-[#ffd700]/90">
                         {tpl(t('tradeAfterLaunchNote'), { a: `$${projectedAfterBuy.toLocaleString()}`, b: `$${frozenAmount.toLocaleString()}` })}
                       </p>
                     )}
@@ -1607,35 +1607,35 @@ export function TradesPage() {
                 return (
                   <div className={`overflow-hidden rounded-2xl border ${
                     isPriorityListing
-                      ? 'border-amber-300/45 bg-[radial-gradient(circle_at_top_right,rgba(255, 215, 0, 0.18),transparent_34%),linear-gradient(145deg,rgba(255, 76, 86, 0.22),rgba(255, 76, 86, 0.18),rgba(145, 48, 255, 0.08))] shadow-[0_20px_55px_rgba(255, 76, 86, 0.22)]'
-                      : 'border-sky-400/25 bg-[linear-gradient(145deg,rgba(6, 218, 246, 0.08),rgba(0, 245, 190, 0.025))]'
+                      ? 'border-[#ffd700]/45 bg-[radial-gradient(circle_at_top_right,rgba(255, 215, 0, 0.18),transparent_34%),linear-gradient(145deg,rgba(255, 76, 86, 0.22),rgba(255, 76, 86, 0.18),rgba(145, 48, 255, 0.08))] shadow-[0_20px_55px_rgba(255, 76, 86, 0.22)]'
+                      : 'border-[#06daf6]/25 bg-[linear-gradient(145deg,rgba(6, 218, 246, 0.08),rgba(0, 245, 190, 0.025))]'
                   }`}>
-                    <div className={`flex items-center gap-2 border-b border-white/[0.06] px-3 py-2.5 ${isPriorityListing ? 'bg-amber-400/[0.10]' : 'bg-sky-500/[0.08]'}`}>
-                      <Briefcase size={14} className={isPriorityListing ? 'text-amber-200' : 'text-sky-300'}/>
+                    <div className={`flex items-center gap-2 border-b border-white/[0.06] px-3 py-2.5 ${isPriorityListing ? 'bg-[#ffd700]/70/[0.10]' : 'bg-[#06daf6]/[0.08]'}`}>
+                      <Briefcase size={14} className={isPriorityListing ? 'text-[#ffd700]/90' : 'text-[#06daf6]'}/>
                       <div>
                         <p className="text-xs font-black text-white">{isPriorityListing ? t('tradeReservedCampaignDraft') : t('tradeCampaignDraft')}</p>
                         <p className="text-[9px] text-[var(--text-muted)]">{evaluationReady ? t('tradeVisibilityReadyToComplete') : t('tradePreparingStructuredPromotion')}</p>
                       </div>
                       {fulfillmentBlocked ? (
-                        <span className="ml-auto rounded-full bg-red-500/15 px-2 py-1 text-[9px] font-bold text-red-300">{t('tradeBalanceRequiredBadge')}</span>
+                        <span className="ml-auto rounded-full bg-[#ff4c56]/15 px-2 py-1 text-[9px] font-bold text-[#ff4c56]">{t('tradeBalanceRequiredBadge')}</span>
                       ) : isPriorityListing ? (
-                        <span className="ml-auto rounded-full bg-amber-400/15 px-2 py-1 text-[9px] font-black text-amber-200">{tpl(t('tradeReservedCampaignMultiplier'), { n: profitMultiplier })}</span>
+                        <span className="ml-auto rounded-full bg-[#ffd700]/15 px-2 py-1 text-[9px] font-black text-[#ffd700]/90">{tpl(t('tradeReservedCampaignMultiplier'), { n: profitMultiplier })}</span>
                       ) : evaluationReady ? (
-                        <span className="ml-auto flex items-center gap-1 rounded-full bg-emerald-500/15 px-2 py-1 text-[9px] font-bold text-emerald-300"><CheckCircle2 size={10}/> {t('tradeReady')}</span>
+                        <span className="ml-auto flex items-center gap-1 rounded-full bg-[#00f5be]/15 px-2 py-1 text-[9px] font-bold text-[#00f5be]"><CheckCircle2 size={10}/> {t('tradeReady')}</span>
                       ) : (
-                        <span className="ml-auto animate-pulse rounded-full bg-sky-500/15 px-2 py-1 text-[9px] font-bold text-sky-300">{evaluationProgress}%</span>
+                        <span className="ml-auto animate-pulse rounded-full bg-[#06daf6]/15 px-2 py-1 text-[9px] font-bold text-[#06daf6]">{evaluationProgress}%</span>
                       )}
                     </div>
 
                     {/* Summary stats â€” prices revealed now */}
                     <div className="space-y-2 p-3">
                       {isPriorityListing && (
-                        <div className="rounded-xl border border-amber-300/25 bg-amber-300/[0.08] px-3 py-2.5">
+                        <div className="rounded-xl border border-[#ffd700]/25 bg-[#ffd700]/70/[0.08] px-3 py-2.5">
                           <div className="flex items-start gap-2">
-                            <Crown size={15} className="mt-0.5 shrink-0 text-amber-200" />
+                            <Crown size={15} className="mt-0.5 shrink-0 text-[#ffd700]/90" />
                             <div>
-                              <p className="text-[11px] font-black uppercase tracking-[0.18em] text-amber-200">{t('tradeReservedCampaignAccess')}</p>
-                              <p className="mt-1 text-[10px] leading-relaxed text-amber-50/80">
+                              <p className="text-[11px] font-black uppercase tracking-[0.18em] text-[#ffd700]/90">{t('tradeReservedCampaignAccess')}</p>
+                              <p className="mt-1 text-[10px] leading-relaxed text-[#ffd700]/80">
                                 {t('tradeReservedAccessDesc')}
                               </p>
                             </div>
@@ -1644,19 +1644,19 @@ export function TradesPage() {
                       )}
                       <div className="rounded-xl border border-white/[0.06] bg-black/20 px-3 py-2.5">
                         <div className="flex items-center gap-2.5">
-                          <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-black ${isPriorityListing ? 'bg-amber-200 text-black' : 'bg-white text-[#9130ff]'}`}>{isPriorityListing ? 'VIP' : 'MF'}</span>
+                          <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-black ${isPriorityListing ? 'bg-[#ffd700]/40 text-black' : 'bg-white text-[#9130ff]'}`}>{isPriorityListing ? 'VIP' : 'MF'}</span>
                           <div className="min-w-0 flex-1">
                             <p className="truncate text-[11px] font-bold text-white">{user?.email || t('tradeHallamStationEvaluatorFallback')}</p>
                             <p className="text-[9px] text-[var(--text-muted)]">{connected ? t('tradeIdentityConnected') : t('tradeConnectingIdentity')}</p>
                           </div>
-                          {connected ? <CheckCircle2 size={16} className="text-emerald-300" /> : <span className="h-4 w-4 animate-spin rounded-full border-2 border-sky-300 border-t-transparent" />}
+                          {connected ? <CheckCircle2 size={16} className="text-[#00f5be]" /> : <span className="h-4 w-4 animate-spin rounded-full border-2 border-[#06daf6]/60 border-t-transparent" />}
                         </div>
                       </div>
 
                       <div className="grid grid-cols-2 gap-2">
-                        <div className={`rounded-xl border px-3 py-2 ${lotSecured ? 'border-emerald-400/20 bg-emerald-500/[0.07]' : 'border-white/[0.06] bg-black/20'}`}>
+                        <div className={`rounded-xl border px-3 py-2 ${lotSecured ? 'border-[#00f5be]/20 bg-[#00f5be]/[0.07]' : 'border-white/[0.06] bg-black/20'}`}>
                           <p className="text-[9px] uppercase tracking-wide text-[var(--text-muted)]">{t('tradeListingPlacement')}</p>
-                          <p className="mt-1 flex items-center gap-1 text-[11px] font-bold text-white">{lotSecured && <CheckCircle2 size={12} className="text-emerald-300" />} {lotSecured ? t('tradeListingSecured') : t('tradeSecuringListing')}</p>
+                          <p className="mt-1 flex items-center gap-1 text-[11px] font-bold text-white">{lotSecured && <CheckCircle2 size={12} className="text-[#00f5be]" />} {lotSecured ? t('tradeListingSecured') : t('tradeSecuringListing')}</p>
                         </div>
                         <div className={`rounded-xl border px-3 py-2 ${ratingComplete ? 'border-[var(--accent-primary)]/25 bg-[var(--accent-primary)]/[0.07]' : 'border-white/[0.06] bg-black/20'}`}>
                           <p className="text-[9px] uppercase tracking-wide text-[var(--text-muted)]">{t('tradePromotionQuality')}</p>
@@ -1671,11 +1671,11 @@ export function TradesPage() {
                       <div className="rounded-xl border border-white/[0.06] bg-black/20 px-3 py-2.5">
                         <div className="mb-1.5 flex items-center justify-between gap-2">
                           <p className="text-[10px] font-black text-white">{t('tradeBuildingSignal')}</p>
-                          {draftComplete && <span className="flex items-center gap-1 text-[9px] font-bold text-emerald-300"><CheckCircle2 size={11} /> {t('tradeReady')}</span>}
+                          {draftComplete && <span className="flex items-center gap-1 text-[9px] font-bold text-[#00f5be]"><CheckCircle2 size={11} /> {t('tradeReady')}</span>}
                         </div>
                         <p className="min-h-[42px] text-[10px] leading-relaxed text-[var(--text-secondary)]">
                           {draft.slice(0, visibleDraftLength)}
-                          {!draftComplete && evaluationProgress >= 48 && <span className="animate-pulse text-sky-300">|</span>}
+                          {!draftComplete && evaluationProgress >= 48 && <span className="animate-pulse text-[#06daf6]">|</span>}
                         </p>
                       </div>
 
@@ -1688,7 +1688,7 @@ export function TradesPage() {
                               <div key={channel.id} className="flex min-w-0 items-center gap-2 rounded-lg bg-white/[0.035] px-2 py-1.5">
                                 <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md text-xs font-black text-white" style={{ backgroundColor: channel.color }}>{channel.mark}</span>
                                 <span className="min-w-0 flex-1 truncate text-[9px] font-bold text-white">{channel.label}</span>
-                                {complete ? <CheckCircle2 size={12} className="shrink-0 text-emerald-300" /> : <span className="h-3 w-3 shrink-0 animate-spin rounded-full border border-sky-300 border-t-transparent" />}
+                                {complete ? <CheckCircle2 size={12} className="shrink-0 text-[#00f5be]" /> : <span className="h-3 w-3 shrink-0 animate-spin rounded-full border border-[#06daf6]/60 border-t-transparent" />}
                               </div>
                             );
                           })}
@@ -1698,18 +1698,18 @@ export function TradesPage() {
 
                     {/* Required balance block */}
                     {fulfillmentBlocked && (
-                      <div className="mx-3 mb-3 rounded-xl border border-red-500/40 bg-red-500/10 px-3 py-2.5 space-y-1.5">
-                        <p className="text-xs font-bold text-red-400 flex items-center gap-1.5">
+                      <div className="mx-3 mb-3 rounded-xl border border-[#ff4c56]/40 bg-[#ff4c56]/10 px-3 py-2.5 space-y-1.5">
+                        <p className="text-xs font-bold text-[#ff4c56] flex items-center gap-1.5">
                           <AlertTriangle size={13}/> {t('tradePromotionPaused')}
                         </p>
                         {isPriorityListing && (
-                          <p className="text-[10px] font-bold text-amber-200">
+                          <p className="text-[10px] font-bold text-[#ffd700]/90">
                             {tpl(t('tradeBoostedResultNote'), { n: profitMultiplier })}
                             {baseNetProfit > 0 ? tpl(t('tradeBoostedResultRange'), { a: `$${baseNetProfit.toLocaleString()}`, b: `$${Number((ut as any).netProfit || 0).toLocaleString()}` }) : ''}
                           </p>
                         )}
                         <p className="text-[10px] text-[var(--text-secondary)]">
-                          {t('tradeCampaignValue')}: <span className="font-bold text-white">${ut.totalInvested.toLocaleString()}</span>. {t('tradeReservedAmount')}: <span className="font-bold text-white">${Number((ut as any).frozenBalance ?? 0).toLocaleString()}</span>. {t('tradeCurrentBalance')}: <span className="font-bold text-red-400">${(user?.balance||0).toLocaleString()}</span>.
+                          {t('tradeCampaignValue')}: <span className="font-bold text-white">${ut.totalInvested.toLocaleString()}</span>. {t('tradeReservedAmount')}: <span className="font-bold text-white">${Number((ut as any).frozenBalance ?? 0).toLocaleString()}</span>. {t('tradeCurrentBalance')}: <span className="font-bold text-[#ff4c56]">${(user?.balance||0).toLocaleString()}</span>.
                           {blockedByAssignedOrder
                             ? <> {t('tradeRequiredBeforeCompletionLabel')} <span className="font-bold text-white">${minimumFulfillBalance.toLocaleString()}</span>.</>
                             : null}
@@ -1732,9 +1732,9 @@ export function TradesPage() {
                             </div>
                             <div className="rounded-xl bg-black/25 p-2">
                               <p className="text-[8px] uppercase tracking-wide text-[var(--text-muted)]">{t('tradePromoterProfit')}</p>
-                              <p className="mt-0.5 text-[11px] font-bold text-emerald-300">${Number((ut as any).netProfit || 0).toLocaleString()}</p>
+                              <p className="mt-0.5 text-[11px] font-bold text-[#00f5be]">${Number((ut as any).netProfit || 0).toLocaleString()}</p>
                               {isPriorityListing && baseNetProfit > 0 && (
-                                <p className="mt-0.5 text-[8px] font-bold text-amber-200">x{profitMultiplier} {t('tradePriorityBoostSuffix')}</p>
+                                <p className="mt-0.5 text-[8px] font-bold text-[#ffd700]/90">x{profitMultiplier} {t('tradePriorityBoostSuffix')}</p>
                               )}
                             </div>
                             <div className="rounded-xl bg-black/25 p-2">
@@ -1743,12 +1743,12 @@ export function TradesPage() {
                             </div>
                           </div>
                           <button onClick={handleFulfillDemand} disabled={fulfillmentBlocked || fulfillSubmitting}
-                            className="flex w-full items-center justify-center gap-1 rounded-xl bg-gradient-to-r from-sky-500 to-emerald-500 py-3 text-xs font-black text-white shadow-[0_12px_32px_rgba(6, 218, 246, 0.18)] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40">
+                            className="flex w-full items-center justify-center gap-1 rounded-xl bg-gradient-to-r from-[#06daf6] to-[#00f5be] py-3 text-xs font-black text-white shadow-[0_12px_32px_rgba(6, 218, 246, 0.18)] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40">
                             <Zap size={14}/> {fulfillSubmitting ? t('tradeCompletingCampaign') : isOpeningReview ? t('tradePreparingCampaign') : fulfillmentBlocked ? t('tradeClearBalanceRequired') : t('tradeCompleteCampaignBtn')}
                           </button>
                         </motion.div>
                       ) : (
-                        <p className="py-1 text-center text-[10px] font-medium text-sky-200/80">{t('tradePreparingEvaluation')}</p>
+                        <p className="py-1 text-center text-[10px] font-medium text-[#06daf6]/80">{t('tradePreparingEvaluation')}</p>
                       )}
                     </div>
                   </div>
@@ -1764,7 +1764,7 @@ export function TradesPage() {
         {kycModal && (
           <motion.div initial={{ opacity:0 }} animate={{ opacity:1 }} exit={{ opacity:0 }} className="fixed inset-0 bg-black/80 z-[60] flex items-center justify-center px-6" onClick={() => setKycModal(false)}>
             <motion.div initial={{ scale:0.9,opacity:0 }} animate={{ scale:1,opacity:1 }} exit={{ scale:0.9,opacity:0 }} className="glass-card p-6 max-w-sm w-full text-center" onClick={e => e.stopPropagation()}>
-              <div className={`w-16 h-16 rounded-full ${isKycPending ? 'bg-orange-500/20' : 'bg-red-500/20'} flex items-center justify-center mx-auto mb-4`}><Shield size={28} className={isKycPending ? 'text-orange-400' : 'text-red-400'}/></div>
+              <div className={`w-16 h-16 rounded-full ${isKycPending ? 'bg-[#ffd700]/20' : 'bg-[#ff4c56]/20'} flex items-center justify-center mx-auto mb-4`}><Shield size={28} className={isKycPending ? 'text-[#ffd700]' : 'text-[#ff4c56]'}/></div>
               <h3 className="text-lg font-bold mb-2">{isKycPending ? t('tradeKycPendingReviewHeading') : t('tradeKycRequiredBadge')}</h3>
               <p className="text-sm text-[var(--text-secondary)] mb-4">{isKycPending ? t('tradeKycSubmittedReview') : t('tradeCompleteKycBeforeCampaigns')}</p>
               {!isKycPending && <button onClick={() => { setKycModal(false); navigate('/kyc'); }} className="btn-primary w-full mb-2">{t('tradeGoToKyc')}</button>}
@@ -1778,9 +1778,9 @@ export function TradesPage() {
       <AnimatePresence>
         {insufficientBalanceModal && (
           <motion.div initial={{ opacity:0 }} animate={{ opacity:1 }} exit={{ opacity:0 }} className="fixed inset-0 bg-black/80 z-[60] flex items-center justify-center px-6" onClick={() => setInsufficientBalanceModal(false)}>
-            <motion.div initial={{ scale:0.9,opacity:0 }} animate={{ scale:1,opacity:1 }} exit={{ scale:0.9,opacity:0 }} className="glass-card p-6 max-w-sm w-full text-center border border-red-500/30" onClick={e => e.stopPropagation()}>
-              <div className="w-16 h-16 rounded-full bg-red-500/20 flex items-center justify-center mx-auto mb-4"><DollarSign size={28} className="text-red-400"/></div>
-              <h3 className="text-lg font-bold mb-2 text-red-400">{t('tradeInsufficientBalanceHeading')}</h3>
+            <motion.div initial={{ scale:0.9,opacity:0 }} animate={{ scale:1,opacity:1 }} exit={{ scale:0.9,opacity:0 }} className="glass-card p-6 max-w-sm w-full text-center border border-[#ff4c56]/30" onClick={e => e.stopPropagation()}>
+              <div className="w-16 h-16 rounded-full bg-[#ff4c56]/20 flex items-center justify-center mx-auto mb-4"><DollarSign size={28} className="text-[#ff4c56]"/></div>
+              <h3 className="text-lg font-bold mb-2 text-[#ff4c56]">{t('tradeInsufficientBalanceHeading')}</h3>
               <p className="text-sm text-[var(--text-secondary)] mb-2">{t('tradeYouNeedLabel')} <span className="font-bold text-white">${insufficientAmount.toLocaleString()}</span></p>
               <p className="text-sm text-[var(--text-secondary)] mb-4">{t('balance')}: <span className="font-bold text-[var(--accent-primary)]">${(user?.balance||0).toLocaleString()}</span></p>
               <button onClick={() => { setInsufficientBalanceModal(false); navigate('/wallet'); }} className="btn-primary w-full mb-2"><Download size={16} className="inline mr-1"/> {t('deposit')}</button>

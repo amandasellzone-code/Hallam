@@ -167,12 +167,12 @@ export default function TeamPage() {
 
       <div className="grid grid-cols-2 gap-3">
         <div className="glass-card p-4">
-          <Users size={18} className="mb-2 text-blue-400" />
+          <Users size={18} className="mb-2 text-[#0066ff]" />
           <p className="text-2xl font-bold">{members.length}</p>
           <p className="text-[10px] text-[var(--text-secondary)]">{t('teamMembersLabel')}</p>
         </div>
         <div className="glass-card p-4">
-          <Shield size={18} className="mb-2 text-green-400" />
+          <Shield size={18} className="mb-2 text-[#00f5be]" />
           <p className="text-2xl font-bold">{approvedCount}</p>
           <p className="text-[10px] text-[var(--text-secondary)]">{t('teamKycApproved')}</p>
         </div>
@@ -188,11 +188,11 @@ export default function TeamPage() {
         <p className="text-[10px] text-[var(--text-secondary)]">{t('teamBalanceLabel')}</p>
       </div>
       <div className="glass-card p-4">
-        <p className="text-2xl font-bold text-green-300">${formatMoney(teamTotalProfit)}</p>
+        <p className="text-2xl font-bold text-[#00f5be]">${formatMoney(teamTotalProfit)}</p>
         <p className="text-[10px] text-[var(--text-secondary)]">{t('teamTotalProfitLabel')}</p>
       </div>
 
-      {error && <div className="rounded-xl border border-red-500/20 bg-red-500/10 px-4 py-3 text-xs text-red-300">{error}</div>}
+      {error && <div className="rounded-xl border border-[#ff4c56]/20 bg-[#ff4c56]/10 px-4 py-3 text-xs text-[#ff4c56]">{error}</div>}
 
       {loading ? (
         <div className="glass-card p-8 text-center text-xs text-[var(--text-secondary)]">{t('teamLoadingYourTeam')}</div>
@@ -208,15 +208,15 @@ export default function TeamPage() {
             <div key={member.id} className="glass-card p-4 flex items-center justify-between gap-3">
               <div className="min-w-0">
                 <p className="text-sm font-semibold truncate">{member.username}</p>
-                <p className={`text-xs truncate ${getEffectiveBalance(member) < 0 ? 'text-red-300' : 'text-green-300'}`}>
+                <p className={`text-xs truncate ${getEffectiveBalance(member) < 0 ? 'text-[#ff4c56]' : 'text-[#00f5be]'}`}>
                   ${formatMoney(getEffectiveBalance(member))}
                 </p>
                 {getFrozenBalance(member) > 0 && (
-                  <p className="mt-0.5 text-[10px] text-orange-300 truncate">
+                  <p className="mt-0.5 text-[10px] text-[#ffd700] truncate">
                     {tpl(t('teamFrozenPrefix'), { value: formatMoney(getFrozenBalance(member)) })}
                   </p>
                 )}
-                <p className="mt-0.5 text-[10px] text-green-300 truncate">
+                <p className="mt-0.5 text-[10px] text-[#00f5be] truncate">
                   {tpl(t('teamProfitPrefix'), { value: formatMoney(Number(member.totalProfit) || 0) })}
                 </p>
                 <p className="mt-1 text-[10px] text-[var(--text-muted)]">{tpl(t('teamJoinedPrefix'), { date: new Date(member.joinedAt).toLocaleDateString() })}</p>
@@ -226,7 +226,7 @@ export default function TeamPage() {
                 <p className="mt-1 text-[10px] font-semibold text-[var(--text-secondary)]">
                   {Number(member.operations) || 0} {t('teamOperationsSuffix')}
                 </p>
-                <span className={`mt-1 inline-flex rounded-full px-2 py-0.5 text-[10px] font-semibold ${member.kycStatus === 'approved' ? 'bg-green-500/15 text-green-400' : 'bg-orange-500/15 text-orange-400'}`}>
+                <span className={`mt-1 inline-flex rounded-full px-2 py-0.5 text-[10px] font-semibold ${member.kycStatus === 'approved' ? 'bg-[#00f5be]/15 text-[#00f5be]' : 'bg-[#ffd700]/15 text-[#ffd700]'}`}>
                   {t(member.kycStatus)}
                 </span>
               </div>

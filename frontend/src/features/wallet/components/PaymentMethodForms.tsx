@@ -63,7 +63,7 @@ export function PaymentMethodEditForm({ method, onSave, onCancel, onDelete }: { 
       <div className="flex gap-2">
         <button onClick={() => onSave(form)} className="flex-1 py-2 rounded-xl bg-[var(--accent-primary)] text-black text-xs font-bold hover:opacity-90">{t('pmSaveChanges')}</button>
         <button onClick={onCancel} className="px-4 py-2 rounded-xl bg-white/5 text-xs font-medium hover:bg-white/10">{t('pmCancel')}</button>
-        <button onClick={() => { if (confirm(t('pmDeleteConfirm'))) onDelete(method.id); }} className="px-4 py-2 rounded-xl bg-red-500/10 text-red-400 text-xs hover:bg-red-500/20">{t('pmDelete')}</button>
+        <button onClick={() => { if (confirm(t('pmDeleteConfirm'))) onDelete(method.id); }} className="px-4 py-2 rounded-xl bg-[#ff4c56]/10 text-[#ff4c56] text-xs hover:bg-[#ff4c56]/20">{t('pmDelete')}</button>
       </div>
     </div>
   );
@@ -109,7 +109,7 @@ export function CryptoConfigForm({ onSave, onCancel, savedMethods, setSavedMetho
         <h3 className="font-bold mb-1 flex items-center gap-2"><PaymentMethodIcon type="crypto" /> {t('pmAddCrypto')}</h3>
         <p className="text-xs text-[var(--text-muted)] mb-4">{t('pmSelectCoinNetworkDesc')}</p>
 
-        {error && <div className="p-3 rounded-lg bg-red-500/10 border border-red-500/20 text-red-400 text-xs mb-4 flex items-center gap-2"><AlertTriangle size={14} /> {error}</div>}
+        {error && <div className="p-3 rounded-lg bg-[#ff4c56]/10 border border-[#ff4c56]/20 text-[#ff4c56] text-xs mb-4 flex items-center gap-2"><AlertTriangle size={14} /> {error}</div>}
 
         <div className="space-y-4">
           <div>
@@ -134,7 +134,7 @@ export function CryptoConfigForm({ onSave, onCancel, savedMethods, setSavedMetho
           {network && (
             <div>
               <label className="text-xs text-[var(--text-secondary)] mb-1 block">{t('pmWalletAddressRequired')}</label>
-              <input value={address} onChange={e => { setAddress(e.target.value); setError(''); }} placeholder={networks.find(n => n.id === network)?.example} className={`w-full text-sm ${error && !error.includes('select') ? 'border-red-500' : ''}`} />
+              <input value={address} onChange={e => { setAddress(e.target.value); setError(''); }} placeholder={networks.find(n => n.id === network)?.example} className={`w-full text-sm ${error && !error.includes('select') ? 'border-[#ff4c56]' : ''}`} />
             </div>
           )}
 
@@ -198,7 +198,7 @@ export function MobileConfigForm({ onSave, onCancel, savedMethods, setSavedMetho
         <h3 className="font-bold mb-1 flex items-center gap-2"><PaymentMethodIcon type="mobile" /> {t('pmAddMobileTransfer')}</h3>
         <p className="text-xs text-[var(--text-muted)] mb-4">{country ? tpl(t('pmAvailableOperatorsFor'), { country }) : t('pmSelectYourOperator')}</p>
 
-        {error && <div className="p-3 rounded-lg bg-red-500/10 border border-red-500/20 text-red-400 text-xs mb-4 flex items-center gap-2"><AlertTriangle size={14} /> {error}</div>}
+        {error && <div className="p-3 rounded-lg bg-[#ff4c56]/10 border border-[#ff4c56]/20 text-[#ff4c56] text-xs mb-4 flex items-center gap-2"><AlertTriangle size={14} /> {error}</div>}
 
         <div className="space-y-4">
           <div>
@@ -208,7 +208,7 @@ export function MobileConfigForm({ onSave, onCancel, savedMethods, setSavedMetho
               {operators.length === 0 && <option value="" disabled>{t('pmNoOperatorsForCountry')}</option>}
               {operators.map(op => <option key={op.id} value={op.name}>{op.name}</option>)}
             </select>
-            {operators.length === 0 && country && <p className="text-[10px] text-red-400 mt-1">{tpl(t('pmNoOperatorsAvailable'), { country })}</p>}
+            {operators.length === 0 && country && <p className="text-[10px] text-[#ff4c56] mt-1">{tpl(t('pmNoOperatorsAvailable'), { country })}</p>}
           </div>
           <div>
             <label className="text-xs text-[var(--text-secondary)] mb-1 block">{t('pmPhoneNumberRequired')}</label>
@@ -271,15 +271,15 @@ export function BankConfigForm({ onSave, onCancel, savedMethods, setSavedMethods
 
   return (
     <div className="fixed inset-0 bg-black/85 z-50 flex items-center justify-center p-4">
-      <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} className="glass-card w-full max-w-2xl max-h-[92vh] overflow-y-auto border border-purple-400/20">
-        <div className="relative overflow-hidden rounded-t-2xl border-b border-white/[0.08] bg-gradient-to-br from-purple-500/20 via-[#262124] to-cyan-500/10 p-5">
-          <div className="absolute -right-8 -top-10 h-32 w-32 rounded-full bg-purple-500/20 blur-3xl" />
+      <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} className="glass-card w-full max-w-2xl max-h-[92vh] overflow-y-auto border border-[#9130ff]/20">
+        <div className="relative overflow-hidden rounded-t-2xl border-b border-white/[0.08] bg-gradient-to-br from-[#9130ff]/20 via-[#262124] to-[#06daf6]/10 p-5">
+          <div className="absolute -right-8 -top-10 h-32 w-32 rounded-full bg-[#9130ff]/20 blur-3xl" />
           <div className="relative flex items-start gap-4">
             <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-white/10 bg-white/[0.08]">
-              <Building2 size={24} className="text-purple-200" />
+              <Building2 size={24} className="text-[#9130ff]/90" />
             </div>
             <div>
-              <p className="text-[10px] font-bold uppercase tracking-[0.26em] text-purple-200">{t('pmSecureBankPortalLabel')}</p>
+              <p className="text-[10px] font-bold uppercase tracking-[0.26em] text-[#9130ff]/90">{t('pmSecureBankPortalLabel')}</p>
               <h3 className="mt-1 text-xl font-black text-white">{t('pmAddBankTransfer')}</h3>
               <p className="mt-2 max-w-xl text-xs leading-relaxed text-[var(--text-secondary)]">
                 {t('pmBankFormDesc')}
@@ -289,21 +289,21 @@ export function BankConfigForm({ onSave, onCancel, savedMethods, setSavedMethods
         </div>
 
         <div className="p-5">
-          {error && <div className="p-3 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 text-xs mb-4 flex items-center gap-2"><AlertTriangle size={14} /> {error}</div>}
+          {error && <div className="p-3 rounded-xl bg-[#ff4c56]/10 border border-[#ff4c56]/20 text-[#ff4c56] text-xs mb-4 flex items-center gap-2"><AlertTriangle size={14} /> {error}</div>}
 
           <div className="mb-4 grid gap-3 sm:grid-cols-3">
             <div className="rounded-2xl border border-white/[0.08] bg-white/[0.04] p-3">
-              <Landmark size={16} className="mb-2 text-purple-200" />
+              <Landmark size={16} className="mb-2 text-[#9130ff]/90" />
               <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[var(--text-muted)]">{t('pmBankNetworkLabel')}</p>
               <p className="mt-1 text-xs text-white">{country ? tpl(t('pmBankNetworkValueWithCountry'), { country }) : t('pmBankNetworkValueGlobal')}</p>
             </div>
             <div className="rounded-2xl border border-white/[0.08] bg-white/[0.04] p-3">
-              <ShieldCheck size={16} className="mb-2 text-green-300" />
+              <ShieldCheck size={16} className="mb-2 text-[#00f5be]" />
               <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[var(--text-muted)]">{t('pmIdentityMatchLabel')}</p>
               <p className="mt-1 text-xs text-white">{t('pmIdentityMatchValue')}</p>
             </div>
             <div className="rounded-2xl border border-white/[0.08] bg-white/[0.04] p-3">
-              <Building2 size={16} className="mb-2 text-cyan-200" />
+              <Building2 size={16} className="mb-2 text-[#06daf6]/90" />
               <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[var(--text-muted)]">{t('pmReviewLabel')}</p>
               <p className="mt-1 text-xs text-white">{t('pmReviewValue')}</p>
             </div>
@@ -317,7 +317,7 @@ export function BankConfigForm({ onSave, onCancel, savedMethods, setSavedMethods
                 {banks.length === 0 && <option value="" disabled>{t('pmNoBanksForCountry')}</option>}
                 {banks.map(b => <option key={b.id} value={b.name}>{b.name}</option>)}
               </select>
-              {banks.length === 0 && country && <p className="text-[10px] text-red-400 mt-1">{tpl(t('pmNoBanksAvailableFor'), { country })}</p>}
+              {banks.length === 0 && country && <p className="text-[10px] text-[#ff4c56] mt-1">{tpl(t('pmNoBanksAvailableFor'), { country })}</p>}
             </div>
             <div>
               <label className="text-[11px] font-bold uppercase tracking-[0.16em] text-[var(--text-secondary)] mb-2 block">{t('pmAccountHolderNameReq')}</label>
@@ -338,7 +338,7 @@ export function BankConfigForm({ onSave, onCancel, savedMethods, setSavedMethods
 
           <div className="flex gap-3 mt-6">
             <button onClick={onCancel} className="flex-1 py-3 rounded-xl bg-white/5 text-white font-medium hover:bg-white/10 transition-colors text-sm">{t('pmCancel')}</button>
-            <button onClick={validateAndSave} className="flex-1 py-3 rounded-xl bg-gradient-to-r from-purple-500 to-cyan-400 text-white font-bold hover:opacity-90 transition-opacity text-sm">{t('pmSaveBankPayout')}</button>
+            <button onClick={validateAndSave} className="flex-1 py-3 rounded-xl bg-gradient-to-r from-[#9130ff] to-[#06daf6] text-white font-bold hover:opacity-90 transition-opacity text-sm">{t('pmSaveBankPayout')}</button>
           </div>
         </div>
       </motion.div>

@@ -52,26 +52,26 @@ const normalizePaymentType = (type: string) => type === 'mobile_money' ? 'mobile
 
 
 const COIN_CATALOG = [
-  { coin: 'USDT', name: 'Tether', badge: '₮', color: 'bg-emerald-500' },
-  { coin: 'USDC', name: 'USD Coin', badge: '$', color: 'bg-blue-500' },
-  { coin: 'ETH', name: 'Ethereum', badge: '◇', color: 'bg-indigo-400' },
-  { coin: 'BNB', name: 'BNB', badge: '◆', color: 'bg-yellow-500' },
-  { coin: 'SOL', name: 'Solana', badge: 'S', color: 'bg-violet-600' },
-  { coin: 'BTC', name: 'Bitcoin', badge: '₿', color: 'bg-orange-500' },
-  { coin: 'TRX', name: 'TRON', badge: 'T', color: 'bg-red-500' },
-  { coin: 'XRP', name: 'XRP', badge: 'X', color: 'bg-slate-500' },
-  { coin: 'DOGE', name: 'Dogecoin', badge: 'Ð', color: 'bg-amber-500' },
-  { coin: 'LTC', name: 'Litecoin', badge: 'Ł', color: 'bg-gray-500' },
-  { coin: 'BCH', name: 'Bitcoin Cash', badge: 'B', color: 'bg-lime-600' },
-  { coin: 'ADA', name: 'Cardano', badge: 'A', color: 'bg-blue-700' },
-  { coin: 'AVAX', name: 'Avalanche', badge: 'A', color: 'bg-red-600' },
-  { coin: 'POL', name: 'Polygon', badge: 'P', color: 'bg-purple-600' },
-  { coin: 'DOT', name: 'Polkadot', badge: 'D', color: 'bg-pink-600' },
-  { coin: 'TON', name: 'Toncoin', badge: 'T', color: 'bg-sky-500' },
-  { coin: 'LINK', name: 'Chainlink', badge: 'L', color: 'bg-blue-600' },
-  { coin: 'SHIB', name: 'Shiba Inu', badge: 'S', color: 'bg-orange-600' },
-  { coin: 'XLM', name: 'Stellar', badge: 'X', color: 'bg-slate-700' },
-  { coin: 'DAI', name: 'Dai', badge: 'D', color: 'bg-amber-600' },
+  { coin: 'USDT', name: 'Tether', badge: '₮', color: 'bg-[#00f5be]' },
+  { coin: 'USDC', name: 'USD Coin', badge: '$', color: 'bg-[#0066ff]' },
+  { coin: 'ETH', name: 'Ethereum', badge: '◇', color: 'bg-[#0047b3]/70' },
+  { coin: 'BNB', name: 'BNB', badge: '◆', color: 'bg-[#ffd700]' },
+  { coin: 'SOL', name: 'Solana', badge: 'S', color: 'bg-[#9130ff]' },
+  { coin: 'BTC', name: 'Bitcoin', badge: '₿', color: 'bg-[#ffd700]' },
+  { coin: 'TRX', name: 'TRON', badge: 'T', color: 'bg-[#ff4c56]' },
+  { coin: 'XRP', name: 'XRP', badge: 'X', color: 'bg-[#878385]' },
+  { coin: 'DOGE', name: 'Dogecoin', badge: 'Ð', color: 'bg-[#ffd700]' },
+  { coin: 'LTC', name: 'Litecoin', badge: 'Ł', color: 'bg-[#878385]' },
+  { coin: 'BCH', name: 'Bitcoin Cash', badge: 'B', color: 'bg-[#00f5be]' },
+  { coin: 'ADA', name: 'Cardano', badge: 'A', color: 'bg-[#0047b3]' },
+  { coin: 'AVAX', name: 'Avalanche', badge: 'A', color: 'bg-[#ff4c56]' },
+  { coin: 'POL', name: 'Polygon', badge: 'P', color: 'bg-[#9130ff]' },
+  { coin: 'DOT', name: 'Polkadot', badge: 'D', color: 'bg-[#ff4ba3]' },
+  { coin: 'TON', name: 'Toncoin', badge: 'T', color: 'bg-[#06daf6]' },
+  { coin: 'LINK', name: 'Chainlink', badge: 'L', color: 'bg-[#0058db]' },
+  { coin: 'SHIB', name: 'Shiba Inu', badge: 'S', color: 'bg-[#ffd700]' },
+  { coin: 'XLM', name: 'Stellar', badge: 'X', color: 'bg-[#4a4247]' },
+  { coin: 'DAI', name: 'Dai', badge: 'D', color: 'bg-[#ffd700]' },
 ];
 
 const normalizeCoin = (coin: unknown) => String(coin || '').trim().toUpperCase();
@@ -486,7 +486,7 @@ export function WalletPage() {
       width: 220,
       margin: 1,
       color: {
-        dark: '#0f0d0e',
+        dark: '#231e22',
         light: '#ffffff',
       },
     }).then((url) => {
@@ -745,12 +745,12 @@ export function WalletPage() {
             </div>
             <div>
               <p className="text-xs text-[var(--text-secondary)]">{t('dashAvailableBalance')}</p>
-              <p className={`text-2xl font-bold ${balance < 0 ? 'text-red-300' : ''}`}>${balance.toLocaleString('en-US', { minimumFractionDigits: 2 })}</p>
-              {balance < 0 && <p className="mt-1 text-[10px] font-semibold text-red-300">{t('walletBalanceLockedNote')}</p>}
+              <p className={`text-2xl font-bold ${balance < 0 ? 'text-[#ff4c56]' : ''}`}>${balance.toLocaleString('en-US', { minimumFractionDigits: 2 })}</p>
+              {balance < 0 && <p className="mt-1 text-[10px] font-semibold text-[#ff4c56]">{t('walletBalanceLockedNote')}</p>}
             </div>
           </div>
           {pendingTx.length > 0 && (
-            <p className="text-[10px] text-orange-400 mt-2">{tpl(t('walletPendingTxCount'), { n: pendingTx.length })}</p>
+            <p className="text-[10px] text-[#ffd700] mt-2">{tpl(t('walletPendingTxCount'), { n: pendingTx.length })}</p>
           )}
         </div>
       </motion.div>
@@ -764,14 +764,14 @@ export function WalletPage() {
 
       {/* Success */}
       {showSuccess && (
-        <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} className="p-3 rounded-xl bg-green-500/10 border border-green-500/20 text-green-400 text-sm flex items-center gap-2">
+        <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} className="p-3 rounded-xl bg-[#00f5be]/10 border border-[#00f5be]/20 text-[#00f5be] text-sm flex items-center gap-2">
           <CheckCircle size={16} /> {successMsg}
         </motion.div>
       )}
 
       {/* Error */}
       {error && (
-        <div className="p-3 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 text-sm flex items-center gap-2">
+        <div className="p-3 rounded-xl bg-[#ff4c56]/10 border border-[#ff4c56]/20 text-[#ff4c56] text-sm flex items-center gap-2">
           <AlertTriangle size={16} /> {error}
         </div>
       )}
@@ -782,8 +782,8 @@ export function WalletPage() {
           <div className="glass-card p-5 space-y-4">
             <h3 className="font-bold text-sm flex items-center gap-2"><Download size={16} className="text-[var(--accent-primary)]" /> {t('walletDepositFunds')}</h3>
 
-            <div className="rounded-2xl border border-blue-400/20 bg-blue-500/10 p-4">
-              <p className="text-xs font-bold text-blue-200">{t('walletAssetDeposit')}</p>
+            <div className="rounded-2xl border border-[#0066ff]/20 bg-[#0066ff]/10 p-4">
+              <p className="text-xs font-bold text-[#0066ff]/90">{t('walletAssetDeposit')}</p>
               <p className="mt-1 text-[11px] leading-relaxed text-[var(--text-secondary)]">
                 {t('walletAssetDepositDesc')}
               </p>
@@ -797,9 +797,9 @@ export function WalletPage() {
               >
                 <span>
                   <span className="block text-2xl font-black">{t('walletDepositCrypto')}</span>
-                  <span className="mt-1 block text-base font-semibold text-gray-500">{t('walletDepositCryptoDesc')}</span>
+                  <span className="mt-1 block text-base font-semibold text-[#878385]">{t('walletDepositCryptoDesc')}</span>
                 </span>
-                <span className="text-3xl text-gray-300">›</span>
+                <span className="text-3xl text-[#c9c6c8]">›</span>
               </button>
             )}
 
@@ -818,7 +818,7 @@ export function WalletPage() {
                     value={coinSearch}
                     onChange={event => setCoinSearch(event.target.value)}
                     placeholder={t('walletSearchPlaceholder')}
-                    className="w-full rounded-xl border-0 bg-gray-100 px-4 py-3 text-base font-semibold text-black placeholder:text-gray-400"
+                    className="w-full rounded-xl border-0 bg-[#f1f1f1] px-4 py-3 text-base font-semibold text-black placeholder:text-[#a7a5a7]"
                   />
                   <p className="mt-6 text-lg font-black">{t('walletPopularCoins')}</p>
                   <div className="mt-4 space-y-2">
@@ -835,16 +835,16 @@ export function WalletPage() {
                             setDepositForm(prev => ({ ...prev, coin: coin.coin, network: '', destinationId: '', destinationLabel: '', destinationAddress: '', contractAddress: '', minimumDeposit: '', depositConfirmations: '', withdrawalUnlock: '' }));
                             setDepositStep('network');
                           }}
-                          className={`flex w-full items-center justify-between rounded-2xl px-1 py-3 text-left transition ${disabled ? 'opacity-45' : 'hover:bg-gray-50'}`}
+                          className={`flex w-full items-center justify-between rounded-2xl px-1 py-3 text-left transition ${disabled ? 'opacity-45' : 'hover:bg-[#f7f7f7]'}`}
                         >
                           <span className="flex items-center gap-4">
                             <span className={`flex h-10 w-10 items-center justify-center rounded-full text-base font-black text-white ${coin.color}`}>{coin.badge}</span>
                             <span>
                               <span className="block text-xl font-black text-black">{coin.coin}</span>
-                              <span className="block text-sm font-medium text-gray-400">{coin.name}</span>
+                              <span className="block text-sm font-medium text-[#a7a5a7]">{coin.name}</span>
                             </span>
                           </span>
-                          <span className="text-sm font-semibold text-gray-400">
+                          <span className="text-sm font-semibold text-[#a7a5a7]">
                             {cryptoWalletsLoading ? t('walletLoading') : configuredWallets.length > 0 ? tpl(t('walletNetworksCount'), { n: configuredWallets.length }) : t('walletNotConfigured')}
                           </span>
                         </button>
@@ -866,7 +866,7 @@ export function WalletPage() {
                   </div>
                 </div>
                 <div className="px-5 pb-5">
-                  <div className="rounded-2xl bg-gray-100 p-4 text-sm font-semibold leading-snug text-gray-700">
+                  <div className="rounded-2xl bg-[#f1f1f1] p-4 text-sm font-semibold leading-snug text-[#4a4247]">
                     {t('walletNetworkMatchWarning')}
                   </div>
                   <div className="mt-5 space-y-4">
@@ -875,16 +875,16 @@ export function WalletPage() {
                         key={wallet.id || `${wallet.coin}-${wallet.network}`}
                         type="button"
                         onClick={() => selectDepositWallet(wallet)}
-                        className="w-full rounded-2xl border border-gray-200 bg-white p-5 text-left shadow-sm transition hover:border-black/20"
+                        className="w-full rounded-2xl border border-[#e6e6e6] bg-white p-5 text-left shadow-sm transition hover:border-black/20"
                       >
                         <span className="block text-xl font-black text-black">{wallet.network || t('walletSelectedNetworkFallback')}</span>
-                        <span className="mt-2 block text-sm font-semibold text-gray-500">{wallet.depositConfirmations || t('walletBlockConfirmationsFallback')}</span>
-                        <span className="block text-sm font-semibold text-gray-500">{tpl(t('walletMinDepositPrefix'), { value: wallet.minimumDeposit || `10 ${selectedDepositCoin || wallet.coin || 'USD'}` })}</span>
-                        <span className="block text-sm font-semibold text-gray-500">{tpl(t('walletCreditingTimePrefix'), { value: wallet.creditingTime || t('walletCreditingTimeFallback') })}</span>
+                        <span className="mt-2 block text-sm font-semibold text-[#878385]">{wallet.depositConfirmations || t('walletBlockConfirmationsFallback')}</span>
+                        <span className="block text-sm font-semibold text-[#878385]">{tpl(t('walletMinDepositPrefix'), { value: wallet.minimumDeposit || `10 ${selectedDepositCoin || wallet.coin || 'USD'}` })}</span>
+                        <span className="block text-sm font-semibold text-[#878385]">{tpl(t('walletCreditingTimePrefix'), { value: wallet.creditingTime || t('walletCreditingTimeFallback') })}</span>
                       </button>
                     ))}
                     {selectedCoinWallets.length === 0 && (
-                      <div className="rounded-2xl border border-orange-200 bg-orange-50 p-4 text-sm font-semibold text-orange-700">
+                      <div className="rounded-2xl border border-[#ffd700]/40 bg-[#ffd700]/15 p-4 text-sm font-semibold text-[#ffd700]">
                         {t('walletNoNetworkConfigured')}
                       </div>
                     )}
@@ -917,21 +917,21 @@ export function WalletPage() {
                   <div className="mx-auto mt-4 flex max-w-[250px] justify-center rounded-3xl bg-white p-2">
                     {depositQr ? <img src={depositQr} alt={`${depositForm.coin} ${depositForm.network} QR code`} className="h-auto w-full" /> : <div className="aspect-square w-full rounded-xl bg-black/10" />}
                   </div>
-                  <button type="button" onClick={shareDepositAddress} className="mx-auto mt-2 block border-b border-dashed border-gray-400 text-sm font-semibold text-gray-500">
+                  <button type="button" onClick={shareDepositAddress} className="mx-auto mt-2 block border-b border-dashed border-[#a7a5a7] text-sm font-semibold text-[#878385]">
                     {t('walletSaveOrShareAddress')}
                   </button>
 
-                  <div className="mt-8 rounded-2xl border border-gray-200 bg-white shadow-sm">
-                    <div className="flex items-center justify-between gap-3 border-b border-gray-100 p-4">
+                  <div className="mt-8 rounded-2xl border border-[#e6e6e6] bg-white shadow-sm">
+                    <div className="flex items-center justify-between gap-3 border-b border-[#f1f1f1] p-4">
                       <div>
-                        <p className="text-sm text-gray-500">{t('walletNetworkLabel')}</p>
+                        <p className="text-sm text-[#878385]">{t('walletNetworkLabel')}</p>
                         <p className="text-xl font-black text-black">{depositForm.network || t('walletSelectedNetworkFallback')}</p>
-                        <p className="mt-1 text-sm text-gray-400">{tpl(t('walletContractAddressPrefix'), { value: depositForm.contractAddress || t('walletVerifiedNetworkFallback') })}</p>
+                        <p className="mt-1 text-sm text-[#a7a5a7]">{tpl(t('walletContractAddressPrefix'), { value: depositForm.contractAddress || t('walletVerifiedNetworkFallback') })}</p>
                       </div>
-                      <span className="text-2xl text-gray-500">↔</span>
+                      <span className="text-2xl text-[#878385]">↔</span>
                     </div>
                     <div className="p-4">
-                      <p className="text-sm text-gray-500">{t('walletDepositAddressLabel')}</p>
+                      <p className="text-sm text-[#878385]">{t('walletDepositAddressLabel')}</p>
                       <div className="mt-2 flex items-center gap-3">
                         <code className="min-w-0 flex-1 break-all text-lg font-black leading-snug text-black">
                           {getCleanDepositAddress()}
@@ -945,24 +945,24 @@ export function WalletPage() {
 
                   <div className="mt-5 space-y-3 text-sm">
                     <div className="flex items-center justify-between">
-                      <span className="font-semibold text-gray-500">{t('walletAutoTransferLabel')}</span>
+                      <span className="font-semibold text-[#878385]">{t('walletAutoTransferLabel')}</span>
                       <span className="font-black text-black">{t('walletSpotLabel')}</span>
                     </div>
                     <div className="flex items-center justify-between">
-                      <span className="font-semibold text-gray-500">{t('walletMinDepositAmountLabel')}</span>
+                      <span className="font-semibold text-[#878385]">{t('walletMinDepositAmountLabel')}</span>
                       <span className="font-black text-black">{depositForm.minimumDeposit || `10 ${depositForm.coin || 'USD'}`}</span>
                     </div>
                     <div className="flex items-center justify-between">
-                      <span className="font-semibold text-gray-500">{t('walletDepositConfirmationLabel')}</span>
+                      <span className="font-semibold text-[#878385]">{t('walletDepositConfirmationLabel')}</span>
                       <span className="font-black text-black">{depositForm.depositConfirmations || t('walletConfirmationsFallback')}</span>
                     </div>
                     <div className="flex items-center justify-between">
-                      <span className="font-semibold text-gray-500">{t('walletWithdrawalUnlockLabel')}</span>
+                      <span className="font-semibold text-[#878385]">{t('walletWithdrawalUnlockLabel')}</span>
                       <span className="font-black text-black">{depositForm.withdrawalUnlock || t('walletWithdrawalUnlockFallback')}</span>
                     </div>
                   </div>
 
-                  <div className="mt-5 rounded-2xl bg-yellow-50 p-3 text-[11px] font-semibold leading-relaxed text-yellow-800">
+                  <div className="mt-5 rounded-2xl bg-[#ffd700]/15 p-3 text-[11px] font-semibold leading-relaxed text-[#ffd700]">
                     {tpl(t('walletSendWarning'), { coin: depositForm.coin || t('walletThisAssetFallback'), network: depositForm.network || t('walletTheSelectedNetworkFallback') })}
                   </div>
                 </div>
@@ -973,7 +973,7 @@ export function WalletPage() {
               <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
                 <label className="text-xs text-[var(--text-secondary)] mb-1 block">{t('walletAmountSentLabel')}</label>
                 <input type="number" value={depositForm.amount} onChange={e => setDepositForm({ ...depositForm, amount: e.target.value })} placeholder={t('walletEnterUsdAmount')} className="w-full text-sm" min="10" step="0.01" />
-                <p className="text-[10px] text-red-400 mt-1.5 flex items-center gap-1"><AlertTriangle size={10} /> {t('walletMinDeposit10')}</p>
+                <p className="text-[10px] text-[#ff4c56] mt-1.5 flex items-center gap-1"><AlertTriangle size={10} /> {t('walletMinDeposit10')}</p>
               </motion.div>
             )}
 
@@ -993,28 +993,28 @@ export function WalletPage() {
           <div className="glass-card p-5 space-y-4">
             <h3 className="font-bold text-sm flex items-center gap-2"><Upload size={16} className="text-[var(--accent-primary)]" /> {t('walletWithdrawFunds')}</h3>
             {!user || !isKYCVerified(user) ? (
-              <div className="rounded-xl border border-red-500/25 bg-red-500/10 p-3">
-                <p className="text-xs font-bold text-red-400">{t('walletKycRequiredTitle')}</p>
+              <div className="rounded-xl border border-[#ff4c56]/25 bg-[#ff4c56]/10 p-3">
+                <p className="text-xs font-bold text-[#ff4c56]">{t('walletKycRequiredTitle')}</p>
                 <p className="mt-1 text-[10px] text-[var(--text-secondary)]">{t('walletKycRequiredDesc')}</p>
                 <button onClick={() => navigate('/kyc')} className="mt-3 btn-primary w-full text-xs">{t('walletCompleteKyc')}</button>
               </div>
             ) : withdrawalTwoFactorRequired && !isCaptureUser && !user.twoFactorEnabled ? (
-              <div className="rounded-xl border border-amber-500/25 bg-amber-500/10 p-3">
-                <p className="text-xs font-bold text-amber-300">{t('wallet2faRequiredTitle')}</p>
+              <div className="rounded-xl border border-[#ffd700]/25 bg-[#ffd700]/10 p-3">
+                <p className="text-xs font-bold text-[#ffd700]">{t('wallet2faRequiredTitle')}</p>
                 <p className="mt-1 text-[10px] text-[var(--text-secondary)]">{t('wallet2faRequiredDesc')}</p>
                 <button onClick={() => navigate('/settings')} className="mt-3 btn-primary w-full text-xs">{t('walletEnable2fa')}</button>
               </div>
             ) : withdrawalLockedByScore ? (
-              <div className="rounded-xl border border-amber-500/25 bg-amber-500/10 p-3">
-                <p className="text-xs font-bold text-amber-300">{t('walletDailyScoreRequiredTitle')}</p>
+              <div className="rounded-xl border border-[#ffd700]/25 bg-[#ffd700]/10 p-3">
+                <p className="text-xs font-bold text-[#ffd700]">{t('walletDailyScoreRequiredTitle')}</p>
                 <p className="mt-1 text-[10px] text-[var(--text-secondary)]">
                   {tpl(t('walletDailyScoreRequiredDesc'), { value: dailyScoreLoading ? t('walletLoadingEllipsis') : `${dailyScoreValue}%` })}
                 </p>
                 <button onClick={() => navigate('/trades')} className="mt-3 btn-primary w-full text-xs">{t('walletGoToPromoterReviews')}</button>
               </div>
             ) : (
-              <div className="rounded-xl border border-green-500/20 bg-green-500/10 p-3">
-                <p className="text-xs font-bold text-green-400">{t('walletSecurityReadyTitle')}</p>
+              <div className="rounded-xl border border-[#00f5be]/20 bg-[#00f5be]/10 p-3">
+                <p className="text-xs font-bold text-[#00f5be]">{t('walletSecurityReadyTitle')}</p>
                 <p className="mt-1 text-[10px] text-[var(--text-secondary)]">
                   {t('walletSecurityReadyDesc')}
                   {!withdrawalTwoFactorRequired && ` ${t('wallet2faDisabledNote')}`}
@@ -1025,9 +1025,9 @@ export function WalletPage() {
               <label className="text-xs text-[var(--text-secondary)] mb-1 block">{t('walletAmountUsdLabel')}</label>
               <input type="number" value={withdrawForm.amount} onChange={e => setWithdrawForm({ ...withdrawForm, amount: e.target.value })} placeholder="0.00" className="w-full text-sm disabled:opacity-60" min="1" max={withdrawableBalance} step="0.01" disabled={withdrawalLockedByScore} />
               <p className="text-[10px] text-[var(--text-muted)] mt-1">{tpl(t('walletWithdrawableLabel'), { value: `$${withdrawableBalance.toLocaleString('en-US', { minimumFractionDigits: 2 })}` })}</p>
-              {frozenBalance > 0 && <p className="text-[10px] text-cyan-300 mt-1">{tpl(t('walletFrozenUnavailable'), { value: `$${frozenBalance.toLocaleString('en-US', { minimumFractionDigits: 2 })}` })}</p>}
+              {frozenBalance > 0 && <p className="text-[10px] text-[#06daf6] mt-1">{tpl(t('walletFrozenUnavailable'), { value: `$${frozenBalance.toLocaleString('en-US', { minimumFractionDigits: 2 })}` })}</p>}
             </div>
-            <div className="rounded-2xl border border-purple-400/20 bg-purple-500/10 p-4">
+            <div className="rounded-2xl border border-[#9130ff]/20 bg-[#9130ff]/10 p-4">
               <div className="grid gap-3 sm:grid-cols-[1fr_1.25fr]">
                 <div>
                   <label className="text-xs text-[var(--text-secondary)] mb-1 block">{t('walletPayoutCurrencyLabel')}</label>
@@ -1043,7 +1043,7 @@ export function WalletPage() {
                   </select>
                 </div>
                 <div className="rounded-xl border border-white/[0.08] bg-black/20 p-3">
-                  <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-purple-200">{t('walletEstimatedBankPayout')}</p>
+                  <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#9130ff]/90">{t('walletEstimatedBankPayout')}</p>
                   <p className="mt-1 text-lg font-black text-white">{withdrawalUsdAmount > 0 ? estimatedPayout : `${selectedWithdrawalCurrency.symbol} 0.00`}</p>
                   <p className="mt-1 text-[10px] leading-relaxed text-[var(--text-muted)]">
                     {tpl(t('walletReceiveApproxNote'), { code: selectedWithdrawalCurrency.code })}
@@ -1112,7 +1112,7 @@ export function WalletPage() {
               <p className="text-xs text-[var(--text-secondary)] mb-4">{t('walletConfigurePaymentMethodDesc')}</p>
               <div className="space-y-2 mb-4">
                 {availablePayoutTypes.length === 0 && (
-                  <div className="p-4 rounded-xl bg-orange-500/10 border border-orange-500/20 text-orange-400 text-xs">
+                  <div className="p-4 rounded-xl bg-[#ffd700]/10 border border-[#ffd700]/20 text-[#ffd700] text-xs">
                     {loadingPayoutTypes ? t('walletLoadingPaymentMethods') : t('walletNoPaymentMethodsAvailable')}
                   </div>
                 )}
@@ -1166,7 +1166,7 @@ export function WalletPage() {
                     <p className="text-[10px] text-[var(--text-muted)]">{new Date(tx.createdAt).toLocaleString()}</p>
                   </div>
                 </div>
-                <span className={`text-[10px] px-2 py-0.5 rounded-full ${tx.status === 'pending' ? 'bg-orange-500/15 text-orange-400' : tx.status === 'approved' ? 'bg-green-500/15 text-green-400' : 'bg-red-500/15 text-red-400'}`}>{t(tx.status)}</span>
+                <span className={`text-[10px] px-2 py-0.5 rounded-full ${tx.status === 'pending' ? 'bg-[#ffd700]/15 text-[#ffd700]' : tx.status === 'approved' ? 'bg-[#00f5be]/15 text-[#00f5be]' : 'bg-[#ff4c56]/15 text-[#ff4c56]'}`}>{t(tx.status)}</span>
               </div>
               <p className="text-xs text-[var(--text-secondary)]">{tx.description}</p>
               <p className="text-sm font-bold mt-1">${(tx.amount ?? 0).toLocaleString('en-US', { minimumFractionDigits: 2 })}</p>
@@ -1174,7 +1174,7 @@ export function WalletPage() {
                 <div className="mt-3 rounded-2xl border border-white/[0.06] bg-black/20 p-3 text-[10px]">
                   <div className="mb-2 flex items-center justify-between border-b border-white/[0.06] pb-2">
                     <span className="font-bold uppercase tracking-[0.16em] text-[var(--text-muted)]">{t('walletReceiptLabel')}</span>
-                    <span className={`rounded-full px-2 py-0.5 font-bold ${tx.status === 'approved' ? 'bg-green-500/15 text-green-300' : tx.status === 'pending' ? 'bg-orange-500/15 text-orange-300' : 'bg-red-500/15 text-red-300'}`}>{t(tx.status)}</span>
+                    <span className={`rounded-full px-2 py-0.5 font-bold ${tx.status === 'approved' ? 'bg-[#00f5be]/15 text-[#00f5be]' : tx.status === 'pending' ? 'bg-[#ffd700]/15 text-[#ffd700]' : 'bg-[#ff4c56]/15 text-[#ff4c56]'}`}>{t(tx.status)}</span>
                   </div>
                   <div className="grid grid-cols-2 gap-2">
                     <div>
@@ -1194,11 +1194,11 @@ export function WalletPage() {
                     {tx.txHash && (
                       <div className="col-span-2">
                         <p className="text-[var(--text-muted)]">{t('walletTxHashLabel')}</p>
-                        <p className="break-all font-mono text-green-300">{tx.txHash}</p>
+                        <p className="break-all font-mono text-[#00f5be]">{tx.txHash}</p>
                       </div>
                     )}
                     {!tx.txHash && tx.status === 'pending' && (
-                      <div className="col-span-2 rounded-xl bg-orange-500/10 p-2 text-orange-200">
+                      <div className="col-span-2 rounded-xl bg-[#ffd700]/10 p-2 text-[#ffd700]/90">
                         {t('walletTxHashPendingNote')}
                       </div>
                     )}
@@ -1209,8 +1209,8 @@ export function WalletPage() {
               {tx.netProfit !== undefined && (
                 <div className="mt-2 pt-2 border-t border-white/5 text-[10px] space-y-1">
                   {tx.grossProfit !== undefined && <p className="text-[var(--text-secondary)]">{t('walletGrossProfitLabel')} <span className="text-[var(--accent-primary)]">${tx.grossProfit}</span></p>}
-                  {tx.platformFee !== undefined && <p className="text-[var(--text-secondary)]">{t('walletPlatformFeeLabel')} <span className="text-orange-400">${tx.platformFee}</span></p>}
-                  {tx.managementFee !== undefined && <p className="text-[var(--text-secondary)]">{t('walletMgmtFeeLabel')} <span className="text-orange-400">${tx.managementFee}</span></p>}
+                  {tx.platformFee !== undefined && <p className="text-[var(--text-secondary)]">{t('walletPlatformFeeLabel')} <span className="text-[#ffd700]">${tx.platformFee}</span></p>}
+                  {tx.managementFee !== undefined && <p className="text-[var(--text-secondary)]">{t('walletMgmtFeeLabel')} <span className="text-[#ffd700]">${tx.managementFee}</span></p>}
                   <p className="text-[var(--text-secondary)] font-bold">{t('walletNetProfitLabel')} <span className="text-[var(--success-green)]">${tx.netProfit}</span></p>
                 </div>
               )}

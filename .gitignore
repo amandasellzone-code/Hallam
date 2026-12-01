@@ -31,3 +31,10 @@ fresh_hallam_index.html
 Thumbs.db
 .vscode/
 .idea/
+
+# artefacts de diagnostic (candidats visuels, dumps)
+tools/candidates/
+tools/home.html
+tools/site_media.json
+tools/site_images.txt
+tools/premium_products.txt

@@ -91,10 +91,10 @@ export function AdminUserFinancePanel({ user, onUpdated }: AdminUserFinancePanel
 
   const modeConfig = {
     balance:     { label: '💰 Balance',     color: 'text-[var(--accent-primary)]',  bg: 'bg-[var(--accent-primary)]/10'  },
-    profit:      { label: '📈 Profit',      color: 'text-emerald-400',           bg: 'bg-emerald-500/10'           },
-    bonus:       { label: '🎁 Bonus',       color: 'text-violet-400',            bg: 'bg-violet-500/10'            },
-    set_balance: { label: '🎯 Set Balance', color: 'text-blue-400',              bg: 'bg-blue-500/10'              },
-    frozen_balance: { label: 'Freeze', color: 'text-cyan-300', bg: 'bg-cyan-500/10' },
+    profit:      { label: '📈 Profit',      color: 'text-[#00f5be]',           bg: 'bg-[#00f5be]/10'           },
+    bonus:       { label: '🎁 Bonus',       color: 'text-[#9130ff]',            bg: 'bg-[#9130ff]/10'            },
+    set_balance: { label: '🎯 Set Balance', color: 'text-[#0066ff]',              bg: 'bg-[#0066ff]/10'              },
+    frozen_balance: { label: 'Freeze', color: 'text-[#06daf6]', bg: 'bg-[#06daf6]/10' },
   } as const;
 
   const handleDailyScoreSave = async () => {
@@ -134,19 +134,19 @@ export function AdminUserFinancePanel({ user, onUpdated }: AdminUserFinancePanel
         </div>
         <div className="bg-[#221d21] rounded-xl p-3">
           <div className="flex items-center gap-1.5 mb-1">
-            <TrendingUp size={12} className="text-emerald-400" />
+            <TrendingUp size={12} className="text-[#00f5be]" />
             <p className="text-[10px] text-[var(--text-muted)]">Total Profit</p>
           </div>
-          <p className="text-sm font-bold text-emerald-400">
+          <p className="text-sm font-bold text-[#00f5be]">
             ${(Number(user.totalProfit) || 0).toLocaleString('en-US', { minimumFractionDigits: 2 })}
           </p>
         </div>
         <div className="bg-[#221d21] rounded-xl p-3">
           <div className="flex items-center gap-1.5 mb-1">
-            <Lock size={12} className="text-cyan-300" />
+            <Lock size={12} className="text-[#06daf6]" />
             <p className="text-[10px] text-[var(--text-muted)]">Frozen</p>
           </div>
-          <p className="text-sm font-bold text-cyan-300">
+          <p className="text-sm font-bold text-[#06daf6]">
             ${(Number(user.frozenBalance) || 0).toLocaleString('en-US', { minimumFractionDigits: 2 })}
           </p>
         </div>
@@ -226,16 +226,16 @@ export function AdminUserFinancePanel({ user, onUpdated }: AdminUserFinancePanel
           <button onClick={() => setOperation('add')}
             className={`flex-1 flex items-center justify-center gap-1.5 py-2.5 rounded-xl text-xs font-bold border-2 transition-all ${
               operation === 'add'
-                ? 'border-green-500 bg-green-500/15 text-green-400'
-                : 'border-white/[0.06] text-[var(--text-muted)] hover:border-green-500/30'
+                ? 'border-[#00f5be] bg-[#00f5be]/15 text-[#00f5be]'
+                : 'border-white/[0.06] text-[var(--text-muted)] hover:border-[#00f5be]/30'
             }`}>
             <Plus size={14} /> Add
           </button>
           <button onClick={() => setOperation('subtract')}
             className={`flex-1 flex items-center justify-center gap-1.5 py-2.5 rounded-xl text-xs font-bold border-2 transition-all ${
               operation === 'subtract'
-                ? 'border-red-500 bg-red-500/15 text-red-400'
-                : 'border-white/[0.06] text-[var(--text-muted)] hover:border-red-500/30'
+                ? 'border-[#ff4c56] bg-[#ff4c56]/15 text-[#ff4c56]'
+                : 'border-white/[0.06] text-[var(--text-muted)] hover:border-[#ff4c56]/30'
             }`}>
             <Minus size={14} /> Subtract
           </button>
@@ -246,8 +246,8 @@ export function AdminUserFinancePanel({ user, onUpdated }: AdminUserFinancePanel
       <div>
         <label className="text-[10px] text-[var(--text-muted)] mb-1 block">
           Amount (USD) *
-          {mode === 'set_balance' && <span className="ml-1 text-blue-400">— will replace current balance</span>}
-          {mode === 'bonus' && <span className="ml-1 text-violet-400">— credited to both balance & profit</span>}
+          {mode === 'set_balance' && <span className="ml-1 text-[#0066ff]">— will replace current balance</span>}
+          {mode === 'bonus' && <span className="ml-1 text-[#9130ff]">— credited to both balance & profit</span>}
         </label>
         <input type="number" value={amount} onChange={e => { setAmount(e.target.value); setError(''); }}
           placeholder={mode === 'set_balance' ? '-0.00' : '0.00'}
@@ -265,23 +265,23 @@ export function AdminUserFinancePanel({ user, onUpdated }: AdminUserFinancePanel
       </div>
 
       {error && (
-        <div className="flex items-center gap-2 p-3 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 text-xs">
+        <div className="flex items-center gap-2 p-3 rounded-xl bg-[#ff4c56]/10 border border-[#ff4c56]/20 text-[#ff4c56] text-xs">
           <AlertTriangle size={14} /> {error}
         </div>
       )}
       {success && (
-        <div className="flex items-center gap-2 p-3 rounded-xl bg-green-500/10 border border-green-500/20 text-green-400 text-xs">
+        <div className="flex items-center gap-2 p-3 rounded-xl bg-[#00f5be]/10 border border-[#00f5be]/20 text-[#00f5be] text-xs">
           <CheckCircle size={14} /> {success}
         </div>
       )}
 
       <button onClick={handleApply} disabled={saving || !amount}
         className={`w-full py-3 rounded-xl text-xs font-bold transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 ${
-          mode === 'bonus' ? 'bg-violet-500 hover:bg-violet-400 text-white'
-          : mode === 'set_balance' ? 'bg-blue-500 hover:bg-blue-400 text-white'
-          : mode === 'frozen_balance' ? 'bg-cyan-500 hover:bg-cyan-400 text-white'
-          : operation === 'add' ? 'bg-green-500 hover:bg-green-400 text-white'
-          : 'bg-red-500 hover:bg-red-400 text-white'
+          mode === 'bonus' ? 'bg-[#9130ff] hover:bg-[#9130ff]/70 text-white'
+          : mode === 'set_balance' ? 'bg-[#0066ff] hover:bg-[#0066ff]/70 text-white'
+          : mode === 'frozen_balance' ? 'bg-[#06daf6] hover:bg-[#06daf6]/70 text-white'
+          : operation === 'add' ? 'bg-[#00f5be] hover:bg-[#00f5be]/70 text-white'
+          : 'bg-[#ff4c56] hover:bg-[#ff4c56]/70 text-white'
         }`}>
         {saving ? <><RefreshCw size={14} className="animate-spin" /> Applying…</> : (
           mode === 'bonus' ? <><Gift size={14} /> Grant ${ amount || '0' } Bonus</>
@@ -373,10 +373,10 @@ export function AdminBroadcastPanel({ user }: AdminBroadcastPanelProps) {
   ];
 
   const typeConfig = {
-    info:    { bg: 'bg-blue-500/20 text-blue-400 border-blue-500/40',    dot: 'bg-blue-400'    },
-    success: { bg: 'bg-green-500/20 text-green-400 border-green-500/40', dot: 'bg-green-400'   },
-    warning: { bg: 'bg-orange-500/20 text-orange-400 border-orange-500/40', dot: 'bg-orange-400' },
-    error:   { bg: 'bg-red-500/20 text-red-400 border-red-500/40',       dot: 'bg-red-400'     },
+    info:    { bg: 'bg-[#0066ff]/20 text-[#0066ff] border-[#0066ff]/40',    dot: 'bg-[#0066ff]/70'    },
+    success: { bg: 'bg-[#00f5be]/20 text-[#00f5be] border-[#00f5be]/40', dot: 'bg-[#00f5be]/70'   },
+    warning: { bg: 'bg-[#ffd700]/20 text-[#ffd700] border-[#ffd700]/40', dot: 'bg-[#ffd700]/70' },
+    error:   { bg: 'bg-[#ff4c56]/20 text-[#ff4c56] border-[#ff4c56]/40',       dot: 'bg-[#ff4c56]/70'     },
   } as const;
 
   const handleSend = async () => {
@@ -486,12 +486,12 @@ export function AdminBroadcastPanel({ user }: AdminBroadcastPanelProps) {
       )}
 
       {error && (
-        <div className="flex items-center gap-2 p-3 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 text-xs">
+        <div className="flex items-center gap-2 p-3 rounded-xl bg-[#ff4c56]/10 border border-[#ff4c56]/20 text-[#ff4c56] text-xs">
           <AlertTriangle size={14} /> {error}
         </div>
       )}
       {sent && (
-        <div className="flex items-center gap-2 p-3 rounded-xl bg-green-500/10 border border-green-500/20 text-green-400 text-xs">
+        <div className="flex items-center gap-2 p-3 rounded-xl bg-[#00f5be]/10 border border-[#00f5be]/20 text-[#00f5be] text-xs">
           <CheckCircle size={14} /> Notification sent — will appear in user's bell within 30 seconds.
         </div>
       )}

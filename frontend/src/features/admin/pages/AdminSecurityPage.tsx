@@ -73,7 +73,7 @@ export function AdminSecurityPage() {
         </p>
 
         {msg && (
-          <div className={`mb-4 p-3 rounded-lg text-xs flex items-start gap-2 ${msgType === 'success' ? 'bg-green-500/10 text-green-400 border border-green-500/20' : 'bg-red-500/10 text-red-400 border border-red-500/20'}`}>
+          <div className={`mb-4 p-3 rounded-lg text-xs flex items-start gap-2 ${msgType === 'success' ? 'bg-[#00f5be]/10 text-[#00f5be] border border-[#00f5be]/20' : 'bg-[#ff4c56]/10 text-[#ff4c56] border border-[#ff4c56]/20'}`}>
             {msgType === 'success' ? <CheckCircle size={14} className="mt-0.5 shrink-0" /> : <AlertCircle size={14} className="mt-0.5 shrink-0" />}
             {msg}
           </div>
@@ -134,8 +134,8 @@ export function AdminSecurityPage() {
         </div>
       </div>
 
-      <div className="bg-amber-500/[0.06] border border-amber-400/15 rounded-xl p-4">
-        <h3 className="text-xs font-semibold mb-1 text-amber-300">Security behavior</h3>
+      <div className="bg-[#ffd700]/[0.06] border border-[#ffd700]/15 rounded-xl p-4">
+        <h3 className="text-xs font-semibold mb-1 text-[#ffd700]">Security behavior</h3>
         <p className="text-[11px] text-[var(--text-muted)] leading-relaxed">
           Old credentials stop working immediately. Existing admin tokens are rejected by the backend, and the current browser must sign in again with the new credentials.
         </p>

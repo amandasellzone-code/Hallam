@@ -207,7 +207,7 @@ export function CandidateRaterFormPage() {
           <Select label={t('crHasCar')} value={form.hasCar} onChange={(v) => update('hasCar', v)} options={yesNoOptions} placeholder={t('crSelectPlaceholder')} required />
         </div>
         <SubmitButton status={status} label={t('crSubmitApplication')} submittingLabel={t('crSubmitting')} />
-        {message && <p className={`mt-4 rounded-xl px-4 py-3 text-sm ${status === 'success' ? 'bg-emerald-500/10 text-emerald-200' : 'bg-red-500/10 text-red-200'}`}>{message}</p>}
+        {message && <p className={`mt-4 rounded-xl px-4 py-3 text-sm ${status === 'success' ? 'bg-[#00f5be]/10 text-[#00f5be]/90' : 'bg-[#ff4c56]/10 text-[#ff4c56]/90'}`}>{message}</p>}
       </form>
       )}
     </FormsShell>
@@ -250,13 +250,13 @@ export function CandidateStatusPage() {
         </div>
         <Field label={t('csCodeLabel')} value={code} onChange={setCode} required />
         <SubmitButton status={status} label={t('csCheckStatus')} submittingLabel={t('crSubmitting')} />
-        {message && <p className="mt-4 rounded-xl bg-red-500/10 px-4 py-3 text-sm text-red-200">{message}</p>}
+        {message && <p className="mt-4 rounded-xl bg-[#ff4c56]/10 px-4 py-3 text-sm text-[#ff4c56]/90">{message}</p>}
         {result && (
-          <div className={`mt-4 rounded-2xl border p-4 ${result.approved ? 'border-emerald-400/25 bg-emerald-500/10' : 'border-amber-400/25 bg-amber-500/10'}`}>
+          <div className={`mt-4 rounded-2xl border p-4 ${result.approved ? 'border-[#00f5be]/25 bg-[#00f5be]/10' : 'border-[#ffd700]/25 bg-[#ffd700]/10'}`}>
             {result.approved ? (
               <>
                 <div className="flex items-start gap-3">
-                  <CheckCircle className="mt-1 flex-shrink-0 text-emerald-300" size={28} />
+                  <CheckCircle className="mt-1 flex-shrink-0 text-[#00f5be]" size={28} />
                   <div>
                     <h3 className="text-2xl font-black">{t('csCongrats')}</h3>
                     <p className="mt-1 text-sm leading-6 text-white/72">{t('csApprovedMessage')}</p>
@@ -264,7 +264,7 @@ export function CandidateStatusPage() {
                 </div>
                 {result.trainingGroup ? (
                   <div className="mt-3 rounded-2xl border border-white/10 bg-black/20 p-4">
-                    <p className="text-xs font-bold uppercase tracking-[0.18em] text-emerald-200">{t('csTrainingGroup')}</p>
+                    <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#00f5be]/90">{t('csTrainingGroup')}</p>
                     <p className="mt-1 text-lg font-black">{result.trainingGroup.name}</p>
                     {result.trainingGroup.metadata?.description && <p className="mt-1 text-sm text-white/60">{result.trainingGroup.metadata.description}</p>}
                     {result.trainingGroup.metadata?.telegramUrl && (
@@ -279,7 +279,7 @@ export function CandidateStatusPage() {
               </>
             ) : (
               <>
-                <ClipboardList className="mb-3 text-amber-300" size={28} />
+                <ClipboardList className="mb-3 text-[#ffd700]" size={28} />
                 <h3 className="text-xl font-black">{t('csStatusPrefix')} {getStatusLabel(result.status, t)}</h3>
                 <p className="mt-2 text-sm leading-6 text-white/72">{t('csInReview')}</p>
               </>
@@ -392,8 +392,8 @@ export function PayslipCarsFormPage() {
           <Field label="Number of reviews" type="number" value={form.reviewCount} onChange={(v) => update('reviewCount', v)} required />
           <Select label="Guide agent" value={form.guideAgent} onChange={(v) => update('guideAgent', v)} options={(config.guideAgents || []).map((agent: any) => agent.name)} required />
           <Select label="Payment method" value={form.paymentMethod} onChange={(v) => update('paymentMethod', v)} options={config.settings?.paymentMethods || ['Crypto', 'CashApp', 'Newton', 'Others']} required />
-          <div className="rounded-2xl border border-emerald-400/20 bg-emerald-500/10 p-4 md:col-span-2">
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-emerald-200">Amount to receive</p>
+          <div className="rounded-2xl border border-[#00f5be]/20 bg-[#00f5be]/10 p-4 md:col-span-2">
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#00f5be]/90">Amount to receive</p>
             <p className="mt-1 text-3xl font-black text-white">${amount.toFixed(2)}</p>
             <p className="mt-1 text-xs text-white/60">{reviewCount} reviews x ${ratePerReview.toFixed(2)}</p>
           </div>
@@ -407,7 +407,7 @@ export function PayslipCarsFormPage() {
           </div>
         </div>
         <SubmitButton status={status} label="Submit my participation" />
-        {message && <p className={`mt-4 rounded-xl px-4 py-3 text-sm ${status === 'success' ? 'bg-emerald-500/10 text-emerald-200' : 'bg-red-500/10 text-red-200'}`}>{message}</p>}
+        {message && <p className={`mt-4 rounded-xl px-4 py-3 text-sm ${status === 'success' ? 'bg-[#00f5be]/10 text-[#00f5be]/90' : 'bg-[#ff4c56]/10 text-[#ff4c56]/90'}`}>{message}</p>}
       </form>
       )}
     </FormsShell>
@@ -429,8 +429,8 @@ function ResultCard({
 }) {
   const { t } = useTranslation();
   return (
-    <div className="mx-auto w-full max-w-xl rounded-[2rem] border border-emerald-400/20 bg-[#1c181b]/95 p-6 text-center shadow-2xl backdrop-blur">
-      <CheckCircle className="mx-auto mb-4 text-emerald-300" size={44} />
+    <div className="mx-auto w-full max-w-xl rounded-[2rem] border border-[#00f5be]/20 bg-[#1c181b]/95 p-6 text-center shadow-2xl backdrop-blur">
+      <CheckCircle className="mx-auto mb-4 text-[#00f5be]" size={44} />
       <h2 className="text-2xl font-black">{title}</h2>
       <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-white/64">{message}</p>
       <div className="mt-5 flex items-center gap-2 rounded-2xl border border-white/10 bg-black/30 p-2">

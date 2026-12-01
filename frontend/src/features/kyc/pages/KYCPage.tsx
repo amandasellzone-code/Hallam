@@ -201,12 +201,12 @@ export function KYCPage() {  const { user, updateUser } = useApp();
     return (
       <div className="min-h-screen flex flex-col items-center justify-center px-6">
         <motion.div initial={{ scale: 0.8, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="glass-card p-8 text-center max-w-sm space-y-4">
-          <div className="w-16 h-16 rounded-full bg-green-500/20 flex items-center justify-center mx-auto"><CheckCircle size={32} className="text-green-400" /></div>
+          <div className="w-16 h-16 rounded-full bg-[#00f5be]/20 flex items-center justify-center mx-auto"><CheckCircle size={32} className="text-[#00f5be]" /></div>
           <h2 className="text-xl font-bold">{t('kycVerifiedHeading')}</h2>
           <p className="text-sm text-[var(--text-secondary)]">{t('kycVerifiedDesc')}</p>
           <div className="space-y-2">
             <button onClick={safeBack} className="btn-primary w-full">{t('kycBack')}</button>
-            <button onClick={revokeKyc} className="w-full py-3 rounded-xl text-sm font-medium bg-red-500/10 text-red-400 hover:bg-red-500/20 transition-colors border border-red-500/20">
+            <button onClick={revokeKyc} className="w-full py-3 rounded-xl text-sm font-medium bg-[#ff4c56]/10 text-[#ff4c56] hover:bg-[#ff4c56]/20 transition-colors border border-[#ff4c56]/20">
               <X size={14} className="inline mr-1" /> {t('kycRevokeBtn')}
             </button>
           </div>
@@ -267,9 +267,9 @@ export function KYCPage() {  const { user, updateUser } = useApp();
                   const age = calculateAge(newDob);
                   setAgeError(age > 0 && age < 16 ? t('kycAgeNote') : '');
                 }}
-                className={`w-full text-sm ${ageError ? 'border-red-500' : ''}`}
+                className={`w-full text-sm ${ageError ? 'border-[#ff4c56]' : ''}`}
               />
-              {ageError && <p className="text-xs text-red-400 mt-1 flex items-center gap-1"><AlertTriangle size={12} /> {ageError}</p>}
+              {ageError && <p className="text-xs text-[#ff4c56] mt-1 flex items-center gap-1"><AlertTriangle size={12} /> {ageError}</p>}
             </div>
             <div><label className="text-xs text-[var(--text-secondary)] mb-1 block">{t('kycPob')}</label><input value={personal.pob} onChange={e => setPersonal({ ...personal, pob: e.target.value })} placeholder={t('kycPobPlaceholder')} className="w-full text-sm" /></div>
             <div><label className="text-xs text-[var(--text-secondary)] mb-1 block">{t('kycNationality')}</label>
@@ -358,7 +358,7 @@ export function KYCPage() {  const { user, updateUser } = useApp();
             <div className="mb-4">
               <label className="text-xs text-[var(--text-secondary)] mb-2 block">{docType === 'passport' ? t('kycPassportCoverPage') : docType === 'drivers_license' ? t('kycLicenseFront') : t('kycIdFront')}</label>
               {uploads.doc1 ? (
-                <div className="relative"><img src={uploads.doc1} alt="doc1" className="w-full h-40 object-contain rounded-xl bg-black/30" /><button onClick={() => setUploads(p => ({ ...p, doc1: '' }))} className="absolute top-2 right-2 p-1 bg-red-500/80 rounded-full text-white"><X size={14} /></button></div>
+                <div className="relative"><img src={uploads.doc1} alt="doc1" className="w-full h-40 object-contain rounded-xl bg-black/30" /><button onClick={() => setUploads(p => ({ ...p, doc1: '' }))} className="absolute top-2 right-2 p-1 bg-[#ff4c56]/80 rounded-full text-white"><X size={14} /></button></div>
               ) : (
                 <div className="border-2 border-dashed border-[var(--border-color)] rounded-xl p-6 text-center hover:border-[var(--accent-primary)]/50 transition-colors relative">
                   {!isNativeCameraAvailable() && <input type="file" accept="image/*" onChange={e => handleFile('doc1', e.target.files?.[0] || null)} className="absolute inset-0 w-full h-full opacity-0 cursor-pointer" />}
@@ -376,7 +376,7 @@ export function KYCPage() {  const { user, updateUser } = useApp();
             <div className="mb-4">
               <label className="text-xs text-[var(--text-secondary)] mb-2 block">{docType === 'passport' ? t('kycPassportDataPage') : docType === 'drivers_license' ? t('kycLicenseBack') : t('kycIdBack')}</label>
               {uploads.doc2 ? (
-                <div className="relative"><img src={uploads.doc2} alt="doc2" className="w-full h-40 object-contain rounded-xl bg-black/30" /><button onClick={() => setUploads(p => ({ ...p, doc2: '' }))} className="absolute top-2 right-2 p-1 bg-red-500/80 rounded-full text-white"><X size={14} /></button></div>
+                <div className="relative"><img src={uploads.doc2} alt="doc2" className="w-full h-40 object-contain rounded-xl bg-black/30" /><button onClick={() => setUploads(p => ({ ...p, doc2: '' }))} className="absolute top-2 right-2 p-1 bg-[#ff4c56]/80 rounded-full text-white"><X size={14} /></button></div>
               ) : (
                 <div className="border-2 border-dashed border-[var(--border-color)] rounded-xl p-6 text-center hover:border-[var(--accent-primary)]/50 transition-colors relative">
                   {!isNativeCameraAvailable() && <input type="file" accept="image/*" onChange={e => handleFile('doc2', e.target.files?.[0] || null)} className="absolute inset-0 w-full h-full opacity-0 cursor-pointer" />}
@@ -394,7 +394,7 @@ export function KYCPage() {  const { user, updateUser } = useApp();
             <div>
               <label className="text-xs text-[var(--text-secondary)] mb-2 block">{t('kycSelfieLabel')}</label>
               {uploads.selfie ? (
-                <div className="relative"><img src={uploads.selfie} alt="selfie" className="w-full h-40 object-contain rounded-xl bg-black/30" /><button onClick={() => setUploads(p => ({ ...p, selfie: '' }))} className="absolute top-2 right-2 p-1 bg-red-500/80 rounded-full text-white"><X size={14} /></button></div>
+                <div className="relative"><img src={uploads.selfie} alt="selfie" className="w-full h-40 object-contain rounded-xl bg-black/30" /><button onClick={() => setUploads(p => ({ ...p, selfie: '' }))} className="absolute top-2 right-2 p-1 bg-[#ff4c56]/80 rounded-full text-white"><X size={14} /></button></div>
               ) : (
                 <div className="border-2 border-dashed border-[var(--border-color)] rounded-xl p-6 text-center hover:border-[var(--accent-primary)]/50 transition-colors relative">
                   {!isNativeCameraAvailable() && <input type="file" accept="image/*" onChange={e => handleFile('selfie', e.target.files?.[0] || null)} className="absolute inset-0 w-full h-full opacity-0 cursor-pointer" />}
@@ -442,7 +442,7 @@ export function KYCPage() {  const { user, updateUser } = useApp();
                 {uploads.selfie && <img src={uploads.selfie} alt="" className="h-16 object-cover rounded" />}
               </div>
             </div>
-            {kycError && <p className="text-xs text-amber-300 bg-amber-500/10 border border-amber-500/20 rounded-xl p-3">{kycError}</p>}
+            {kycError && <p className="text-xs text-[#ffd700] bg-[#ffd700]/10 border border-[#ffd700]/20 rounded-xl p-3">{kycError}</p>}
             <button onClick={handleSubmit} disabled={kycSubmitting} className="btn-primary w-full py-4 disabled:opacity-60">{kycSubmitting ? t('kycSubmitting') : t('kycSubmitForReview')}</button>
           </div>
         </motion.div>

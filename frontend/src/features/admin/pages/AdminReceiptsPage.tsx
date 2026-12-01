@@ -111,7 +111,7 @@ export function AdminReceiptsPage() {
     <div className="space-y-5">
       <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
         <div>
-          <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-purple-300">ReceiptLab</p>
+          <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#9130ff]">ReceiptLab</p>
           <h1 className="mt-1 text-2xl font-black">Receipt license management</h1>
           <p className="mt-1 text-sm text-[var(--text-muted)]">Generate, assign, suspend, revoke, and track ReceiptLab license keys from Hallam Station.</p>
         </div>
@@ -131,7 +131,7 @@ export function AdminReceiptsPage() {
 
       <div className="rounded-2xl border border-white/[0.06] bg-[#221d21] p-4">
         <div className="mb-3 flex items-center gap-2">
-          <KeyRound size={18} className="text-purple-300" />
+          <KeyRound size={18} className="text-[#9130ff]" />
           <h2 className="font-black">Generate a license</h2>
         </div>
         <div className="grid gap-3 md:grid-cols-[180px_1fr_1fr_auto]">
@@ -147,12 +147,12 @@ export function AdminReceiptsPage() {
             <span className="mb-1 block text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--text-muted)]">Notes</span>
             <input value={form.notes} onChange={(e) => setForm((prev) => ({ ...prev, notes: e.target.value }))} placeholder="Optional internal note" className="w-full rounded-xl border border-white/[0.06] bg-[#1c181b] px-3 py-2 text-sm outline-none" />
           </label>
-          <button onClick={createLicense} className="admin-btn self-end bg-purple-500/20 text-purple-100 hover:bg-purple-500/30">
+          <button onClick={createLicense} className="admin-btn self-end bg-[#9130ff]/20 text-[#9130ff]/80 hover:bg-[#9130ff]/30">
             <Plus size={14} /> Generate
           </button>
         </div>
-        {message && <p className="mt-3 rounded-xl bg-emerald-500/10 px-3 py-2 text-sm text-emerald-200">{message}</p>}
-        {error && <p className="mt-3 rounded-xl bg-red-500/10 px-3 py-2 text-sm text-red-200">{error}</p>}
+        {message && <p className="mt-3 rounded-xl bg-[#00f5be]/10 px-3 py-2 text-sm text-[#00f5be]/90">{message}</p>}
+        {error && <p className="mt-3 rounded-xl bg-[#ff4c56]/10 px-3 py-2 text-sm text-[#ff4c56]/90">{error}</p>}
       </div>
 
       <div className="overflow-hidden rounded-2xl border border-white/[0.06] bg-[#221d21]">
@@ -195,11 +195,11 @@ export function AdminReceiptsPage() {
               <div>
                 {user.license ? (
                   <>
-                    <p className="font-mono text-xs font-black text-purple-200">{user.license.key}</p>
-                    <p className="mt-1 text-xs text-emerald-300">{user.license.status} until {new Date(user.license.expiresAt).toLocaleDateString()}</p>
+                    <p className="font-mono text-xs font-black text-[#9130ff]/90">{user.license.key}</p>
+                    <p className="mt-1 text-xs text-[#00f5be]">{user.license.status} until {new Date(user.license.expiresAt).toLocaleDateString()}</p>
                   </>
                 ) : (
-                  <p className="text-xs text-yellow-200">No active license</p>
+                  <p className="text-xs text-[#ffd700]/90">No active license</p>
                 )}
               </div>
               <p className="text-xs text-[var(--text-muted)]">{user.lastLoginAt ? new Date(user.lastLoginAt).toLocaleString() : 'Never'}</p>
@@ -243,7 +243,7 @@ function LicenseRow({
   return (
     <div className="grid grid-cols-[1.4fr_120px_1fr_150px_1.2fr_150px] gap-3 px-4 py-3 text-sm">
       <div>
-        <button onClick={() => navigator.clipboard?.writeText(license.key)} className="inline-flex items-center gap-2 font-mono font-black text-purple-200 hover:text-purple-100">
+        <button onClick={() => navigator.clipboard?.writeText(license.key)} className="inline-flex items-center gap-2 font-mono font-black text-[#9130ff]/90 hover:text-[#9130ff]/80">
           {license.key} <Copy size={13} />
         </button>
         {license.usedBy && <p className="mt-1 text-xs text-[var(--text-muted)]">Used by {license.usedBy}</p>}
@@ -255,10 +255,10 @@ function LicenseRow({
       <input type="date" value={draft.expiresAt} onChange={(e) => setDraft((prev) => ({ ...prev, expiresAt: e.target.value }))} className="rounded-lg border border-white/[0.06] bg-[#1c181b] px-2 py-2 text-xs outline-none" />
       <input value={draft.notes} onChange={(e) => setDraft((prev) => ({ ...prev, notes: e.target.value }))} className="rounded-lg border border-white/[0.06] bg-[#1c181b] px-2 py-2 text-xs outline-none" />
       <div className="flex gap-2">
-        <button onClick={() => void onUpdate(license, draft)} className="admin-btn bg-blue-500/15 text-blue-200 hover:bg-blue-500/25">
+        <button onClick={() => void onUpdate(license, draft)} className="admin-btn bg-[#0066ff]/15 text-[#0066ff]/90 hover:bg-[#0066ff]/25">
           <Save size={13} /> Save
         </button>
-        <button onClick={() => void onDelete(license)} className="admin-btn bg-red-500/10 text-red-200 hover:bg-red-500/20">
+        <button onClick={() => void onDelete(license)} className="admin-btn bg-[#ff4c56]/10 text-[#ff4c56]/90 hover:bg-[#ff4c56]/20">
           <Trash2 size={13} />
         </button>
       </div>

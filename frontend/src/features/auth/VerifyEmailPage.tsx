@@ -42,8 +42,8 @@ export default function VerifyEmailPage() {
       <div className="w-full max-w-md rounded-2xl border border-white/10 bg-[#221d21] p-6 text-center shadow-xl">
         <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-white/5">
           {status === 'loading' && <Loader2 className="animate-spin text-[var(--accent-primary)]" size={28} />}
-          {status === 'success' && <CheckCircle className="text-green-400" size={28} />}
-          {status === 'error' && <AlertTriangle className="text-red-400" size={28} />}
+          {status === 'success' && <CheckCircle className="text-[#00f5be]" size={28} />}
+          {status === 'error' && <AlertTriangle className="text-[#ff4c56]" size={28} />}
         </div>
 
         <h1 className="text-xl font-bold mb-2">

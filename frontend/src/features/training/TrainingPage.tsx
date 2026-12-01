@@ -81,27 +81,27 @@ export default function TrainingPage() {
   };
   return <section className="mx-auto max-w-3xl p-4 space-y-4">
     <h1 className="text-2xl font-bold">{user?.trainingSessionId ? copy("Ma formation") : copy("Start my training")}</h1>
-    {error && <p role="alert" className="rounded-xl bg-red-500/10 p-3 text-red-300">{error}</p>}
+    {error && <p role="alert" className="rounded-xl bg-[#ff4c56]/10 p-3 text-[#ff4c56]">{error}</p>}
     {!status && !error && <p>{copy("Chargement…")}</p>}
     {status && !status.enabled && <p>{copy("Les formations ne sont pas encore disponibles.")}</p>}
     {status?.completed && <p>{copy("Votre formation est clôturée. Vous avez retrouvé votre compte personnel.")}</p>}
-    {session?.status === 'pending' && <section className="overflow-hidden rounded-2xl border border-violet-300/20 bg-gradient-to-br from-violet-500/10 via-[#2b2529] to-[#1c181b] shadow-lg">
+    {session?.status === 'pending' && <section className="overflow-hidden rounded-2xl border border-[#9130ff]/20 bg-gradient-to-br from-[#9130ff]/10 via-[#2b2529] to-[#1c181b] shadow-lg">
       <div className="p-5 sm:p-6">
         <div className="mb-5 flex items-center gap-3">
-          <div className="rounded-xl border border-violet-300/20 bg-violet-400/10 p-3 text-violet-200"><GraduationCap size={24} aria-hidden="true" /></div>
-          <div><p className="text-xs text-violet-200/70">{copy("Votre mentor")}</p><p className="font-semibold text-white">{selectedMentor?.name || copy("Mentor sélectionné")}</p></div>
-          <span className="ml-auto flex items-center gap-1.5 rounded-full border border-amber-300/20 bg-amber-300/10 px-3 py-1 text-xs text-amber-200"><Clock3 size={13} aria-hidden="true" />{copy("En attente")}</span>
+          <div className="rounded-xl border border-[#9130ff]/20 bg-[#9130ff]/10 p-3 text-[#9130ff]/90"><GraduationCap size={24} aria-hidden="true" /></div>
+          <div><p className="text-xs text-[#9130ff]/70">{copy("Votre mentor")}</p><p className="font-semibold text-white">{selectedMentor?.name || copy("Mentor sélectionné")}</p></div>
+          <span className="ml-auto flex items-center gap-1.5 rounded-full border border-[#ffd700]/20 bg-[#ffd700]/10 px-3 py-1 text-xs text-[#ffd700]/90"><Clock3 size={13} aria-hidden="true" />{copy("En attente")}</span>
         </div>
         <div role="status"><h2 className="text-lg font-semibold text-white">{copy("Awaiting mentor approval")}</h2>
-          <p className="mt-2 text-sm leading-6 text-violet-100/75">{copy("Votre demande a bien été transmise. Patientez pendant que votre mentor autorise l’accès à son compte. Vous pourrez commencer votre formation dès son accord.")}</p></div>
+          <p className="mt-2 text-sm leading-6 text-[#9130ff]/75">{copy("Votre demande a bien été transmise. Patientez pendant que votre mentor autorise l’accès à son compte. Vous pourrez commencer votre formation dès son accord.")}</p></div>
         <div className="mt-5 flex flex-wrap gap-3">
-          <button disabled={busy} onClick={() => run(async () => {})} className="flex items-center gap-2 rounded-xl border border-violet-300/20 bg-white/5 px-4 py-2.5 text-sm text-violet-100 hover:bg-white/10 disabled:opacity-50"><RefreshCw size={15} aria-hidden="true" />{copy("Actualiser le statut")}</button>
-          <button disabled={busy} onClick={cancelRequest} className="rounded-xl px-4 py-2.5 text-sm text-violet-200/80 underline-offset-4 hover:text-white hover:underline disabled:opacity-50">{busy ? copy("Veuillez patienter…") : copy("Annuler la demande")}</button>
+          <button disabled={busy} onClick={() => run(async () => {})} className="flex items-center gap-2 rounded-xl border border-[#9130ff]/20 bg-white/5 px-4 py-2.5 text-sm text-[#9130ff]/80 hover:bg-white/10 disabled:opacity-50"><RefreshCw size={15} aria-hidden="true" />{copy("Actualiser le statut")}</button>
+          <button disabled={busy} onClick={cancelRequest} className="rounded-xl px-4 py-2.5 text-sm text-[#9130ff]/80 underline-offset-4 hover:text-white hover:underline disabled:opacity-50">{busy ? copy("Veuillez patienter…") : copy("Annuler la demande")}</button>
         </div>
       </div>
-      <p className="border-t border-white/5 bg-black/10 px-5 py-3 text-xs leading-5 text-violet-200/60 sm:px-6">{copy("Vous avez choisi le mauvais mentor ? Annulez votre demande pour revenir à la liste et en sélectionner un autre.")}</p>
+      <p className="border-t border-white/5 bg-black/10 px-5 py-3 text-xs leading-5 text-[#9130ff]/60 sm:px-6">{copy("Vous avez choisi le mauvais mentor ? Annulez votre demande pour revenir à la liste et en sélectionner un autre.")}</p>
     </section>}
-    {session?.status === 'approved' && <div className="glass-card p-4 space-y-3"><p>{copy("Access approved. Copy your training access code, then use it to open your mentor’s account.")}</p><div className="rounded-xl border border-violet-300/20 bg-black/20 p-3 font-mono text-lg tracking-widest text-violet-100">{status.accessCode || copy("Code unavailable")}</div><div className="flex flex-wrap gap-3"><button className="btn-secondary" disabled={!status.accessCode || busy} onClick={() => status.accessCode && navigator.clipboard?.writeText(status.accessCode)}>{copy("Copy access code")}</button><button className="btn-primary" disabled={!status.accessCode || busy} onClick={() => void startCodeLogin()}>{copy("Start my training")}</button></div></div>}
+    {session?.status === 'approved' && <div className="glass-card p-4 space-y-3"><p>{copy("Access approved. Copy your training access code, then use it to open your mentor’s account.")}</p><div className="rounded-xl border border-[#9130ff]/20 bg-black/20 p-3 font-mono text-lg tracking-widest text-[#9130ff]/80">{status.accessCode || copy("Code unavailable")}</div><div className="flex flex-wrap gap-3"><button className="btn-secondary" disabled={!status.accessCode || busy} onClick={() => status.accessCode && navigator.clipboard?.writeText(status.accessCode)}>{copy("Copy access code")}</button><button className="btn-primary" disabled={!status.accessCode || busy} onClick={() => void startCodeLogin()}>{copy("Start my training")}</button></div></div>}
     {session?.status === 'active' && !user?.isMentorAccount && <div className="glass-card p-4 space-y-3">
       <p>{copy("Your mentor training is active. Your personal account remains available while the training is in progress.")}</p>
       <p className="break-all font-mono select-all">{status?.accessCode}</p>
@@ -116,7 +116,7 @@ export default function TrainingPage() {
     {status?.enabled && status.eligible !== false && !session && mentors.length === 0 && <p>{copy("Aucun mentor disponible pour le moment.")}</p>}
     {status?.enabled && status.eligible !== false && !session && mentors.map(mentor => <article key={mentor.id} className="glass-card p-4 space-y-3">
       <button className="text-lg font-bold text-[var(--accent-primary)]" onClick={() => setSelected(selected === mentor.id ? '' : mentor.id)}>{mentor.name}</button>
-      <p>{mentor.country} · {mentor.experienceYears} {copy("an(s) d’expérience")}</p><p className="text-yellow-300" aria-label={`${mentor.rating} étoiles`}>{[0, 1, 2, 3, 4].map(i => <span key={i}>{i + 0.5 <= mentor.rating ? '★' : '☆'}</span>)} <span className="text-xs text-white/60">{mentor.rating}/5</span></p>
+      <p>{mentor.country} · {mentor.experienceYears} {copy("an(s) d’expérience")}</p><p className="text-[#ffd700]" aria-label={`${mentor.rating} étoiles`}>{[0, 1, 2, 3, 4].map(i => <span key={i}>{i + 0.5 <= mentor.rating ? '★' : '☆'}</span>)} <span className="text-xs text-white/60">{mentor.rating}/5</span></p>
       <p className="text-sm text-[var(--text-secondary)]">{mentor.trainees} {copy("filleul(s)")} · {mentor.occupied ? copy("Compte actuellement occupé") : copy("Compte disponible")}</p>
       {selected === mentor.id && <div className="border-t border-white/10 pt-3 space-y-3"><p>{copy("Compte")} {copy(mentor.accountLabel)}</p><button disabled={busy} className="btn-primary" onClick={() => run(() => trainingApi.request(mentor.id))}>{copy("Demander l’accès")}</button></div>}
     </article>)}

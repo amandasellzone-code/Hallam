@@ -68,21 +68,21 @@ import {
 
 export function AdminDashboard({ stats, revenueData, users, usersSource, usersError }: { stats: any; revenueData: any[]; users: any[]; usersSource?: 'backend' | 'local'; usersError?: string }) {
   const statCards = [
-    { label: 'Total Users', value: stats.totalUsers.toLocaleString(), meta: 'Real accounts', icon: Users, color: 'text-blue-400', bg: 'bg-blue-500/10' },
-    { label: 'Active Users', value: stats.activeUsers.toLocaleString(), meta: 'Not suspended', icon: UserCheck, color: 'text-green-400', bg: 'bg-green-500/10' },
+    { label: 'Total Users', value: stats.totalUsers.toLocaleString(), meta: 'Real accounts', icon: Users, color: 'text-[#0066ff]', bg: 'bg-[#0066ff]/10' },
+    { label: 'Active Users', value: stats.activeUsers.toLocaleString(), meta: 'Not suspended', icon: UserCheck, color: 'text-[#00f5be]', bg: 'bg-[#00f5be]/10' },
     { label: 'Total Balance', value: `$${stats.totalBalance.toLocaleString()}`, meta: 'Approved funds', icon: DollarSign, color: 'text-[var(--accent-primary)]', bg: 'bg-[var(--accent-primary)]/10' },
-    { label: 'Total Profit', value: `$${stats.totalProfit.toLocaleString()}`, meta: 'Credited profit', icon: TrendingUp, color: 'text-emerald-400', bg: 'bg-emerald-500/10' },
-    { label: 'Pending KYC', value: stats.pendingKyc.toString(), meta: 'Needs review', icon: Shield, color: 'text-orange-400', bg: 'bg-orange-500/10' },
-    { label: 'Open Tickets', value: stats.openTickets.toString(), meta: 'Support queue', icon: MessageCircle, color: 'text-purple-400', bg: 'bg-purple-500/10' },
-    { label: 'Suspended', value: stats.suspendedUsers.toString(), meta: 'Restricted', icon: UserX, color: 'text-red-400', bg: 'bg-red-500/10' },
-    { label: 'Avg Balance', value: `$${stats.avgBalance.toLocaleString()}`, meta: 'Per user', icon: BarChart3, color: 'text-cyan-400', bg: 'bg-cyan-500/10' },
+    { label: 'Total Profit', value: `$${stats.totalProfit.toLocaleString()}`, meta: 'Credited profit', icon: TrendingUp, color: 'text-[#00f5be]', bg: 'bg-[#00f5be]/10' },
+    { label: 'Pending KYC', value: stats.pendingKyc.toString(), meta: 'Needs review', icon: Shield, color: 'text-[#ffd700]', bg: 'bg-[#ffd700]/10' },
+    { label: 'Open Tickets', value: stats.openTickets.toString(), meta: 'Support queue', icon: MessageCircle, color: 'text-[#9130ff]', bg: 'bg-[#9130ff]/10' },
+    { label: 'Suspended', value: stats.suspendedUsers.toString(), meta: 'Restricted', icon: UserX, color: 'text-[#ff4c56]', bg: 'bg-[#ff4c56]/10' },
+    { label: 'Avg Balance', value: `$${stats.avgBalance.toLocaleString()}`, meta: 'Per user', icon: BarChart3, color: 'text-[#06daf6]', bg: 'bg-[#06daf6]/10' },
   ];
-  const getStatusBadge = (s: string) => s === 'active' ? 'bg-green-500/15 text-green-400' : s === 'suspended' ? 'bg-red-500/15 text-red-400' : 'bg-orange-500/15 text-orange-400';
+  const getStatusBadge = (s: string) => s === 'active' ? 'bg-[#00f5be]/15 text-[#00f5be]' : s === 'suspended' ? 'bg-[#ff4c56]/15 text-[#ff4c56]' : 'bg-[#ffd700]/15 text-[#ffd700]';
 
   return (
     <div className="space-y-6">
       {usersSource === 'local' && usersError && (
-        <div className="rounded-xl border border-orange-500/20 bg-orange-500/10 px-4 py-3 text-xs text-orange-300">
+        <div className="rounded-xl border border-[#ffd700]/20 bg-[#ffd700]/10 px-4 py-3 text-xs text-[#ffd700]">
           Backend users unavailable. Showing local fallback. {usersError}
         </div>
       )}
@@ -180,8 +180,8 @@ const [selectedUser, setSelectedUser] = useState<any | null>(null);
     return sortDir === 'asc' ? (Number(va) || 0) - (Number(vb) || 0) : (Number(vb) || 0) - (Number(va) || 0);
   });
 
-    const getStatusBadge = (s: string) => s === 'active' ? 'bg-green-500/15 text-green-400' : s === 'suspended' ? 'bg-red-500/15 text-red-400' : 'bg-orange-500/15 text-orange-400';
-    const getKycBadge = (s: string) => s === 'approved' ? 'bg-green-500/15 text-green-400' : s === 'pending' ? 'bg-orange-500/15 text-orange-400' : s === 'rejected' ? 'bg-red-500/15 text-red-400' : 'bg-white/5 text-[var(--text-muted)]';
+    const getStatusBadge = (s: string) => s === 'active' ? 'bg-[#00f5be]/15 text-[#00f5be]' : s === 'suspended' ? 'bg-[#ff4c56]/15 text-[#ff4c56]' : 'bg-[#ffd700]/15 text-[#ffd700]';
+    const getKycBadge = (s: string) => s === 'approved' ? 'bg-[#00f5be]/15 text-[#00f5be]' : s === 'pending' ? 'bg-[#ffd700]/15 text-[#ffd700]' : s === 'rejected' ? 'bg-[#ff4c56]/15 text-[#ff4c56]' : 'bg-white/5 text-[var(--text-muted)]';
 
     const handleUserUpdate = async (id: string, data: any) => {
     const updated = await onUserUpdate(id, data);
@@ -199,7 +199,7 @@ const [selectedUser, setSelectedUser] = useState<any | null>(null);
 
   return (
     <div className="space-y-4">
-      <div className={`rounded-xl border px-4 py-3 text-xs ${!usersError && usersSource === 'backend' ? 'border-green-500/20 bg-green-500/10 text-green-300' : 'border-orange-500/20 bg-orange-500/10 text-orange-300'}`}>
+      <div className={`rounded-xl border px-4 py-3 text-xs ${!usersError && usersSource === 'backend' ? 'border-[#00f5be]/20 bg-[#00f5be]/10 text-[#00f5be]' : 'border-[#ffd700]/20 bg-[#ffd700]/10 text-[#ffd700]'}`}>
         {usersError || 'User list updates automatically every 30 seconds.'}
       </div>
       {/* Filters */}
@@ -255,16 +255,16 @@ const [selectedUser, setSelectedUser] = useState<any | null>(null);
                       <div>
                         <p className="text-sm font-medium">{u.username || u.name || 'User'}</p>
                         <p className="text-[10px] text-[var(--text-muted)]">{u.email}</p>
-                        {u.isDefaultTeamUser && <p className="mt-0.5 inline-flex rounded-full bg-purple-500/10 px-2 py-0.5 text-[9px] font-bold text-purple-300">Default team user</p>}
+                        {u.isDefaultTeamUser && <p className="mt-0.5 inline-flex rounded-full bg-[#9130ff]/10 px-2 py-0.5 text-[9px] font-bold text-[#9130ff]">Default team user</p>}
                         {u.legalName && <p className="text-[10px] text-[var(--text-muted)]">KYC: {u.legalName}</p>}
                       </div>
                     </div>
                   </td>
                   <td className="px-4 py-3"><span className="text-xs font-bold accent-text-gradient">VIP{u.vip}</span></td>
-                  <td className={`px-4 py-3 text-sm font-semibold ${(Number(u.balance) || 0) < 0 ? 'text-red-300' : 'text-white'}`}>
+                  <td className={`px-4 py-3 text-sm font-semibold ${(Number(u.balance) || 0) < 0 ? 'text-[#ff4c56]' : 'text-white'}`}>
                     ${(Number(u.balance) || 0).toLocaleString()}
                   </td>
-                  <td className={`px-4 py-3 text-sm font-semibold ${(Number(u.frozenBalance) || 0) > 0 ? 'text-cyan-300' : 'text-[var(--text-muted)]'}`}>
+                  <td className={`px-4 py-3 text-sm font-semibold ${(Number(u.frozenBalance) || 0) > 0 ? 'text-[#06daf6]' : 'text-[var(--text-muted)]'}`}>
                     ${(Number(u.frozenBalance) || 0).toLocaleString()}
                   </td>
                   <td className="px-4 py-3 min-w-[130px]">
@@ -279,13 +279,13 @@ const [selectedUser, setSelectedUser] = useState<any | null>(null);
                         <div className="space-y-1.5">
                           <div className="flex items-center justify-between gap-2">
                             <span className="text-xs font-bold text-white">Sequence 1: {completed}/{total}</span>
-                            {active > 0 && <span className="rounded-full bg-blue-500/10 px-1.5 py-0.5 text-[9px] font-semibold text-blue-300">active</span>}
+                            {active > 0 && <span className="rounded-full bg-[#0066ff]/10 px-1.5 py-0.5 text-[9px] font-semibold text-[#0066ff]">active</span>}
                           </div>
                           <p className="text-[9px] text-[var(--text-muted)]">
                             {active > 0 ? `Campaign #${current} pending completion` : `${completed}/${total} completed`}
                           </p>
                           <div className="h-1.5 rounded-full bg-white/[0.06] overflow-hidden">
-                            <div className="h-full rounded-full bg-gradient-to-r from-purple-400 to-cyan-300" style={{ width: `${percent}%` }} />
+                            <div className="h-full rounded-full bg-gradient-to-r from-[#9130ff] to-[#06daf6]" style={{ width: `${percent}%` }} />
                           </div>
                         </div>
                       );
@@ -297,10 +297,10 @@ const [selectedUser, setSelectedUser] = useState<any | null>(null);
                   <td className="px-4 py-3 text-xs text-[var(--text-muted)]">{u.joinDate}</td>
                   <td className="px-4 py-3">
                     <div className="flex items-center justify-end gap-1" onClick={e => e.stopPropagation()}>
-                      <button onClick={() => onSuspend(u.id, u.status === 'suspended')} className={`p-1.5 rounded-lg ${u.status === 'active' ? 'hover:bg-orange-500/15 text-orange-400' : 'hover:bg-green-500/15 text-green-400'} transition-colors`} title={u.status === 'active' ? 'Suspend' : 'Activate'}>
+                      <button onClick={() => onSuspend(u.id, u.status === 'suspended')} className={`p-1.5 rounded-lg ${u.status === 'active' ? 'hover:bg-[#ffd700]/15 text-[#ffd700]' : 'hover:bg-[#00f5be]/15 text-[#00f5be]'} transition-colors`} title={u.status === 'active' ? 'Suspend' : 'Activate'}>
                         {u.status === 'active' ? <Lock size={14} /> : <Unlock size={14} />}
                       </button>
-                      <button onClick={() => onDelete(u.id)} className="p-1.5 rounded-lg hover:bg-red-500/15 text-red-400 transition-colors" title="Delete"><Trash2 size={14} /></button>
+                      <button onClick={() => onDelete(u.id)} className="p-1.5 rounded-lg hover:bg-[#ff4c56]/15 text-[#ff4c56] transition-colors" title="Delete"><Trash2 size={14} /></button>
                     </div>
                   </td>
                 </tr>
@@ -620,8 +620,8 @@ const sequencePercent = Math.min(100, Math.round((sequenceCompleted / sequenceTo
     savedPayoutAccess.mobile !== form.payoutMethodAccess.mobile ||
     savedPayoutAccess.bank !== form.payoutMethodAccess.bank;
 
-  const getStatusBadge = (s: string) => s === 'active' ? 'bg-green-500/15 text-green-400' : s === 'suspended' ? 'bg-red-500/15 text-red-400' : 'bg-orange-500/15 text-orange-400';
-  const getKycBadge = (s: string) => s === 'approved' ? 'bg-green-500/15 text-green-400' : s === 'pending' ? 'bg-orange-500/15 text-orange-400' : s === 'rejected' ? 'bg-red-500/15 text-red-400' : 'bg-white/5 text-[var(--text-muted)]';
+  const getStatusBadge = (s: string) => s === 'active' ? 'bg-[#00f5be]/15 text-[#00f5be]' : s === 'suspended' ? 'bg-[#ff4c56]/15 text-[#ff4c56]' : 'bg-[#ffd700]/15 text-[#ffd700]';
+  const getKycBadge = (s: string) => s === 'approved' ? 'bg-[#00f5be]/15 text-[#00f5be]' : s === 'pending' ? 'bg-[#ffd700]/15 text-[#ffd700]' : s === 'rejected' ? 'bg-[#ff4c56]/15 text-[#ff4c56]' : 'bg-white/5 text-[var(--text-muted)]';
 
   const handleSave = async () => {
     setSavingUser(true);
@@ -1064,7 +1064,7 @@ const sequencePercent = Math.min(100, Math.round((sequenceCompleted / sequenceTo
             <div className="rounded-xl border border-white/[0.06] bg-[#221d21] p-4">
               <div className="mb-3 flex items-center justify-between gap-3">
                 <div>
-                  <h4 className="text-sm font-bold flex items-center gap-2"><Users size={16} className="text-purple-300" /> User Team View</h4>
+                  <h4 className="text-sm font-bold flex items-center gap-2"><Users size={16} className="text-[#9130ff]" /> User Team View</h4>
                   <p className="text-[10px] text-[var(--text-muted)]">Live backend view for {user.username || user.email}. This mirrors what the user sees in the Team section.</p>
                 </div>
                 <button onClick={loadUserTeam} disabled={teamLoading} className="rounded-lg bg-white/5 px-2.5 py-1.5 text-[10px] font-semibold text-[var(--text-secondary)] hover:text-white disabled:opacity-60">
@@ -1072,7 +1072,7 @@ const sequencePercent = Math.min(100, Math.round((sequenceCompleted / sequenceTo
                 </button>
               </div>
 
-              {teamError && <div className="mb-3 rounded-lg border border-red-500/20 bg-red-500/10 px-3 py-2 text-xs text-red-300">{teamError}</div>}
+              {teamError && <div className="mb-3 rounded-lg border border-[#ff4c56]/20 bg-[#ff4c56]/10 px-3 py-2 text-xs text-[#ff4c56]">{teamError}</div>}
 
               <div className="grid grid-cols-2 gap-2 md:grid-cols-5">
                 <div className="rounded-lg bg-white/[0.03] p-3">
@@ -1080,7 +1080,7 @@ const sequencePercent = Math.min(100, Math.round((sequenceCompleted / sequenceTo
                   <p className="text-[10px] text-[var(--text-muted)]">Team Members</p>
                 </div>
                 <div className="rounded-lg bg-white/[0.03] p-3">
-                  <p className="text-lg font-bold text-green-300">{teamMembers.filter(member => member.kycVerified || member.kycStatus === 'approved').length}</p>
+                  <p className="text-lg font-bold text-[#00f5be]">{teamMembers.filter(member => member.kycVerified || member.kycStatus === 'approved').length}</p>
                   <p className="text-[10px] text-[var(--text-muted)]">KYC Approved</p>
                 </div>
                 <div className="rounded-lg bg-white/[0.03] p-3">
@@ -1092,7 +1092,7 @@ const sequencePercent = Math.min(100, Math.round((sequenceCompleted / sequenceTo
                   <p className="text-[10px] text-[var(--text-muted)]">Team Balance</p>
                 </div>
                 <div className="rounded-lg bg-white/[0.03] p-3">
-                  <p className="text-lg font-bold text-green-300">${formatAdminMoney(teamMembers.reduce((sum, member) => sum + (Number(member.totalProfit) || 0), 0))}</p>
+                  <p className="text-lg font-bold text-[#00f5be]">${formatAdminMoney(teamMembers.reduce((sum, member) => sum + (Number(member.totalProfit) || 0), 0))}</p>
                   <p className="text-[10px] text-[var(--text-muted)]">Team Profit</p>
                 </div>
               </div>
@@ -1115,15 +1115,15 @@ const sequencePercent = Math.min(100, Math.round((sequenceCompleted / sequenceTo
                             <p className="truncate text-sm font-bold">{member.username || 'Team member'}</p>
                             <p className="text-[10px] text-[var(--text-muted)]">Joined {member.joinedAt ? new Date(member.joinedAt).toLocaleDateString() : 'N/A'}</p>
                             <div className="mt-2 flex flex-wrap gap-2">
-                              <span className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${balance < 0 ? 'bg-red-500/15 text-red-300' : 'bg-green-500/15 text-green-300'}`}>Balance ${formatAdminMoney(balance)}</span>
-                              <span className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${frozen > 0 ? 'bg-cyan-500/15 text-cyan-300' : 'bg-white/5 text-[var(--text-muted)]'}`}>Frozen ${formatAdminMoney(frozen)}</span>
-                              <span className="rounded-full bg-green-500/15 px-2 py-0.5 text-[10px] font-semibold text-green-300">Profit ${formatAdminMoney(member.totalProfit)}</span>
+                              <span className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${balance < 0 ? 'bg-[#ff4c56]/15 text-[#ff4c56]' : 'bg-[#00f5be]/15 text-[#00f5be]'}`}>Balance ${formatAdminMoney(balance)}</span>
+                              <span className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${frozen > 0 ? 'bg-[#06daf6]/15 text-[#06daf6]' : 'bg-white/5 text-[var(--text-muted)]'}`}>Frozen ${formatAdminMoney(frozen)}</span>
+                              <span className="rounded-full bg-[#00f5be]/15 px-2 py-0.5 text-[10px] font-semibold text-[#00f5be]">Profit ${formatAdminMoney(member.totalProfit)}</span>
                             </div>
                           </div>
                           <div className="shrink-0 text-right">
                             <p className="text-xs font-bold text-[var(--accent-primary)]">VIP {Number(member.vipLevel) || 0}</p>
                             <p className="mt-1 text-xs font-bold">{Number(member.operations) || 0} operations</p>
-                            <span className={`mt-1 inline-flex rounded-full px-2 py-0.5 text-[10px] font-semibold ${member.kycStatus === 'approved' ? 'bg-green-500/15 text-green-400' : 'bg-orange-500/15 text-orange-400'}`}>{member.kycStatus || 'not_submitted'}</span>
+                            <span className={`mt-1 inline-flex rounded-full px-2 py-0.5 text-[10px] font-semibold ${member.kycStatus === 'approved' ? 'bg-[#00f5be]/15 text-[#00f5be]' : 'bg-[#ffd700]/15 text-[#ffd700]'}`}>{member.kycStatus || 'not_submitted'}</span>
                           </div>
                         </div>
                       </div>
@@ -1146,15 +1146,15 @@ const sequencePercent = Math.min(100, Math.round((sequenceCompleted / sequenceTo
                 </div>
                 <div className="flex items-center gap-2">
                   {assignedOrdersLoading && <RefreshCw size={14} className="animate-spin text-[var(--text-muted)]" />}
-                  <button onClick={handleClearNegativeOrder} className="rounded-lg border border-green-500/20 bg-green-500/10 px-2.5 py-1.5 text-[10px] font-bold text-green-300 hover:bg-green-500/15">
+                  <button onClick={handleClearNegativeOrder} className="rounded-lg border border-[#00f5be]/20 bg-[#00f5be]/10 px-2.5 py-1.5 text-[10px] font-bold text-[#00f5be] hover:bg-[#00f5be]/15">
                     Check Cleared
                   </button>
-                  <button onClick={handleResetUserOrders} className="rounded-lg border border-red-500/20 bg-red-500/10 px-2.5 py-1.5 text-[10px] font-bold text-red-300 hover:bg-red-500/15">
+                  <button onClick={handleResetUserOrders} className="rounded-lg border border-[#ff4c56]/20 bg-[#ff4c56]/10 px-2.5 py-1.5 text-[10px] font-bold text-[#ff4c56] hover:bg-[#ff4c56]/15">
                     Reset Orders
                   </button>
                 </div>
               </div>
-              {assignedOrderError && <div className="mb-3 rounded-lg border border-red-500/20 bg-red-500/10 px-3 py-2 text-xs text-red-300">{assignedOrderError}</div>}
+              {assignedOrderError && <div className="mb-3 rounded-lg border border-[#ff4c56]/20 bg-[#ff4c56]/10 px-3 py-2 text-xs text-[#ff4c56]">{assignedOrderError}</div>}
               <div className="mb-3 rounded-xl border border-[var(--accent-primary)]/15 bg-[var(--accent-primary)]/[0.04] p-3">
                 <label className="text-[10px] text-[var(--text-muted)] mb-1 block">Target negative amount</label>
                 <input
@@ -1205,7 +1205,7 @@ const sequencePercent = Math.min(100, Math.round((sequenceCompleted / sequenceTo
                         <div className="min-w-0 flex-1">
                           <p className="truncate text-xs font-bold">{candidate.title}</p>
                           <p className="text-[10px] text-[var(--text-muted)]">{candidate.category} | VIP{candidate.vipRequired} | suggested ${candidate.suggestedPrice.toLocaleString()}</p>
-                          <p className={`text-[10px] ${candidate.projectedNegative > 0 ? 'text-red-300' : 'text-green-300'}`}>
+                          <p className={`text-[10px] ${candidate.projectedNegative > 0 ? 'text-[#ff4c56]' : 'text-[#00f5be]'}`}>
                             Projected negative: ${candidate.projectedNegative.toLocaleString()}
                           </p>
                         </div>
@@ -1245,7 +1245,7 @@ const sequencePercent = Math.min(100, Math.round((sequenceCompleted / sequenceTo
                   <input value={assignedOrderForm.sourceUrl} onChange={e => setAssignedOrderForm({ ...assignedOrderForm, sourceUrl: e.target.value })} placeholder="Verified source link" className="w-full bg-[#1c181b] border border-white/[0.06] rounded-lg px-3 py-2 text-xs" />
                 </div>
               </div>
-              <div className={`mt-3 rounded-xl border px-3 py-2 text-xs ${projectedNegativeBalance > 0 ? 'border-red-500/20 bg-red-500/10 text-red-300' : 'border-green-500/20 bg-green-500/10 text-green-300'}`}>
+              <div className={`mt-3 rounded-xl border px-3 py-2 text-xs ${projectedNegativeBalance > 0 ? 'border-[#ff4c56]/20 bg-[#ff4c56]/10 text-[#ff4c56]' : 'border-[#00f5be]/20 bg-[#00f5be]/10 text-[#00f5be]'}`}>
                 {assignedPreviewLoading ? 'Loading forecast...' : selectedPreview ? <>Estimated before assigned order: ${formatAdminMoney(estimatedBalanceBeforeAssigned)} | Projected after buy: ${formatAdminMoney(projectedBalance)} | Profit x{selectedPreview.profitMultiplier}: ${formatAdminMoney(selectedPreview.profit.netProfit)} | After submission: ${formatAdminMoney(selectedPreview.balanceAfterFulfill)} {projectedNegativeBalance > 0 ? `| Negative to clear: $${formatAdminMoney(projectedNegativeBalance)}` : ''}</> : 'Forecast unavailable for this position'}
               </div>
               <button onClick={handleAssignProductOrder} disabled={assignedPreviewLoading || !selectedPreview} className="mt-3 w-full rounded-xl bg-[var(--accent-primary)] px-4 py-2.5 text-xs font-bold text-black hover:opacity-90 disabled:opacity-50">Assign Priority Listing</button>
@@ -1266,14 +1266,14 @@ const sequencePercent = Math.min(100, Math.round((sequenceCompleted / sequenceTo
                         <div className="min-w-0">
                           <p className="font-bold truncate">{order.title}</p>
                           <p className="text-[10px] text-[var(--text-muted)]">Position {order.sequencePosition} | VIP{order.vipLevel} | ${Number(order.overridePrice || 0).toLocaleString()}</p>
-                          <p className={`mt-1 text-[10px] ${order.projectedNegativeBalance > 0 ? 'text-red-300' : 'text-green-300'}`}>
+                          <p className={`mt-1 text-[10px] ${order.projectedNegativeBalance > 0 ? 'text-[#ff4c56]' : 'text-[#00f5be]'}`}>
                             Projected: ${Number(order.projectedBalance || 0).toLocaleString()} {order.projectedNegativeBalance > 0 ? `| Negative $${Number(order.projectedNegativeBalance).toLocaleString()}` : ''}
                           </p>
                         </div>
                         <div className="flex flex-col items-end gap-2">
-                          <span className={`rounded-full px-2 py-0.5 text-[10px] ${order.status === 'pending' ? 'bg-orange-500/15 text-orange-300' : order.status === 'active' ? 'bg-blue-500/15 text-blue-300' : order.status === 'consumed' ? 'bg-green-500/15 text-green-300' : 'bg-red-500/15 text-red-300'}`}>{order.status}</span>
+                          <span className={`rounded-full px-2 py-0.5 text-[10px] ${order.status === 'pending' ? 'bg-[#ffd700]/15 text-[#ffd700]' : order.status === 'active' ? 'bg-[#0066ff]/15 text-[#0066ff]' : order.status === 'consumed' ? 'bg-[#00f5be]/15 text-[#00f5be]' : 'bg-[#ff4c56]/15 text-[#ff4c56]'}`}>{order.status}</span>
                           {order.status !== 'consumed' && order.status !== 'cancelled' && (
-                            <button onClick={() => handleCancelAssignedOrder(order.id)} className="text-[10px] text-red-300 hover:text-red-200">Cancel</button>
+                            <button onClick={() => handleCancelAssignedOrder(order.id)} className="text-[10px] text-[#ff4c56] hover:text-[#ff4c56]/90">Cancel</button>
                           )}
                         </div>
                       </div>
@@ -1292,19 +1292,19 @@ const sequencePercent = Math.min(100, Math.round((sequenceCompleted / sequenceTo
         )}
 
         {activeTab === 'info' && (<>
-          <div className="mb-3 rounded-xl border border-blue-500/15 bg-blue-500/[0.06] p-3">
+          <div className="mb-3 rounded-xl border border-[#0066ff]/15 bg-[#0066ff]/[0.06] p-3">
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               <div>
-                <p className="text-xs font-bold text-blue-200">Two-factor authentication</p>
+                <p className="text-xs font-bold text-[#0066ff]/90">Two-factor authentication</p>
                 <p className="mt-1 text-[10px] text-[var(--text-secondary)]">
-                  Status: <span className={user.twoFactorEnabled ? 'text-green-300' : 'text-[var(--text-muted)]'}>{user.twoFactorEnabled ? 'Enabled' : 'Disabled'}</span>
+                  Status: <span className={user.twoFactorEnabled ? 'text-[#00f5be]' : 'text-[var(--text-muted)]'}>{user.twoFactorEnabled ? 'Enabled' : 'Disabled'}</span>
                 </p>
                 <p className="mt-1 text-[10px] leading-relaxed text-[var(--text-muted)]">Use reset only when the user lost authenticator access.</p>
               </div>
               <button
                 onClick={handleResetTwoFactor}
                 disabled={resettingTwoFactor || !user.twoFactorEnabled}
-                className="rounded-lg border border-blue-400/20 bg-blue-500/10 px-3 py-2 text-[10px] font-bold text-blue-200 transition-colors hover:bg-blue-500/20 disabled:cursor-not-allowed disabled:opacity-50"
+                className="rounded-lg border border-[#0066ff]/20 bg-[#0066ff]/10 px-3 py-2 text-[10px] font-bold text-[#0066ff]/90 transition-colors hover:bg-[#0066ff]/20 disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {resettingTwoFactor ? 'Resetting...' : 'Reset 2FA'}
               </button>
@@ -1337,13 +1337,13 @@ const sequencePercent = Math.min(100, Math.round((sequenceCompleted / sequenceTo
               <div><label className="text-[10px] text-[var(--text-muted)] mb-1 block">Total Profit</label><input type="number" value={form.totalProfit} onChange={e => setForm({ ...form, totalProfit: Number(e.target.value) })} className="w-full bg-[#221d21] border border-white/[0.06] rounded-lg px-3 py-2 text-xs" /></div>
               <div><label className="text-[10px] text-[var(--text-muted)] mb-1 block">Today Profit</label><input type="number" min={0} value={form.todayProfit} onChange={e => setForm({ ...form, todayProfit: Number(e.target.value) })} className="w-full bg-[#221d21] border border-white/[0.06] rounded-lg px-3 py-2 text-xs" /></div>
               <div><label className="text-[10px] text-[var(--text-muted)] mb-1 block">Total Operations</label><input type="number" min={0} value={form.operationsOverride} onChange={e => setForm({ ...form, operationsOverride: e.target.value === '' ? '' : Number(e.target.value) })} placeholder="Auto" className="w-full bg-[#221d21] border border-white/[0.06] rounded-lg px-3 py-2 text-xs" /></div>
-              <div className="sm:col-span-2 rounded-xl border border-purple-400/15 bg-purple-500/10 p-3">
+              <div className="sm:col-span-2 rounded-xl border border-[#9130ff]/15 bg-[#9130ff]/10 p-3">
                 <div className="mb-2 flex items-center justify-between gap-3">
                   <div>
-                    <p className="text-xs font-bold text-purple-100">Campaign sequence control</p>
+                    <p className="text-xs font-bold text-[#9130ff]/80">Campaign sequence control</p>
                     <p className="mt-0.5 text-[10px] text-[var(--text-secondary)]">Set the exact progress the user will see. Example: completed 3 / total 5.</p>
                   </div>
-                  <span className="rounded-full bg-black/30 px-2 py-1 text-[10px] font-bold text-purple-200">
+                  <span className="rounded-full bg-black/30 px-2 py-1 text-[10px] font-bold text-[#9130ff]/90">
                     {Number(form.currentSequenceCompleted) || 0}/{Number(form.currentSequenceTotal) || 0}
                   </span>
                 </div>
@@ -1389,21 +1389,21 @@ const sequencePercent = Math.min(100, Math.round((sequenceCompleted / sequenceTo
                   </div>
                 </div>
               </div>
-              <label className="sm:col-span-2 flex items-start gap-3 rounded-xl border border-purple-400/15 bg-purple-500/10 p-3">
+              <label className="sm:col-span-2 flex items-start gap-3 rounded-xl border border-[#9130ff]/15 bg-[#9130ff]/10 p-3">
                 <input
                   type="checkbox"
                   checked={form.isDefaultTeamUser}
                   onChange={e => setForm({ ...form, isDefaultTeamUser: e.target.checked })}
-                  className="mt-0.5 h-4 w-4 accent-purple-400"
+                  className="mt-0.5 h-4 w-4 accent-[#9130ff]"
                 />
                 <span>
-                  <span className="block text-xs font-bold text-purple-200">Default team user</span>
+                  <span className="block text-xs font-bold text-[#9130ff]/90">Default team user</span>
                   <span className="mt-0.5 block text-[10px] leading-relaxed text-[var(--text-secondary)]">Admin-only flag. This account appears in every referral team but behaves like a normal user.</span>
                 </span>
               </label>
             </div>
             <p className="text-[10px] text-[var(--text-muted)]">Email and phone are security-sensitive. Users change them from Security after verification.</p>
-            {saveError && <p className="text-xs text-red-400 rounded-lg bg-red-500/10 border border-red-500/20 p-2">{saveError}</p>}
+            {saveError && <p className="text-xs text-[#ff4c56] rounded-lg bg-[#ff4c56]/10 border border-[#ff4c56]/20 p-2">{saveError}</p>}
             <button onClick={handleSave} disabled={savingUser} className="w-full py-2.5 rounded-xl bg-[var(--accent-primary)] text-black text-xs font-bold hover:opacity-90 transition-opacity disabled:opacity-60">{savingUser ? 'Saving...' : 'Save Changes'}</button>
           </div>
         ) : (
@@ -1411,14 +1411,14 @@ const sequencePercent = Math.min(100, Math.round((sequenceCompleted / sequenceTo
             {/* Primary stats - row 1 */}
             <div className="grid grid-cols-2 gap-2">
               <div className="bg-[#221d21] rounded-lg p-3"><p className="text-[10px] text-[var(--text-muted)] mb-0.5">Balance</p><p className="text-sm font-bold text-[var(--accent-primary)]">${form.balance.toLocaleString('en-US', { minimumFractionDigits: 2 })}</p></div>
-              <div className="bg-[#221d21] rounded-lg p-3"><p className="text-[10px] text-[var(--text-muted)] mb-0.5">Frozen Balance</p><p className="text-sm font-bold text-cyan-300">${(Number(form.frozenBalance) || 0).toLocaleString('en-US', { minimumFractionDigits: 2 })}</p></div>
-              <div className="bg-[#221d21] rounded-lg p-3"><p className="text-[10px] text-[var(--text-muted)] mb-0.5">Net Profit</p><p className="text-sm font-bold text-green-400">${netProfit.toLocaleString('en-US', { minimumFractionDigits: 2 })}</p></div>
+              <div className="bg-[#221d21] rounded-lg p-3"><p className="text-[10px] text-[var(--text-muted)] mb-0.5">Frozen Balance</p><p className="text-sm font-bold text-[#06daf6]">${(Number(form.frozenBalance) || 0).toLocaleString('en-US', { minimumFractionDigits: 2 })}</p></div>
+              <div className="bg-[#221d21] rounded-lg p-3"><p className="text-[10px] text-[var(--text-muted)] mb-0.5">Net Profit</p><p className="text-sm font-bold text-[#00f5be]">${netProfit.toLocaleString('en-US', { minimumFractionDigits: 2 })}</p></div>
             </div>
             {/* Secondary stats - row 2 */}
             <div className="grid grid-cols-3 gap-2">
-              <div className="bg-[#221d21] rounded-lg p-2.5"><p className="text-[9px] text-[var(--text-muted)] mb-0.5">Deposited</p><p className="text-xs font-bold text-blue-400">${totalDeposited.toLocaleString()}</p></div>
-              <div className="bg-[#221d21] rounded-lg p-2.5"><p className="text-[9px] text-[var(--text-muted)] mb-0.5">Withdrawn</p><p className="text-xs font-bold text-purple-400">${totalWithdrawn.toLocaleString()}</p></div>
-              <div className="bg-[#221d21] rounded-lg p-2.5"><p className="text-[9px] text-[var(--text-muted)] mb-0.5">Charges</p><p className="text-xs font-bold text-orange-400">${totalCharges.toLocaleString()}</p></div>
+              <div className="bg-[#221d21] rounded-lg p-2.5"><p className="text-[9px] text-[var(--text-muted)] mb-0.5">Deposited</p><p className="text-xs font-bold text-[#0066ff]">${totalDeposited.toLocaleString()}</p></div>
+              <div className="bg-[#221d21] rounded-lg p-2.5"><p className="text-[9px] text-[var(--text-muted)] mb-0.5">Withdrawn</p><p className="text-xs font-bold text-[#9130ff]">${totalWithdrawn.toLocaleString()}</p></div>
+              <div className="bg-[#221d21] rounded-lg p-2.5"><p className="text-[9px] text-[var(--text-muted)] mb-0.5">Charges</p><p className="text-xs font-bold text-[#ffd700]">${totalCharges.toLocaleString()}</p></div>
             </div>
             {/* Live sequence progress */}
             <div className="bg-[#221d21] rounded-lg p-3">
@@ -1430,7 +1430,7 @@ const sequencePercent = Math.min(100, Math.round((sequenceCompleted / sequenceTo
                 <span className="text-sm font-bold text-[var(--accent-primary)]">{sequenceCompleted}/{sequenceTotal}</span>
               </div>
               <div className="h-2 overflow-hidden rounded-full bg-white/[0.06]">
-                <div className="h-full rounded-full bg-gradient-to-r from-purple-400 to-cyan-300" style={{ width: `${sequencePercent}%` }} />
+                <div className="h-full rounded-full bg-gradient-to-r from-[#9130ff] to-[#06daf6]" style={{ width: `${sequencePercent}%` }} />
               </div>
               <div className="mt-2 flex items-center justify-between text-[10px] text-[var(--text-muted)]">
                 <span>{sequenceActive > 0 ? `Campaign #${sequenceCurrent} pending completion` : `${sequenceCompleted}/${sequenceTotal} completed`}</span>
@@ -1447,7 +1447,7 @@ const sequencePercent = Math.min(100, Math.round((sequenceCompleted / sequenceTo
               <div className="bg-[#221d21] rounded-lg p-3"><p className="text-[10px] text-[var(--text-muted)] mb-0.5">Last Login</p><p className="text-xs font-medium">{lastLogin}</p></div>
               <div className="bg-[#221d21] rounded-lg p-3"><p className="text-[10px] text-[var(--text-muted)] mb-0.5">User ID</p><p className="text-xs font-mono">{user.id}</p></div>
               <div className="bg-[#221d21] rounded-lg p-3"><p className="text-[10px] text-[var(--text-muted)] mb-0.5">KYC</p><span className={`text-[10px] px-2 py-0.5 rounded-full ${getKycBadge(form.kycStatus)}`}>{form.kycStatus}</span></div>
-              {form.isDefaultTeamUser && <div className="bg-purple-500/10 border border-purple-400/15 rounded-lg p-3"><p className="text-[10px] text-purple-300 mb-0.5">Admin Flag</p><p className="text-xs font-medium text-purple-100">Default team user</p></div>}
+              {form.isDefaultTeamUser && <div className="bg-[#9130ff]/10 border border-[#9130ff]/15 rounded-lg p-3"><p className="text-[10px] text-[#9130ff] mb-0.5">Admin Flag</p><p className="text-xs font-medium text-[#9130ff]/80">Default team user</p></div>}
             </div>
           </div>
         )}
@@ -1477,10 +1477,10 @@ const sequencePercent = Math.min(100, Math.round((sequenceCompleted / sequenceTo
           <div className="mb-3 rounded-xl border border-white/[0.06] bg-[#221d21] p-3">
             <div className="mb-2 flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <Wallet size={14} className="text-emerald-400" />
+                <Wallet size={14} className="text-[#00f5be]" />
                 <span className="text-xs font-bold">Payout Methods Visible To This User</span>
               </div>
-              <span className={`text-[10px] ${payoutAccessDirty ? 'text-orange-300' : 'text-[var(--text-muted)]'}`}>
+              <span className={`text-[10px] ${payoutAccessDirty ? 'text-[#ffd700]' : 'text-[var(--text-muted)]'}`}>
                 {savingPayoutAccess ? 'Saving...' : payoutAccessDirty ? 'Unsaved changes' : 'Saved'}
               </span>
             </div>
@@ -1498,7 +1498,7 @@ const sequencePercent = Math.min(100, Math.round((sequenceCompleted / sequenceTo
                     type="button"
                     disabled={savingPayoutAccess}
                     onClick={() => handlePayoutMethodAccessChange(item.type as 'crypto' | 'mobile' | 'bank', !active)}
-                    className={`rounded-lg border px-2 py-2 text-left transition-colors disabled:cursor-wait disabled:opacity-70 ${active ? 'border-emerald-400/25 bg-emerald-500/10 text-emerald-300' : 'border-white/[0.06] bg-white/[0.025] text-[var(--text-muted)]'}`}
+                    className={`rounded-lg border px-2 py-2 text-left transition-colors disabled:cursor-wait disabled:opacity-70 ${active ? 'border-[#00f5be]/25 bg-[#00f5be]/10 text-[#00f5be]' : 'border-white/[0.06] bg-white/[0.025] text-[var(--text-muted)]'}`}
                   >
                     <Icon size={13} className="mb-1" />
                     <div className="text-[10px] font-black">{item.label}</div>
@@ -1515,7 +1515,7 @@ const sequencePercent = Math.min(100, Math.round((sequenceCompleted / sequenceTo
                 type="button"
                 onClick={handleSavePayoutMethodAccess}
                 disabled={savingPayoutAccess || !payoutAccessDirty}
-                className="flex-1 rounded-lg bg-emerald-500 px-3 py-2 text-[10px] font-black text-black transition-opacity disabled:cursor-not-allowed disabled:opacity-50"
+                className="flex-1 rounded-lg bg-[#00f5be] px-3 py-2 text-[10px] font-black text-black transition-opacity disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {savingPayoutAccess ? 'Saving...' : 'Save visibility'}
               </button>
@@ -1531,7 +1531,7 @@ const sequencePercent = Math.min(100, Math.round((sequenceCompleted / sequenceTo
           </div>
           <div className="flex items-center gap-2 mb-2"><CreditCard size={14} className="text-[var(--accent-primary)]" /><span className="text-xs font-bold">User Payment Methods ({userPayments.length})</span></div>
           {paymentSaveMsg && (
-            <div className={`mb-2 rounded-lg px-3 py-2 text-[10px] ${paymentSaveMsg.toLowerCase().includes('unable') || paymentSaveMsg.toLowerCase().includes('failed') ? 'bg-red-500/10 text-red-300' : 'bg-emerald-500/10 text-emerald-300'}`}>
+            <div className={`mb-2 rounded-lg px-3 py-2 text-[10px] ${paymentSaveMsg.toLowerCase().includes('unable') || paymentSaveMsg.toLowerCase().includes('failed') ? 'bg-[#ff4c56]/10 text-[#ff4c56]' : 'bg-[#00f5be]/10 text-[#00f5be]'}`}>
               {paymentSaveMsg}
             </div>
           )}
@@ -1572,7 +1572,7 @@ const sequencePercent = Math.min(100, Math.round((sequenceCompleted / sequenceTo
                   )}
                   <div className="flex gap-2">
                     <button onClick={handleAdminSavePaymentMethod} disabled={paymentSaving} className="flex-1 py-2 rounded-lg bg-[var(--accent-primary)] text-black text-[10px] font-bold disabled:opacity-60">{paymentSaving ? 'Saving...' : 'Save Changes'}</button>
-                    <button onClick={handleAdminDeletePaymentMethod} disabled={paymentSaving} className="px-3 py-2 rounded-lg bg-red-500/10 text-red-400 text-[10px] disabled:opacity-60">Delete</button>
+                    <button onClick={handleAdminDeletePaymentMethod} disabled={paymentSaving} className="px-3 py-2 rounded-lg bg-[#ff4c56]/10 text-[#ff4c56] text-[10px] disabled:opacity-60">Delete</button>
                   </div>
                 </div>
               ) : (
@@ -1601,8 +1601,8 @@ const sequencePercent = Math.min(100, Math.round((sequenceCompleted / sequenceTo
         </div>
 
         {activeTab === 'info' && <div className="flex gap-2 mt-2">
-          <button onClick={() => { onSuspend(user.id, user.status === 'suspended'); }} className={`flex-1 py-2.5 rounded-xl text-xs font-bold transition-colors ${user.status === 'active' ? 'bg-orange-500/10 text-orange-400 hover:bg-orange-500/20' : 'bg-green-500/10 text-green-400 hover:bg-green-500/20'}`}>{user.status === 'active' ? 'Suspend' : 'Activate'}</button>
-          <button onClick={() => { if (confirm('Delete this user permanently?')) { onDelete(user.id); onClose(); } }} className="flex-1 py-2.5 rounded-xl bg-red-500/10 text-red-400 text-xs font-bold hover:bg-red-500/20 transition-colors">Delete</button>
+          <button onClick={() => { onSuspend(user.id, user.status === 'suspended'); }} className={`flex-1 py-2.5 rounded-xl text-xs font-bold transition-colors ${user.status === 'active' ? 'bg-[#ffd700]/10 text-[#ffd700] hover:bg-[#ffd700]/20' : 'bg-[#00f5be]/10 text-[#00f5be] hover:bg-[#00f5be]/20'}`}>{user.status === 'active' ? 'Suspend' : 'Activate'}</button>
+          <button onClick={() => { if (confirm('Delete this user permanently?')) { onDelete(user.id); onClose(); } }} className="flex-1 py-2.5 rounded-xl bg-[#ff4c56]/10 text-[#ff4c56] text-xs font-bold hover:bg-[#ff4c56]/20 transition-colors">Delete</button>
         </div>}
         </>)}
       </div>
@@ -1677,13 +1677,13 @@ export function AdminVipUpgradesPage() {
 
       <div className="space-y-3">
         {filtered.map(u => (
-          <div key={u.id} className={`bg-[#221d21] border rounded-xl p-4 ${u.status === 'pending' ? 'border-orange-500/20' : u.status === 'approved' ? 'border-green-500/20' : 'border-red-500/20'}`}>
+          <div key={u.id} className={`bg-[#221d21] border rounded-xl p-4 ${u.status === 'pending' ? 'border-[#ffd700]/20' : u.status === 'approved' ? 'border-[#00f5be]/20' : 'border-[#ff4c56]/20'}`}>
             <div className="flex items-start justify-between mb-2">
               <div>
                 <p className="text-sm font-medium">{u.userName} <span className="text-[var(--text-muted)]">({u.email})</span></p>
                 <p className="text-xs text-[var(--text-muted)]">{u.id}</p>
               </div>
-              <span className={`text-[10px] px-2 py-0.5 rounded-full font-bold ${u.status === 'pending' ? 'bg-orange-500/15 text-orange-400' : u.status === 'approved' ? 'bg-green-500/15 text-green-400' : 'bg-red-500/15 text-red-400'}`}>{u.status.toUpperCase()}</span>
+              <span className={`text-[10px] px-2 py-0.5 rounded-full font-bold ${u.status === 'pending' ? 'bg-[#ffd700]/15 text-[#ffd700]' : u.status === 'approved' ? 'bg-[#00f5be]/15 text-[#00f5be]' : 'bg-[#ff4c56]/15 text-[#ff4c56]'}`}>{u.status.toUpperCase()}</span>
             </div>
             <div className="grid grid-cols-3 gap-2 mb-3">
               <div className="bg-[#262124] rounded-lg p-2 text-center"><p className="text-[10px] text-[var(--text-muted)]">From</p><p className="text-xs font-bold">VIP{u.fromLevel}</p></div>
@@ -1697,8 +1697,8 @@ export function AdminVipUpgradesPage() {
 
             {u.status === 'pending' && (
               <div className="flex gap-2 mt-2">
-                <button onClick={() => handleApprove(u.id)} className="flex-1 py-2 rounded-lg bg-green-500/15 text-green-400 text-xs font-medium hover:bg-green-500/25 flex items-center justify-center gap-1"><CheckCircle size={12} /> Approve</button>
-                <button onClick={() => handleReject(u.id)} className="flex-1 py-2 rounded-lg bg-red-500/15 text-red-400 text-xs font-medium hover:bg-red-500/25 flex items-center justify-center gap-1"><X size={12} /> Reject</button>
+                <button onClick={() => handleApprove(u.id)} className="flex-1 py-2 rounded-lg bg-[#00f5be]/15 text-[#00f5be] text-xs font-medium hover:bg-[#00f5be]/25 flex items-center justify-center gap-1"><CheckCircle size={12} /> Approve</button>
+                <button onClick={() => handleReject(u.id)} className="flex-1 py-2 rounded-lg bg-[#ff4c56]/15 text-[#ff4c56] text-xs font-medium hover:bg-[#ff4c56]/25 flex items-center justify-center gap-1"><X size={12} /> Reject</button>
               </div>
             )}
           </div>
@@ -1804,11 +1804,11 @@ export function AdminTradesPage() {
         className="w-full bg-[#262124] border border-white/[0.06] rounded-lg px-3 py-2 text-xs"
       />
 
-      <div className="rounded-2xl border border-blue-500/20 bg-blue-500/[0.04] p-4">
+      <div className="rounded-2xl border border-[#0066ff]/20 bg-[#0066ff]/[0.04] p-4">
         <div className="flex items-start gap-3">
-          <Car size={18} className="mt-0.5 text-blue-400" />
+          <Car size={18} className="mt-0.5 text-[#0066ff]" />
           <div>
-            <p className="text-sm font-bold text-blue-300">Current model: ordered product sequences</p>
+            <p className="text-sm font-bold text-[#0066ff]">Current model: ordered product sequences</p>
             <p className="mt-1 text-xs text-[var(--text-secondary)]">
               Users do not browse suppliers or skip orders. VIP level controls sequence length. Assigned orders are created from User Details &gt; Orders.
             </p>
@@ -1835,11 +1835,11 @@ export function AdminTradesPage() {
                 <p className="mt-1 text-[10px] text-[var(--text-muted)]">{product.demand.category} | VIP{product.demand.vipRequired}</p>
                 <p className="mt-1 text-[10px] font-bold text-[var(--accent-primary)]">${Number(product.demand.pricePerLot || 0).toLocaleString()}</p>
                 <div className="mt-3 grid grid-cols-3 gap-1">
-                  <button onClick={() => setEditingProduct(product)} className="rounded-lg bg-blue-500/10 px-2 py-1.5 text-[10px] font-bold text-blue-300 hover:bg-blue-500/15">Edit</button>
-                  <button onClick={() => toggleDashboardProduct(product.id)} className={`rounded-lg px-2 py-1.5 text-[10px] font-bold ${dashboardProductIds.includes(product.id) ? 'bg-green-500/15 text-green-300' : 'bg-white/5 text-[var(--text-secondary)] hover:bg-white/10'}`}>
+                  <button onClick={() => setEditingProduct(product)} className="rounded-lg bg-[#0066ff]/10 px-2 py-1.5 text-[10px] font-bold text-[#0066ff] hover:bg-[#0066ff]/15">Edit</button>
+                  <button onClick={() => toggleDashboardProduct(product.id)} className={`rounded-lg px-2 py-1.5 text-[10px] font-bold ${dashboardProductIds.includes(product.id) ? 'bg-[#00f5be]/15 text-[#00f5be]' : 'bg-white/5 text-[var(--text-secondary)] hover:bg-white/10'}`}>
                     Dash
                   </button>
-                  <button onClick={() => handleDeleteProduct(product)} className={`rounded-lg px-2 py-1.5 text-[10px] font-bold ${product.id.startsWith('admin-') ? 'bg-red-500/10 text-red-300 hover:bg-red-500/15' : 'bg-white/5 text-[var(--text-muted)]'}`}>Delete</button>
+                  <button onClick={() => handleDeleteProduct(product)} className={`rounded-lg px-2 py-1.5 text-[10px] font-bold ${product.id.startsWith('admin-') ? 'bg-[#ff4c56]/10 text-[#ff4c56] hover:bg-[#ff4c56]/15' : 'bg-white/5 text-[var(--text-muted)]'}`}>Delete</button>
                 </div>
               </div>
             </div>
@@ -1961,7 +1961,7 @@ function ProductCatalogEditModal({ product, onSave, onClose }: { product: TradeO
           </div>
           <button onClick={onClose} className="rounded-lg p-2 hover:bg-white/5"><X size={16} /></button>
         </div>
-        {error && <div className="mb-3 rounded-lg border border-red-500/20 bg-red-500/10 px-3 py-2 text-xs text-red-300">{error}</div>}
+        {error && <div className="mb-3 rounded-lg border border-[#ff4c56]/20 bg-[#ff4c56]/10 px-3 py-2 text-xs text-[#ff4c56]">{error}</div>}
         <div className="grid gap-3 sm:grid-cols-2">
           <div className="sm:col-span-2"><label className="mb-1 block text-[10px] text-[var(--text-muted)]">Product name *</label><input value={form.name} onChange={e => update({ name: e.target.value })} placeholder="A. Lange &amp; Sohne Grand Complication" className="w-full rounded-lg border border-white/[0.06] bg-[#262124] px-3 py-2 text-xs" /></div>
           <div><label className="mb-1 block text-[10px] text-[var(--text-muted)]">Category</label><select value={form.category} onChange={e => update({ category: e.target.value })} className="w-full rounded-lg border border-white/[0.06] bg-[#262124] px-3 py-2 text-xs"><option value="">Uncategorised</option>{PRODUCT_CATEGORIES.map(category => <option key={category} value={category}>{category}</option>)}</select></div>
@@ -2089,11 +2089,11 @@ export function TradeEditModal({ trade, onSave, onClose }: { trade: TradeOpportu
 
           {/* Suppliers */}
           <div className="border-t border-white/[0.06] pt-4">
-            <div className="flex items-center justify-between mb-2"><h4 className="text-xs font-bold">Suppliers ({suppliers.length})</h4><button onClick={handleAddSupplier} className="px-3 py-1 rounded-lg bg-green-500/10 text-green-400 text-[10px] font-medium hover:bg-green-500/20">+ Add Supplier</button></div>
+            <div className="flex items-center justify-between mb-2"><h4 className="text-xs font-bold">Suppliers ({suppliers.length})</h4><button onClick={handleAddSupplier} className="px-3 py-1 rounded-lg bg-[#00f5be]/10 text-[#00f5be] text-[10px] font-medium hover:bg-[#00f5be]/20">+ Add Supplier</button></div>
             <div className="space-y-3 max-h-[300px] overflow-y-auto">
               {suppliers.map((sup, idx) => (
                 <div key={idx} className="bg-[#221d21] border border-white/[0.06] rounded-lg p-3 space-y-2">
-                  <div className="flex items-center justify-between"><span className="text-[10px] text-[var(--text-muted)]">Supplier #{idx + 1}</span><button onClick={() => handleRemoveSupplier(idx)} className="p-1 rounded hover:bg-red-500/10 text-red-400"><Trash2 size={10} /></button></div>
+                  <div className="flex items-center justify-between"><span className="text-[10px] text-[var(--text-muted)]">Supplier #{idx + 1}</span><button onClick={() => handleRemoveSupplier(idx)} className="p-1 rounded hover:bg-[#ff4c56]/10 text-[#ff4c56]"><Trash2 size={10} /></button></div>
                   <div className="grid grid-cols-3 gap-2">
                     <div><label className="text-[9px] text-[var(--text-muted)] block">Name</label><input value={sup.supplierName} onChange={e => handleUpdateSupplier(idx, 'supplierName', e.target.value)} className="w-full bg-[#262124] border border-white/[0.06] rounded px-2 py-1 text-[10px]" /></div>
                     <div><label className="text-[9px] text-[var(--text-muted)] block">Country</label><input value={sup.supplierCountry} onChange={e => handleUpdateSupplier(idx, 'supplierCountry', e.target.value)} className="w-full bg-[#262124] border border-white/[0.06] rounded px-2 py-1 text-[10px]" /></div>
@@ -2108,7 +2108,7 @@ export function TradeEditModal({ trade, onSave, onClose }: { trade: TradeOpportu
                     <div><label className="text-[9px] text-[var(--text-muted)] block">Delivery</label><input value={sup.deliveryTime} onChange={e => handleUpdateSupplier(idx, 'deliveryTime', e.target.value)} className="w-full bg-[#262124] border border-white/[0.06] rounded px-2 py-1 text-[10px]" /></div>
                     <div><label className="text-[9px] text-[var(--text-muted)] block">ROI: {sup.roi.toFixed(1)}%</label><input type="number" step="0.1" value={sup.roi} onChange={e => handleUpdateSupplier(idx, 'roi', Number(e.target.value))} className="w-full bg-[#262124] border border-white/[0.06] rounded px-2 py-1 text-[10px]" /></div>
                   </div>
-                  {sup.pricePerLot > 0 && <p className="text-[10px] text-green-400">Buy ${sup.pricePerLot.toLocaleString()}/lot &middot; Sell ${demand.pricePerLot.toLocaleString()}/lot &middot; Margin ${(demand.pricePerLot - sup.pricePerLot).toLocaleString()}/lot</p>}
+                  {sup.pricePerLot > 0 && <p className="text-[10px] text-[#00f5be]">Buy ${sup.pricePerLot.toLocaleString()}/lot &middot; Sell ${demand.pricePerLot.toLocaleString()}/lot &middot; Margin ${(demand.pricePerLot - sup.pricePerLot).toLocaleString()}/lot</p>}
                 </div>
               ))}
             </div>
@@ -2138,12 +2138,12 @@ export function AdminTicketsPage({ tickets, onStatusChange }: { tickets: any[]; 
       <div className="space-y-3">{filtered.map((t: SupportTicket) => (
         <motion.div key={t.id} initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="bg-[#221d21] border border-white/[0.06] rounded-xl p-5">
           <div className="flex items-start justify-between mb-2">
-            <div><div className="flex items-center gap-2"><span className="text-[10px] font-mono text-[var(--text-muted)]">{t.id}</span><span className={`text-[10px] px-2 py-0.5 rounded-full ${t.status === 'open' ? 'bg-orange-500/15 text-orange-400' : t.status === 'resolved' ? 'bg-green-500/15 text-green-400' : 'bg-white/5 text-[var(--text-muted)]'}`}>{t.status}</span></div><p className="text-sm font-medium mt-1">{t.subject}</p><p className="text-[10px] text-[var(--text-muted)]">{t.category} | {t.createdAt}</p></div>
+            <div><div className="flex items-center gap-2"><span className="text-[10px] font-mono text-[var(--text-muted)]">{t.id}</span><span className={`text-[10px] px-2 py-0.5 rounded-full ${t.status === 'open' ? 'bg-[#ffd700]/15 text-[#ffd700]' : t.status === 'resolved' ? 'bg-[#00f5be]/15 text-[#00f5be]' : 'bg-white/5 text-[var(--text-muted)]'}`}>{t.status}</span></div><p className="text-sm font-medium mt-1">{t.subject}</p><p className="text-[10px] text-[var(--text-muted)]">{t.category} | {t.createdAt}</p></div>
           </div>
           <p className="text-xs text-[var(--text-secondary)] mb-3 bg-white/[0.03] p-3 rounded-lg">{t.message}</p>
           <div className="flex gap-2">
-            <button onClick={() => onStatusChange(t.id, 'resolved')} className="admin-btn bg-green-500/15 text-green-400 hover:bg-green-500/25">Resolve</button>
-            <button onClick={() => onStatusChange(t.id, 'in-progress')} className="admin-btn bg-blue-500/15 text-blue-400 hover:bg-blue-500/25">In Progress</button>
+            <button onClick={() => onStatusChange(t.id, 'resolved')} className="admin-btn bg-[#00f5be]/15 text-[#00f5be] hover:bg-[#00f5be]/25">Resolve</button>
+            <button onClick={() => onStatusChange(t.id, 'in-progress')} className="admin-btn bg-[#0066ff]/15 text-[#0066ff] hover:bg-[#0066ff]/25">In Progress</button>
             <button onClick={() => onStatusChange(t.id, 'closed')} className="admin-btn bg-white/5 text-[var(--text-muted)] hover:bg-white/10">Close</button>
           </div>
         </motion.div>
@@ -2351,20 +2351,20 @@ export function AdminPaymentsPage() {
 
   return (
     <div className="space-y-6">
-      {error && <div className="rounded-xl border border-red-500/20 bg-red-500/10 px-4 py-3 text-xs text-red-300">{error}</div>}
+      {error && <div className="rounded-xl border border-[#ff4c56]/20 bg-[#ff4c56]/10 px-4 py-3 text-xs text-[#ff4c56]">{error}</div>}
       {loading && <div className="text-xs text-[var(--text-muted)] text-center py-2">Loading wallets...</div>}
 
       <div className="bg-[#221d21] border border-white/[0.06] rounded-xl p-5">
-        <h3 className="font-bold text-sm mb-4 flex items-center gap-2"><Wallet size={16} className="text-emerald-400" /> User Payout Visibility</h3>
+        <h3 className="font-bold text-sm mb-4 flex items-center gap-2"><Wallet size={16} className="text-[#00f5be]" /> User Payout Visibility</h3>
         <p className="text-xs text-[var(--text-muted)] mb-4">Toggle ON to let users add this withdrawal payout method in Settings and Wallet. Disabled methods are hidden from users and rejected by the backend.</p>
-        <div className="mb-4 flex items-center justify-between rounded-xl border border-cyan-400/20 bg-cyan-500/10 p-4">
+        <div className="mb-4 flex items-center justify-between rounded-xl border border-[#06daf6]/20 bg-[#06daf6]/10 p-4">
           <div className="pr-4">
-            <p className="text-sm font-bold text-cyan-100">Require 2FA for withdrawals</p>
+            <p className="text-sm font-bold text-[#06daf6]/80">Require 2FA for withdrawals</p>
             <p className="mt-1 text-[10px] leading-relaxed text-[var(--text-secondary)]">
               When enabled, users must enter their authenticator code before submitting a withdrawal. When disabled, the wallet hides 2FA and the backend accepts withdrawal requests without it.
             </p>
           </div>
-          <button onClick={toggleWithdrawalTwoFactor} className={`h-7 w-12 shrink-0 rounded-full p-0.5 transition-colors ${withdrawalTwoFactorRequired ? 'bg-cyan-400' : 'bg-white/20'}`}>
+          <button onClick={toggleWithdrawalTwoFactor} className={`h-7 w-12 shrink-0 rounded-full p-0.5 transition-colors ${withdrawalTwoFactorRequired ? 'bg-[#06daf6]/70' : 'bg-white/20'}`}>
             <div className={`h-6 w-6 rounded-full bg-white transition-transform ${withdrawalTwoFactorRequired ? 'translate-x-5' : 'translate-x-0'}`} />
           </button>
         </div>
@@ -2372,12 +2372,12 @@ export function AdminPaymentsPage() {
           {payoutMethods.map(pm => (
             <div key={pm.id} className="flex items-center justify-between p-4 bg-white/[0.03] rounded-xl">
               <div className="flex items-center gap-3">
-                <div className={`w-10 h-10 rounded-lg flex items-center justify-center ${pm.active ? 'bg-emerald-500/15 text-emerald-400' : 'bg-white/5 text-[var(--text-muted)]'}`}>
+                <div className={`w-10 h-10 rounded-lg flex items-center justify-center ${pm.active ? 'bg-[#00f5be]/15 text-[#00f5be]' : 'bg-white/5 text-[var(--text-muted)]'}`}>
                   {pm.type === 'crypto' ? <Wallet size={18} /> : pm.type === 'mobile' ? <Smartphone size={18} /> : <CreditCard size={18} />}
                 </div>
                 <div><p className="text-sm font-medium">{pm.name}</p><p className="text-[10px] text-[var(--text-muted)]">User withdrawal payout setup</p></div>
               </div>
-              <button onClick={() => togglePayoutMethod(pm.id)} className={`w-12 h-7 rounded-full p-0.5 transition-colors ${pm.active ? 'bg-emerald-500' : 'bg-white/20'}`}><div className={`w-6 h-6 rounded-full bg-white transition-transform ${pm.active ? 'translate-x-5' : 'translate-x-0'}`} /></button>
+              <button onClick={() => togglePayoutMethod(pm.id)} className={`w-12 h-7 rounded-full p-0.5 transition-colors ${pm.active ? 'bg-[#00f5be]' : 'bg-white/20'}`}><div className={`w-6 h-6 rounded-full bg-white transition-transform ${pm.active ? 'translate-x-5' : 'translate-x-0'}`} /></button>
             </div>
           ))}
         </div>
@@ -2420,7 +2420,7 @@ export function AdminPaymentsPage() {
         ))}</select></div>
                 <div><label className="text-[10px] text-[var(--text-muted)]">Wallet Address *</label><input type="text" value={editingWallet?.address || ''} onChange={e => setEditingWallet((prev: any) => prev ? { ...prev, address: e.target.value } : prev)} placeholder="Type or paste wallet address" className="w-full bg-[#221d21] border border-white/[0.06] rounded-lg px-3 py-2 text-xs" /></div>
               </div>
-              <div className="flex gap-2"><button onClick={() => saveWallet(editingWallet)} className="flex-1 py-2 rounded-lg bg-green-500 text-white text-xs font-bold">Save</button><button onClick={() => setEditingWallet(null)} className="px-4 py-2 rounded-lg bg-white/5 text-xs">Cancel</button><button onClick={() => deleteWallet(w.id)} className="px-4 py-2 rounded-lg bg-red-500/10 text-red-400 text-xs">Delete</button></div>
+              <div className="flex gap-2"><button onClick={() => saveWallet(editingWallet)} className="flex-1 py-2 rounded-lg bg-[#00f5be] text-white text-xs font-bold">Save</button><button onClick={() => setEditingWallet(null)} className="px-4 py-2 rounded-lg bg-white/5 text-xs">Cancel</button><button onClick={() => deleteWallet(w.id)} className="px-4 py-2 rounded-lg bg-[#ff4c56]/10 text-[#ff4c56] text-xs">Delete</button></div>
             </div>
           ) : (
             <div key={w.id} className="bg-white/[0.03] rounded-lg p-3 mb-2 text-xs">
@@ -2449,7 +2449,7 @@ export function AdminPaymentsPage() {
                 <div><label className="text-[10px] text-[var(--text-muted)]">Account Name</label><input type="text" value={editingWallet?.accountName || ''} onChange={e => setEditingWallet((prev: any) => prev ? { ...prev, accountName: e.target.value } : prev)} placeholder="Type name" className="w-full bg-[#221d21] border border-white/[0.06] rounded-lg px-3 py-2 text-xs" /></div>
                 <div><label className="text-[10px] text-[var(--text-muted)]">Country</label><input type="text" value={editingWallet?.country || ''} onChange={e => setEditingWallet((prev: any) => prev ? { ...prev, country: e.target.value } : prev)} placeholder="Type country" className="w-full bg-[#221d21] border border-white/[0.06] rounded-lg px-3 py-2 text-xs" /></div>
               </div>
-              <div className="flex gap-2"><button onClick={() => saveWallet(editingWallet)} className="flex-1 py-2 rounded-lg bg-green-500 text-white text-xs font-bold">Save</button><button onClick={() => setEditingWallet(null)} className="px-4 py-2 rounded-lg bg-white/5 text-xs">Cancel</button><button onClick={() => deleteWallet(w.id)} className="px-4 py-2 rounded-lg bg-red-500/10 text-red-400 text-xs">Delete</button></div>
+              <div className="flex gap-2"><button onClick={() => saveWallet(editingWallet)} className="flex-1 py-2 rounded-lg bg-[#00f5be] text-white text-xs font-bold">Save</button><button onClick={() => setEditingWallet(null)} className="px-4 py-2 rounded-lg bg-white/5 text-xs">Cancel</button><button onClick={() => deleteWallet(w.id)} className="px-4 py-2 rounded-lg bg-[#ff4c56]/10 text-[#ff4c56] text-xs">Delete</button></div>
             </div>
           ) : (
             <div key={w.id} className="bg-white/[0.03] rounded-lg p-3 mb-2 text-xs">
@@ -2478,7 +2478,7 @@ export function AdminPaymentsPage() {
                 <div><label className="text-[10px] text-[var(--text-muted)]">IBAN/Swift</label><input type="text" value={editingWallet?.iban || ''} onChange={e => setEditingWallet((prev: any) => prev ? { ...prev, iban: e.target.value } : prev)} placeholder="Type or paste IBAN" className="w-full bg-[#221d21] border border-white/[0.06] rounded-lg px-3 py-2 text-xs" /></div>
                 <div className="col-span-2"><label className="text-[10px] text-[var(--text-muted)]">Account Name</label><input type="text" value={editingWallet?.accountName || ''} onChange={e => setEditingWallet((prev: any) => prev ? { ...prev, accountName: e.target.value } : prev)} placeholder="Type account holder name" className="w-full bg-[#221d21] border border-white/[0.06] rounded-lg px-3 py-2 text-xs" /></div>
               </div>
-              <div className="flex gap-2"><button onClick={() => saveWallet(editingWallet)} className="flex-1 py-2 rounded-lg bg-green-500 text-white text-xs font-bold">Save</button><button onClick={() => setEditingWallet(null)} className="px-4 py-2 rounded-lg bg-white/5 text-xs">Cancel</button><button onClick={() => deleteWallet(w.id)} className="px-4 py-2 rounded-lg bg-red-500/10 text-red-400 text-xs">Delete</button></div>
+              <div className="flex gap-2"><button onClick={() => saveWallet(editingWallet)} className="flex-1 py-2 rounded-lg bg-[#00f5be] text-white text-xs font-bold">Save</button><button onClick={() => setEditingWallet(null)} className="px-4 py-2 rounded-lg bg-white/5 text-xs">Cancel</button><button onClick={() => deleteWallet(w.id)} className="px-4 py-2 rounded-lg bg-[#ff4c56]/10 text-[#ff4c56] text-xs">Delete</button></div>
             </div>
           ) : (
             <div key={w.id} className="bg-white/[0.03] rounded-lg p-3 mb-2 text-xs">

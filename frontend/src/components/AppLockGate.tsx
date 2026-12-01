@@ -91,7 +91,7 @@ export function AppLockGate({ user, children }: AppLockGateProps) {
   }
 
   return (
-    <div className="min-h-screen bg-[#0f0d0e] text-white">
+    <div className="min-h-screen bg-[#231e22] text-white">
       <div className="flex min-h-screen flex-col items-center justify-center px-6 text-center">
         <div className="mb-5 flex h-20 w-20 items-center justify-center rounded-3xl border border-[var(--accent-primary)]/25 bg-[var(--accent-primary)]/10">
           <Lock size={34} className="text-[var(--accent-primary)]" />
@@ -102,7 +102,7 @@ export function AppLockGate({ user, children }: AppLockGateProps) {
         </p>
 
         {error && (
-          <div className="mt-5 max-w-xs rounded-2xl border border-red-500/20 bg-red-500/10 p-3 text-xs text-red-200">
+          <div className="mt-5 max-w-xs rounded-2xl border border-[#ff4c56]/20 bg-[#ff4c56]/10 p-3 text-xs text-[#ff4c56]/90">
             {error}
           </div>
         )}

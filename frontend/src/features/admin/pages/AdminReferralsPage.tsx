@@ -1079,17 +1079,17 @@ export function AdminReferralsPage() {
           <p className="text-[10px] text-[var(--text-muted)]">Referral codes</p>
         </div>
         <div className="bg-[#221d21] border border-white/[0.06] rounded-xl p-4">
-          <Users size={18} className="text-blue-400 mb-2" />
+          <Users size={18} className="text-[#0066ff] mb-2" />
           <p className="text-2xl font-bold">{totals.teams}</p>
           <p className="text-[10px] text-[var(--text-muted)]">Active teams</p>
         </div>
         <div className="bg-[#221d21] border border-white/[0.06] rounded-xl p-4">
-          <Users size={18} className="text-purple-300 mb-2" />
+          <Users size={18} className="text-[#9130ff] mb-2" />
           <p className="text-2xl font-bold">{totals.users}</p>
           <p className="text-[10px] text-[var(--text-muted)]">Team users</p>
         </div>
         <div className="bg-[#221d21] border border-white/[0.06] rounded-xl p-4">
-          <CheckCircle size={18} className="text-green-400 mb-2" />
+          <CheckCircle size={18} className="text-[#00f5be] mb-2" />
           <p className="text-2xl font-bold">{totals.kycApproved}</p>
           <p className="text-[10px] text-[var(--text-muted)]">KYC approved</p>
         </div>
@@ -1111,8 +1111,8 @@ export function AdminReferralsPage() {
         </div>
       </div>
 
-      {error && <div className="rounded-xl border border-red-500/20 bg-red-500/10 px-4 py-3 text-xs text-red-300">{error}</div>}
-      {success && <div className="rounded-xl border border-green-500/20 bg-green-500/10 px-4 py-3 text-xs text-green-300">{success}</div>}
+      {error && <div className="rounded-xl border border-[#ff4c56]/20 bg-[#ff4c56]/10 px-4 py-3 text-xs text-[#ff4c56]">{error}</div>}
+      {success && <div className="rounded-xl border border-[#00f5be]/20 bg-[#00f5be]/10 px-4 py-3 text-xs text-[#00f5be]">{success}</div>}
 
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-[0.95fr_1.25fr]">
         <div className="bg-[#221d21] border border-white/[0.06] rounded-xl p-4">
@@ -1132,7 +1132,7 @@ export function AdminReferralsPage() {
                       <span className="block truncate text-xs font-bold text-[var(--accent-primary)]">{code.code}</span>
                       <span className="mt-0.5 block truncate text-[10px] text-[var(--text-secondary)]">{code.label || 'No label'}</span>
                     </span>
-                    <span className={`shrink-0 rounded-full px-2 py-1 text-[9px] font-bold ${code.active ? 'bg-green-500/10 text-green-300' : 'bg-red-500/10 text-red-300'}`}>
+                    <span className={`shrink-0 rounded-full px-2 py-1 text-[9px] font-bold ${code.active ? 'bg-[#00f5be]/10 text-[#00f5be]' : 'bg-[#ff4c56]/10 text-[#ff4c56]'}`}>
                       {code.active ? 'Active' : 'Inactive'}
                     </span>
                   </button>
@@ -1141,13 +1141,13 @@ export function AdminReferralsPage() {
                       <input value={draft.code} onChange={e => setDraft(code, { code: e.target.value.toUpperCase() })} className="bg-black/20 border border-white/[0.06] rounded-lg px-3 py-2 text-xs font-bold text-[var(--accent-primary)]" />
                       <input value={draft.label} onChange={e => setDraft(code, { label: e.target.value })} className="bg-black/20 border border-white/[0.06] rounded-lg px-3 py-2 text-xs" />
                       <div className="grid grid-cols-3 gap-2">
-                        <button onClick={() => setDraft(code, { active: !draft.active })} className={`rounded-lg px-3 py-2 text-[10px] font-bold ${draft.active ? 'bg-green-500/10 text-green-300' : 'bg-red-500/10 text-red-300'}`}>
+                        <button onClick={() => setDraft(code, { active: !draft.active })} className={`rounded-lg px-3 py-2 text-[10px] font-bold ${draft.active ? 'bg-[#00f5be]/10 text-[#00f5be]' : 'bg-[#ff4c56]/10 text-[#ff4c56]'}`}>
                           {draft.active ? 'Active' : 'Inactive'}
                         </button>
-                        <button onClick={() => handleSaveCode(code.code)} disabled={saving || !editing[code.code]} className="rounded-lg bg-blue-500/10 px-3 py-2 text-[10px] font-bold text-blue-300 disabled:opacity-40">
+                        <button onClick={() => handleSaveCode(code.code)} disabled={saving || !editing[code.code]} className="rounded-lg bg-[#0066ff]/10 px-3 py-2 text-[10px] font-bold text-[#0066ff] disabled:opacity-40">
                           <Save size={12} className="inline mr-1" /> Save
                         </button>
-                        <button onClick={() => handleDeleteCode(code)} disabled={saving} className="rounded-lg bg-red-500/10 px-3 py-2 text-[10px] font-bold text-red-300 disabled:opacity-40">
+                        <button onClick={() => handleDeleteCode(code)} disabled={saving} className="rounded-lg bg-[#ff4c56]/10 px-3 py-2 text-[10px] font-bold text-[#ff4c56] disabled:opacity-40">
                           <Trash2 size={12} className="inline mr-1" /> Delete
                         </button>
                       </div>
@@ -1179,20 +1179,20 @@ export function AdminReferralsPage() {
                     key={value}
                     type="button"
                     onClick={() => setTeamFilter(value)}
-                    className={`rounded-lg px-3 py-2 text-[10px] font-bold transition-colors ${teamFilter === value ? 'bg-purple-500 text-white' : 'bg-white/[0.04] text-[var(--text-secondary)] hover:bg-white/[0.07]'}`}
+                    className={`rounded-lg px-3 py-2 text-[10px] font-bold transition-colors ${teamFilter === value ? 'bg-[#9130ff] text-white' : 'bg-white/[0.04] text-[var(--text-secondary)] hover:bg-white/[0.07]'}`}
                   >
                     {label}
                   </button>
                 ))}
               </div>
               <div className="flex flex-wrap gap-2">
-                <button type="button" onClick={() => setFilteredTeamsOpen(true)} disabled={filteredTeams.length === 0} className="rounded-lg bg-blue-500/10 px-3 py-2 text-[10px] font-bold text-blue-200 disabled:opacity-40">
+                <button type="button" onClick={() => setFilteredTeamsOpen(true)} disabled={filteredTeams.length === 0} className="rounded-lg bg-[#0066ff]/10 px-3 py-2 text-[10px] font-bold text-[#0066ff]/90 disabled:opacity-40">
                   Open visible
                 </button>
                 <button type="button" onClick={() => setFilteredTeamsOpen(false)} disabled={filteredTeams.length === 0} className="rounded-lg bg-white/[0.04] px-3 py-2 text-[10px] font-bold text-white disabled:opacity-40">
                   Close visible
                 </button>
-                <button type="button" onClick={openDraftTeams} disabled={filteredDraftTeamsCount === 0} className="rounded-lg bg-amber-500/10 px-3 py-2 text-[10px] font-bold text-amber-200 disabled:opacity-40">
+                <button type="button" onClick={openDraftTeams} disabled={filteredDraftTeamsCount === 0} className="rounded-lg bg-[#ffd700]/10 px-3 py-2 text-[10px] font-bold text-[#ffd700]/90 disabled:opacity-40">
                   Open drafts
                 </button>
               </div>
@@ -1203,11 +1203,11 @@ export function AdminReferralsPage() {
                 <p className="text-[9px] text-[var(--text-muted)]">Visible teams</p>
               </div>
               <div className="rounded-lg bg-black/20 px-3 py-2">
-                <p className="text-sm font-bold text-purple-300">{filteredDemoMembersCount}</p>
+                <p className="text-sm font-bold text-[#9130ff]">{filteredDemoMembersCount}</p>
                 <p className="text-[9px] text-[var(--text-muted)]">Demo members</p>
               </div>
               <div className="rounded-lg bg-black/20 px-3 py-2">
-                <p className={`text-sm font-bold ${filteredDraftTeamsCount > 0 ? 'text-amber-300' : 'text-[var(--text-muted)]'}`}>{filteredDraftTeamsCount}</p>
+                <p className={`text-sm font-bold ${filteredDraftTeamsCount > 0 ? 'text-[#ffd700]' : 'text-[var(--text-muted)]'}`}>{filteredDraftTeamsCount}</p>
                 <p className="text-[9px] text-[var(--text-muted)]">Teams with drafts</p>
               </div>
             </div>
@@ -1233,19 +1233,19 @@ export function AdminReferralsPage() {
                     <div>
                       <p className="text-sm font-semibold">{row.label || row.code}</p>
                       <p className="mt-1 text-[10px] text-[var(--accent-primary)]">Code: {row.code}</p>
-                      <p className={`mt-1 text-[10px] ${row.active ? 'text-green-400' : 'text-red-300'}`}>{row.active ? 'Active registration code' : 'Inactive registration code'}</p>
+                      <p className={`mt-1 text-[10px] ${row.active ? 'text-[#00f5be]' : 'text-[#ff4c56]'}`}>{row.active ? 'Active registration code' : 'Inactive registration code'}</p>
                     </div>
                     <div className="grid grid-cols-3 gap-2 text-center md:grid-cols-6">
                       <div className="rounded-lg bg-white/[0.03] px-3 py-2"><p className="font-bold">{row.totalReferrals}</p><p className="text-[9px] text-[var(--text-muted)]">Members</p></div>
-                      <div className="rounded-lg bg-white/[0.03] px-3 py-2"><p className="font-bold text-purple-300">{realMembersCount}/{demoMembersCount}</p><p className="text-[9px] text-[var(--text-muted)]">Real/Demo</p></div>
-                      <div className="rounded-lg bg-white/[0.03] px-3 py-2"><p className="font-bold text-blue-400">{row.kycApprovedReferrals}</p><p className="text-[9px] text-[var(--text-muted)]">KYC</p></div>
-                      <div className="rounded-lg bg-white/[0.03] px-3 py-2"><p className="font-bold text-cyan-300">{teamCampaigns}</p><p className="text-[9px] text-[var(--text-muted)]">Campaigns</p></div>
-                      <div className="rounded-lg bg-white/[0.03] px-3 py-2"><p className="font-bold text-green-400">${teamBalance.toLocaleString()}</p><p className="text-[9px] text-[var(--text-muted)]">Balance</p></div>
+                      <div className="rounded-lg bg-white/[0.03] px-3 py-2"><p className="font-bold text-[#9130ff]">{realMembersCount}/{demoMembersCount}</p><p className="text-[9px] text-[var(--text-muted)]">Real/Demo</p></div>
+                      <div className="rounded-lg bg-white/[0.03] px-3 py-2"><p className="font-bold text-[#0066ff]">{row.kycApprovedReferrals}</p><p className="text-[9px] text-[var(--text-muted)]">KYC</p></div>
+                      <div className="rounded-lg bg-white/[0.03] px-3 py-2"><p className="font-bold text-[#06daf6]">{teamCampaigns}</p><p className="text-[9px] text-[var(--text-muted)]">Campaigns</p></div>
+                      <div className="rounded-lg bg-white/[0.03] px-3 py-2"><p className="font-bold text-[#00f5be]">${teamBalance.toLocaleString()}</p><p className="text-[9px] text-[var(--text-muted)]">Balance</p></div>
                       <div className="rounded-lg bg-white/[0.03] px-3 py-2"><p className="font-bold text-[var(--accent-primary)]">${teamProfit.toLocaleString()}</p><p className="text-[9px] text-[var(--text-muted)]">Profit</p></div>
                     </div>
                     <button
                       onClick={() => setExpandedTeams(current => ({ ...current, [row.code]: !isExpanded }))}
-                      className="rounded-lg bg-purple-500/10 px-3 py-2 text-[10px] font-bold text-purple-200 transition-colors hover:bg-purple-500/15"
+                      className="rounded-lg bg-[#9130ff]/10 px-3 py-2 text-[10px] font-bold text-[#9130ff]/90 transition-colors hover:bg-[#9130ff]/15"
                     >
                       {isExpanded ? 'Close team' : 'Open team'}
                     </button>
@@ -1253,10 +1253,10 @@ export function AdminReferralsPage() {
 
                   {isExpanded && (
                   <>
-                  <div className="mt-3 rounded-xl border border-emerald-400/15 bg-emerald-500/[0.045] p-3">
+                  <div className="mt-3 rounded-xl border border-[#00f5be]/15 bg-[#00f5be]/[0.045] p-3">
                     <div className="flex flex-wrap items-start justify-between gap-3">
                       <div>
-                        <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-emerald-300">Workday Builder</p>
+                        <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#00f5be]">Workday Builder</p>
                         <p className="mt-1 text-[10px] text-[var(--text-muted)]">
                           Apply demo progress by stage. Select demo members below to apply a stage to specific profiles only.
                         </p>
@@ -1268,15 +1268,15 @@ export function AdminReferralsPage() {
                     </div>
                     <div className="mt-3 grid grid-cols-3 gap-2 text-center">
                       <div className="rounded-lg border border-white/[0.06] bg-black/20 px-3 py-2">
-                        <p className="text-sm font-bold text-cyan-200">{selectedDemoMembersForRow.length}</p>
+                        <p className="text-sm font-bold text-[#06daf6]/90">{selectedDemoMembersForRow.length}</p>
                         <p className="text-[9px] text-[var(--text-muted)]">Selected demos</p>
                       </div>
                       <div className="rounded-lg border border-white/[0.06] bg-black/20 px-3 py-2">
-                        <p className={`text-sm font-bold ${changedDemoMembersForRow.length > 0 ? 'text-amber-300' : 'text-[var(--text-muted)]'}`}>{changedDemoMembersForRow.length}</p>
+                        <p className={`text-sm font-bold ${changedDemoMembersForRow.length > 0 ? 'text-[#ffd700]' : 'text-[var(--text-muted)]'}`}>{changedDemoMembersForRow.length}</p>
                         <p className="text-[9px] text-[var(--text-muted)]">Unsaved demos</p>
                       </div>
                       <div className="rounded-lg border border-white/[0.06] bg-black/20 px-3 py-2">
-                        <p className={`text-sm font-bold ${selectedDraftMembersForRow.length > 0 ? 'text-sky-300' : 'text-[var(--text-muted)]'}`}>{selectedDraftMembersForRow.length}</p>
+                        <p className={`text-sm font-bold ${selectedDraftMembersForRow.length > 0 ? 'text-[#06daf6]' : 'text-[var(--text-muted)]'}`}>{selectedDraftMembersForRow.length}</p>
                         <p className="text-[9px] text-[var(--text-muted)]">Selected drafts</p>
                       </div>
                     </div>
@@ -1364,13 +1364,13 @@ export function AdminReferralsPage() {
                       {workdayTemplates.length > 0 && (
                         <div className="md:col-span-3 flex flex-wrap gap-2">
                           {workdayTemplates.map(template => (
-                            <span key={template.id} className="inline-flex items-center gap-2 rounded-full bg-purple-500/10 px-2.5 py-1 text-[10px] font-bold text-purple-200">
+                            <span key={template.id} className="inline-flex items-center gap-2 rounded-full bg-[#9130ff]/10 px-2.5 py-1 text-[10px] font-bold text-[#9130ff]/90">
                               {template.label}
                               <button
                                 type="button"
                                 onClick={() => deleteWorkdayTemplate(template.id)}
                                 disabled={saving}
-                                className="text-red-300 disabled:opacity-40"
+                                className="text-[#ff4c56] disabled:opacity-40"
                                 title="Delete default workday"
                               >
                                 x
@@ -1381,7 +1381,7 @@ export function AdminReferralsPage() {
                       )}
                     </div>
                     <div className="mt-3 grid grid-cols-2 gap-2 md:grid-cols-4 xl:grid-cols-8">
-                      <button type="button" onClick={() => setAllDemoMembersSelected(row, true)} disabled={saving || demoMembersCount === 0} className="rounded-lg bg-cyan-500/10 px-3 py-2 text-[10px] font-bold text-cyan-200 disabled:opacity-40">
+                      <button type="button" onClick={() => setAllDemoMembersSelected(row, true)} disabled={saving || demoMembersCount === 0} className="rounded-lg bg-[#06daf6]/10 px-3 py-2 text-[10px] font-bold text-[#06daf6]/90 disabled:opacity-40">
                         Select all demos
                       </button>
                       <button type="button" onClick={() => setAllDemoMembersSelected(row, false)} disabled={saving || demoMembersCount === 0} className="rounded-lg bg-white/5 px-3 py-2 text-[10px] font-bold text-white disabled:opacity-40">
@@ -1390,7 +1390,7 @@ export function AdminReferralsPage() {
                       <button type="button" onClick={() => applyWorkdayStart(row)} disabled={saving || demoMembersCount === 0} className="rounded-lg bg-white/10 px-3 py-2 text-[10px] font-bold text-white disabled:opacity-40">
                         Apply day start
                       </button>
-                      <button type="button" onClick={() => applyWorkdayReservedSetup(row)} disabled={saving || demoMembersCount === 0} className="rounded-lg bg-orange-500/15 px-3 py-2 text-[10px] font-bold text-orange-200 disabled:opacity-40">
+                      <button type="button" onClick={() => applyWorkdayReservedSetup(row)} disabled={saving || demoMembersCount === 0} className="rounded-lg bg-[#ffd700]/15 px-3 py-2 text-[10px] font-bold text-[#ffd700]/90 disabled:opacity-40">
                         Set reserved
                       </button>
                       {[1, 2, 3].map(sequenceNumber => (
@@ -1399,25 +1399,25 @@ export function AdminReferralsPage() {
                           type="button"
                           onClick={() => applyWorkdaySequenceStep(row, sequenceNumber as 1 | 2 | 3)}
                           disabled={saving || demoMembersCount === 0}
-                          className="rounded-lg bg-emerald-500/15 px-3 py-2 text-[10px] font-bold text-emerald-200 disabled:opacity-40"
+                          className="rounded-lg bg-[#00f5be]/15 px-3 py-2 text-[10px] font-bold text-[#00f5be]/90 disabled:opacity-40"
                         >
                           Apply sequence {sequenceNumber}
                         </button>
                       ))}
-                      <button type="button" onClick={() => applyWorkdayFullDay(row)} disabled={saving || demoMembersCount === 0} className="rounded-lg bg-green-500/20 px-3 py-2 text-[10px] font-bold text-green-200 disabled:opacity-40">
+                      <button type="button" onClick={() => applyWorkdayFullDay(row)} disabled={saving || demoMembersCount === 0} className="rounded-lg bg-[#00f5be]/20 px-3 py-2 text-[10px] font-bold text-[#00f5be]/90 disabled:opacity-40">
                         Apply full day
                       </button>
-                      <button type="button" onClick={() => applyWorkdayPaidReserved(row)} disabled={saving || demoMembersCount === 0} className="rounded-lg bg-amber-500/15 px-3 py-2 text-[10px] font-bold text-amber-200 disabled:opacity-40">
+                      <button type="button" onClick={() => applyWorkdayPaidReserved(row)} disabled={saving || demoMembersCount === 0} className="rounded-lg bg-[#ffd700]/15 px-3 py-2 text-[10px] font-bold text-[#ffd700]/90 disabled:opacity-40">
                         Paid reserved
                       </button>
-                      <button type="button" onClick={() => applyWorkdayWithdraw(row)} disabled={saving || demoMembersCount === 0} className="rounded-lg bg-purple-500/15 px-3 py-2 text-[10px] font-bold text-purple-200 disabled:opacity-40">
+                      <button type="button" onClick={() => applyWorkdayWithdraw(row)} disabled={saving || demoMembersCount === 0} className="rounded-lg bg-[#9130ff]/15 px-3 py-2 text-[10px] font-bold text-[#9130ff]/90 disabled:opacity-40">
                         Apply withdraw
                       </button>
                       <button
                         type="button"
                         onClick={() => saveSelectedDemoMembers(row)}
                         disabled={saving || demoMembersCount === 0 || getSelectedDemoMembers(row).every(member => !fakeEdits[member.id])}
-                        className="rounded-lg bg-sky-500/15 px-3 py-2 text-[10px] font-bold text-sky-200 disabled:opacity-40"
+                        className="rounded-lg bg-[#06daf6]/15 px-3 py-2 text-[10px] font-bold text-[#06daf6]/90 disabled:opacity-40"
                       >
                         Save selected
                       </button>
@@ -1425,7 +1425,7 @@ export function AdminReferralsPage() {
                         type="button"
                         onClick={() => saveChangedDemoMembers(row)}
                         disabled={saving || demoMembersCount === 0 || getDemoMembers(row).every(member => !fakeEdits[member.id])}
-                        className="rounded-lg bg-blue-500/15 px-3 py-2 text-[10px] font-bold text-blue-200 disabled:opacity-40"
+                        className="rounded-lg bg-[#0066ff]/15 px-3 py-2 text-[10px] font-bold text-[#0066ff]/90 disabled:opacity-40"
                       >
                         Save changed demos
                       </button>
@@ -1433,7 +1433,7 @@ export function AdminReferralsPage() {
                         type="button"
                         onClick={() => clearDemoDrafts(row)}
                         disabled={saving || demoMembersCount === 0 || getSelectedDemoMembers(row).every(member => !fakeEdits[member.id])}
-                        className="rounded-lg bg-red-500/10 px-3 py-2 text-[10px] font-bold text-red-200 disabled:opacity-40"
+                        className="rounded-lg bg-[#ff4c56]/10 px-3 py-2 text-[10px] font-bold text-[#ff4c56]/90 disabled:opacity-40"
                       >
                         Clear drafts
                       </button>
@@ -1452,27 +1452,27 @@ export function AdminReferralsPage() {
                                     type="checkbox"
                                     checked={selectedDemoMembers[row.code]?.[member.id] === true}
                                     onChange={e => setDemoMemberSelected(row.code, member.id, e.target.checked)}
-                                    className="mt-1 h-4 w-4 rounded border-white/20 bg-black/30 accent-purple-500"
+                                    className="mt-1 h-4 w-4 rounded border-white/20 bg-black/30 accent-[#9130ff]"
                                     title="Select this demo member for Workday Builder actions"
                                   />
                                   <div>
                                     <p className="font-medium">{member.username}</p>
                                     <div className="mt-0.5 flex flex-wrap gap-1">
-                                      <p className="inline-flex rounded-full bg-amber-500/10 px-2 py-0.5 text-[9px] font-bold text-amber-300">Demo member</p>
+                                      <p className="inline-flex rounded-full bg-[#ffd700]/10 px-2 py-0.5 text-[9px] font-bold text-[#ffd700]">Demo member</p>
                                       {fakeEdits[member.id] && (
-                                        <p className="inline-flex rounded-full bg-blue-500/10 px-2 py-0.5 text-[9px] font-bold text-blue-300">Unsaved draft</p>
+                                        <p className="inline-flex rounded-full bg-[#0066ff]/10 px-2 py-0.5 text-[9px] font-bold text-[#0066ff]">Unsaved draft</p>
                                       )}
                                     </div>
                                   </div>
                                 </div>
                                 <div className="flex flex-wrap justify-end gap-2">
-                                  <button onClick={() => openFakeMemberCapture(row.code, member)} disabled={saving} className="rounded-lg bg-purple-500/10 px-2 py-1 text-[10px] font-bold text-purple-200 disabled:opacity-60">
+                                  <button onClick={() => openFakeMemberCapture(row.code, member)} disabled={saving} className="rounded-lg bg-[#9130ff]/10 px-2 py-1 text-[10px] font-bold text-[#9130ff]/90 disabled:opacity-60">
                                     <ExternalLink size={12} className="inline mr-1" /> Capture
                                   </button>
-                                  <button onClick={() => resetFakeMemberReviews(row.code, member.id)} disabled={saving} className="rounded-lg bg-blue-500/10 px-2 py-1 text-[10px] font-bold text-blue-300 disabled:opacity-60">
+                                  <button onClick={() => resetFakeMemberReviews(row.code, member.id)} disabled={saving} className="rounded-lg bg-[#0066ff]/10 px-2 py-1 text-[10px] font-bold text-[#0066ff] disabled:opacity-60">
                                     <RefreshCw size={12} className="inline mr-1" /> Reset
                                   </button>
-                                  <button onClick={() => deleteFakeMember(row.code, member.id, member.username)} disabled={saving} className="rounded-lg bg-red-500/10 px-2 py-1 text-[10px] font-bold text-red-300 disabled:opacity-60">
+                                  <button onClick={() => deleteFakeMember(row.code, member.id, member.username)} disabled={saving} className="rounded-lg bg-[#ff4c56]/10 px-2 py-1 text-[10px] font-bold text-[#ff4c56] disabled:opacity-60">
                                     <Trash2 size={12} className="inline mr-1" /> Delete
                                   </button>
                                 </div>
@@ -1483,7 +1483,7 @@ export function AdminReferralsPage() {
                                     key={sequenceNumber}
                                     type="button"
                                     onClick={() => applyDemoSequence(member, sequenceNumber as 1 | 2 | 3)}
-                                    className="rounded-lg bg-emerald-500/10 px-2 py-1.5 text-[10px] font-bold text-emerald-300 transition-colors hover:bg-emerald-500/15"
+                                    className="rounded-lg bg-[#00f5be]/10 px-2 py-1.5 text-[10px] font-bold text-[#00f5be] transition-colors hover:bg-[#00f5be]/15"
                                     title="Fill this demo member with a completed sequence calculation. Click Save to persist."
                                   >
                                     Seq {sequenceNumber} done
@@ -1597,7 +1597,7 @@ export function AdminReferralsPage() {
                                 >
                                   {FAKE_KYC_OPTIONS.map(option => <option key={option.value} value={option.value}>{option.label}</option>)}
                                 </select>
-                                <button onClick={() => updateFakeMember(row.code, member.id)} disabled={saving || !fakeEdits[member.id]} className="rounded-lg bg-blue-500/10 px-2 py-1.5 text-[10px] font-bold text-blue-300 disabled:opacity-40">
+                                <button onClick={() => updateFakeMember(row.code, member.id)} disabled={saving || !fakeEdits[member.id]} className="rounded-lg bg-[#0066ff]/10 px-2 py-1.5 text-[10px] font-bold text-[#0066ff] disabled:opacity-40">
                                   Save
                                 </button>
                               </div>
@@ -1607,14 +1607,14 @@ export function AdminReferralsPage() {
                               <div>
                                 <p className="font-medium">{member.username}</p>
                                 <p className="text-[10px] text-[var(--text-muted)]">{member.email}</p>
-                                {member.isDefaultTeamUser && <p className="mt-0.5 inline-flex rounded-full bg-purple-500/10 px-2 py-0.5 text-[9px] font-bold text-purple-300">Default team user</p>}
+                                {member.isDefaultTeamUser && <p className="mt-0.5 inline-flex rounded-full bg-[#9130ff]/10 px-2 py-0.5 text-[9px] font-bold text-[#9130ff]">Default team user</p>}
                               </div>
                               <div className="text-right">
                                 <p className="text-[10px] text-[var(--accent-primary)]">{getPromoterLevelName(member.vipLevel)}</p>
-                                <p className="text-[10px] text-green-300">${Number(member.balance || 0).toLocaleString()}</p>
+                                <p className="text-[10px] text-[#00f5be]">${Number(member.balance || 0).toLocaleString()}</p>
                                 <p className="text-[10px] text-[var(--text-secondary)]">{Number(member.operations || 0)} campaigns</p>
-                                <p className={`text-[10px] ${member.kycStatus === 'approved' ? 'text-green-400' : 'text-orange-400'}`}>{member.kycStatus}</p>
-                                <button onClick={() => openFakeMemberCapture(row.code, member)} disabled={saving} className="mt-1 rounded-lg bg-purple-500/10 px-2 py-1 text-[10px] font-bold text-purple-200 disabled:opacity-60">
+                                <p className={`text-[10px] ${member.kycStatus === 'approved' ? 'text-[#00f5be]' : 'text-[#ffd700]'}`}>{member.kycStatus}</p>
+                                <button onClick={() => openFakeMemberCapture(row.code, member)} disabled={saving} className="mt-1 rounded-lg bg-[#9130ff]/10 px-2 py-1 text-[10px] font-bold text-[#9130ff]/90 disabled:opacity-60">
                                   <ExternalLink size={12} className="inline mr-1" /> Capture
                                 </button>
                               </div>
@@ -1626,12 +1626,12 @@ export function AdminReferralsPage() {
                   )}
 
                   <div className="mt-3 rounded-xl border border-white/[0.06] bg-[#262124] p-3">
-                    <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.16em] text-green-300">Send team bonus</p>
+                    <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.16em] text-[#00f5be]">Send team bonus</p>
                     <div className="grid grid-cols-1 gap-2 md:grid-cols-[0.65fr_1fr_1.4fr_auto]">
                       <input type="number" value={getBonusForm(row.code).amount} onChange={e => setBonusForm(row.code, { amount: e.target.value })} placeholder="Amount" className="rounded-lg border border-white/[0.06] bg-black/20 px-3 py-2 text-xs" />
                       <input value={getBonusForm(row.code).title} onChange={e => setBonusForm(row.code, { title: e.target.value })} placeholder="Notification title" className="rounded-lg border border-white/[0.06] bg-black/20 px-3 py-2 text-xs" />
                       <input value={getBonusForm(row.code).message} onChange={e => setBonusForm(row.code, { message: e.target.value })} placeholder="Notification message" className="rounded-lg border border-white/[0.06] bg-black/20 px-3 py-2 text-xs" />
-                      <button onClick={() => sendTeamBonus(row.code)} disabled={saving} className="rounded-lg bg-green-500 px-3 py-2 text-xs font-bold text-black disabled:opacity-60">
+                      <button onClick={() => sendTeamBonus(row.code)} disabled={saving} className="rounded-lg bg-[#00f5be] px-3 py-2 text-xs font-bold text-black disabled:opacity-60">
                         Send
                       </button>
                     </div>
@@ -1643,7 +1643,7 @@ export function AdminReferralsPage() {
                       <button
                         onClick={() => addStandardDemoSet(row.code)}
                         disabled={saving}
-                        className="rounded-lg bg-purple-500/10 px-3 py-1.5 text-[10px] font-bold text-purple-200 transition-colors hover:bg-purple-500/15 disabled:opacity-60"
+                        className="rounded-lg bg-[#9130ff]/10 px-3 py-1.5 text-[10px] font-bold text-[#9130ff]/90 transition-colors hover:bg-[#9130ff]/15 disabled:opacity-60"
                       >
                         <Users size={12} className="mr-1 inline" /> Add standard demo set
                       </button>

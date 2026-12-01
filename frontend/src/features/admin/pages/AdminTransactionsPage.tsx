@@ -251,11 +251,11 @@ export function AdminTransactionsPage() {
                   </td>
                   <td className="px-4 py-3 text-xs">{tx.description}{tx.offerTitle && <p className="text-[10px] text-[var(--accent-primary)] mt-1">Order: {tx.offerTitle}</p>}</td>
                   <td className="px-4 py-3 text-sm font-bold">${(tx.amount ?? 0).toLocaleString('en-US', { minimumFractionDigits: 2 })}</td>
-                  <td className="px-4 py-3"><span className={`text-[10px] px-2 py-0.5 rounded-full ${tx.status === 'approved' ? 'bg-green-500/15 text-green-400' : tx.status === 'rejected' ? 'bg-red-500/15 text-red-400' : 'bg-orange-500/15 text-orange-400'}`}>{tx.status}</span></td>
+                  <td className="px-4 py-3"><span className={`text-[10px] px-2 py-0.5 rounded-full ${tx.status === 'approved' ? 'bg-[#00f5be]/15 text-[#00f5be]' : tx.status === 'rejected' ? 'bg-[#ff4c56]/15 text-[#ff4c56]' : 'bg-[#ffd700]/15 text-[#ffd700]'}`}>{tx.status}</span></td>
                   <td className="px-4 py-3">
                     {tx.txHash ? (
                       <div className="max-w-[180px]">
-                        <p className="text-[10px] font-semibold text-green-400">TxID saved</p>
+                        <p className="text-[10px] font-semibold text-[#00f5be]">TxID saved</p>
                         <p className="truncate font-mono text-[10px] text-[var(--text-muted)]">{tx.txHash}</p>
                       </div>
                     ) : tx.proofImage ? <button onClick={() => setPreviewImage(tx.proofImage!)} className="text-xs text-[var(--accent-primary)] hover:underline flex items-center gap-1"><ImageIcon size={12} /> View Proof</button>
@@ -264,8 +264,8 @@ export function AdminTransactionsPage() {
                   <td className="px-4 py-3">
                     {tx.status === 'pending' && (
                       <div className="flex items-center gap-1">
-                        <button onClick={() => openApproveModal(tx)} className="p-1.5 rounded-lg hover:bg-green-500/15 text-green-400" title="Approve"><CheckCircle size={14} /></button>
-                        <button onClick={() => openRejectModal(tx)} className="p-1.5 rounded-lg hover:bg-red-500/15 text-red-400" title="Reject"><X size={14} /></button>
+                        <button onClick={() => openApproveModal(tx)} className="p-1.5 rounded-lg hover:bg-[#00f5be]/15 text-[#00f5be]" title="Approve"><CheckCircle size={14} /></button>
+                        <button onClick={() => openRejectModal(tx)} className="p-1.5 rounded-lg hover:bg-[#ff4c56]/15 text-[#ff4c56]" title="Reject"><X size={14} /></button>
                       </div>
                     )}
                   </td>
@@ -295,7 +295,7 @@ export function AdminTransactionsPage() {
         <div className="fixed inset-0 z-[100] flex items-center justify-center p-4" style={{ background: 'rgba(15, 13, 14, 0.8)' }} onClick={() => setRejectModal({ tx: null })}>
           <motion.div initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="bg-[#221d21] border border-white/[0.06] rounded-2xl p-6 w-full max-w-md" onClick={e => e.stopPropagation()}>
             <div className="flex items-center gap-3 mb-4">
-              <div className="w-10 h-10 rounded-full bg-red-500/15 flex items-center justify-center"><X size={20} className="text-red-400" /></div>
+              <div className="w-10 h-10 rounded-full bg-[#ff4c56]/15 flex items-center justify-center"><X size={20} className="text-[#ff4c56]" /></div>
               <h3 className="text-lg font-bold">Reject Transaction</h3>
             </div>
             <div className="space-y-3">
@@ -310,7 +310,7 @@ export function AdminTransactionsPage() {
               <p className="text-xs text-[var(--text-secondary)]">Are you sure you want to reject this transaction? This action cannot be undone.</p>
               <div className="flex gap-3">
                 <button onClick={() => setRejectModal({ tx: null })} className="flex-1 py-3 rounded-xl bg-white/5 text-white font-medium hover:bg-white/10 text-sm">Cancel</button>
-                <button onClick={confirmReject} className="flex-1 py-3 rounded-xl bg-red-500 text-black font-medium hover:bg-red-400 text-sm">Confirm Reject</button>
+                <button onClick={confirmReject} className="flex-1 py-3 rounded-xl bg-[#ff4c56] text-black font-medium hover:bg-[#ff4c56]/70 text-sm">Confirm Reject</button>
               </div>
             </div>
           </motion.div>
@@ -322,16 +322,16 @@ export function AdminTransactionsPage() {
         <button onClick={refresh} disabled={txLoading} className="ml-auto px-4 py-2 rounded-xl text-sm font-medium bg-white/[0.05] text-[var(--text-secondary)] hover:bg-white/[0.08] flex items-center gap-1 disabled:opacity-60"><RefreshCw size={14} className={txLoading ? 'animate-spin' : ''} /> {txLoading ? 'Syncing' : 'Refresh'}</button>
       </div>
       {txError && (
-        <div className="rounded-xl border border-amber-500/20 bg-amber-500/10 px-4 py-3 text-xs text-amber-300">
+        <div className="rounded-xl border border-[#ffd700]/20 bg-[#ffd700]/10 px-4 py-3 text-xs text-[#ffd700]">
           {txError}
         </div>
       )}
 
       <div className="flex gap-1.5 my-3">
         {([
-          { key: 'pending' as const, label: 'Pending', color: 'text-orange-400', bg: 'bg-orange-400/10', border: 'border-orange-400/20' },
-          { key: 'approved' as const, label: 'Approved', color: 'text-green-400', bg: 'bg-green-400/10', border: 'border-green-400/20' },
-          { key: 'rejected' as const, label: 'Rejected', color: 'text-red-400', bg: 'bg-red-400/10', border: 'border-red-400/20' },
+          { key: 'pending' as const, label: 'Pending', color: 'text-[#ffd700]', bg: 'bg-[#ffd700]/10', border: 'border-[#ffd700]/20' },
+          { key: 'approved' as const, label: 'Approved', color: 'text-[#00f5be]', bg: 'bg-[#00f5be]/10', border: 'border-[#00f5be]/20' },
+          { key: 'rejected' as const, label: 'Rejected', color: 'text-[#ff4c56]', bg: 'bg-[#ff4c56]/10', border: 'border-[#ff4c56]/20' },
           { key: 'all' as const, label: 'All', color: 'text-[var(--text-secondary)]', bg: 'bg-white/5', border: 'border-white/10' },
         ]).map(f => (
           <button key={f.key} onClick={() => setTxStatusFilter(f.key)} className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${txStatusFilter === f.key ? `${f.bg} ${f.color} border ${f.border}` : 'text-[var(--text-muted)] hover:text-white'}`}>
@@ -349,7 +349,7 @@ export function AdminTransactionsPage() {
         <div className="fixed inset-0 z-[100] flex items-center justify-center p-4" style={{ background: 'rgba(15, 13, 14, 0.8)' }} onClick={() => setApproveModal({ tx: null, usdAmount: '', txHash: '' })}>
           <motion.div initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="bg-[#221d21] border border-white/[0.06] rounded-2xl p-6 w-full max-w-md" onClick={e => e.stopPropagation()}>
             <div className="flex items-center gap-3 mb-4">
-              <div className="w-10 h-10 rounded-full bg-green-500/15 flex items-center justify-center"><CheckCircle size={20} className="text-green-400" /></div>
+              <div className="w-10 h-10 rounded-full bg-[#00f5be]/15 flex items-center justify-center"><CheckCircle size={20} className="text-[#00f5be]" /></div>
               <h3 className="text-lg font-bold">Approve {approveModal.tx.type === 'deposit' ? 'Deposit' : approveModal.tx.type === 'withdrawal' ? 'Withdrawal' : 'Order Payment'}</h3>
             </div>
             <div className="space-y-4">
@@ -384,7 +384,7 @@ export function AdminTransactionsPage() {
               )}
               <div className="flex gap-3">
                 <button onClick={() => setApproveModal({ tx: null, usdAmount: '', txHash: '' })} className="flex-1 py-3 rounded-xl bg-white/5 text-white font-medium hover:bg-white/10 transition-colors text-sm">Cancel</button>
-                <button onClick={confirmApprove} disabled={!approveModal.usdAmount || parseFloat(approveModal.usdAmount) <= 0} className="flex-1 py-3 rounded-xl bg-green-500 text-black font-medium hover:bg-green-400 transition-colors text-sm disabled:opacity-50">{approveModal.tx.type === 'withdrawal' ? 'Approve Payout' : 'Approve & Credit'}</button>
+                <button onClick={confirmApprove} disabled={!approveModal.usdAmount || parseFloat(approveModal.usdAmount) <= 0} className="flex-1 py-3 rounded-xl bg-[#00f5be] text-black font-medium hover:bg-[#00f5be]/70 transition-colors text-sm disabled:opacity-50">{approveModal.tx.type === 'withdrawal' ? 'Approve Payout' : 'Approve & Credit'}</button>
               </div>
             </div>
           </motion.div>

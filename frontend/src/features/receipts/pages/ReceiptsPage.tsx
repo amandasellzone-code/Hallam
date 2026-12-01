@@ -25,11 +25,11 @@ export function ReceiptsPage() {
       <div className="mx-auto flex min-h-screen max-w-7xl flex-col px-4 py-4 md:px-6">
         <header className="mb-4 flex flex-col gap-3 rounded-3xl border border-white/10 bg-white/[0.04] p-4 md:flex-row md:items-center md:justify-between">
           <div className="flex items-start gap-3">
-            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-purple-500/15 text-purple-200">
+            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#9130ff]/15 text-[#9130ff]/90">
               <Receipt size={22} />
             </div>
             <div>
-              <p className="text-[11px] font-black uppercase tracking-[0.2em] text-purple-300">Admin Capture Tool</p>
+              <p className="text-[11px] font-black uppercase tracking-[0.2em] text-[#9130ff]">Admin Capture Tool</p>
               <h1 className="mt-1 text-2xl font-black">ReceiptLab workspace</h1>
               <p className="mt-1 max-w-2xl text-sm leading-6 text-white/60">
                 Generate controlled Hallam Station platform captures and ReceiptLab receipt assets from the admin panel.
@@ -39,13 +39,13 @@ export function ReceiptsPage() {
           <div className="flex rounded-2xl border border-white/10 bg-black/20 p-1">
             <button
               onClick={() => setMode('platform')}
-              className={`rounded-xl px-4 py-2 text-sm font-black transition-colors ${mode === 'platform' ? 'bg-purple-500 text-white' : 'text-white/60 hover:bg-white/10 hover:text-white'}`}
+              className={`rounded-xl px-4 py-2 text-sm font-black transition-colors ${mode === 'platform' ? 'bg-[#9130ff] text-white' : 'text-white/60 hover:bg-white/10 hover:text-white'}`}
             >
               Platform captures
             </button>
             <button
               onClick={() => setMode('receiptlab')}
-              className={`rounded-xl px-4 py-2 text-sm font-black transition-colors ${mode === 'receiptlab' ? 'bg-purple-500 text-white' : 'text-white/60 hover:bg-white/10 hover:text-white'}`}
+              className={`rounded-xl px-4 py-2 text-sm font-black transition-colors ${mode === 'receiptlab' ? 'bg-[#9130ff] text-white' : 'text-white/60 hover:bg-white/10 hover:text-white'}`}
             >
               ReceiptLab
             </button>
@@ -63,7 +63,7 @@ export function ReceiptsPage() {
             href={activeUrl}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-2 rounded-xl bg-purple-500 px-4 py-2 text-sm font-black text-white hover:bg-purple-400"
+            className="inline-flex items-center gap-2 rounded-xl bg-[#9130ff] px-4 py-2 text-sm font-black text-white hover:bg-[#9130ff]/70"
           >
             <ExternalLink size={15} /> Open full screen
           </a>

@@ -156,8 +156,8 @@ export default function ProfilePage() {
               <span
                 className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] ${
                   user?.kycStatus === 'approved'
-                    ? 'bg-emerald-500/10 text-emerald-300'
-                    : 'bg-red-500/10 text-red-300'
+                    ? 'bg-[#00f5be]/10 text-[#00f5be]'
+                    : 'bg-[#ff4c56]/10 text-[#ff4c56]'
                 }`}
               >
                 <Shield size={13} />
@@ -175,28 +175,28 @@ export default function ProfilePage() {
         transition={{ delay: 0.1 }}
         className="grid grid-cols-2 gap-3"
       >
-        <div className={`glass-card p-3 ${isNegativeBalance ? 'border-red-500/25 bg-red-500/[0.04]' : ''}`}>
-          <div className={`mb-2 flex h-8 w-8 items-center justify-center rounded-lg ${isNegativeBalance ? 'bg-red-500/10 text-red-300' : 'bg-[var(--accent-primary)]/10 text-[var(--accent-primary)]'}`}>
+        <div className={`glass-card p-3 ${isNegativeBalance ? 'border-[#ff4c56]/25 bg-[#ff4c56]/[0.04]' : ''}`}>
+          <div className={`mb-2 flex h-8 w-8 items-center justify-center rounded-lg ${isNegativeBalance ? 'bg-[#ff4c56]/10 text-[#ff4c56]' : 'bg-[var(--accent-primary)]/10 text-[var(--accent-primary)]'}`}>
             <Wallet size={16} />
           </div>
-          <p className={`text-lg font-bold ${isNegativeBalance ? 'text-red-300' : 'accent-text-gradient'}`}>
+          <p className={`text-lg font-bold ${isNegativeBalance ? 'text-[#ff4c56]' : 'accent-text-gradient'}`}>
             ${balance.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
           </p>
           <p className="text-[10px] text-[var(--text-secondary)]">{isNegativeBalance ? 'Required balance' : t('balance')}</p>
         </div>
 
         <div className="glass-card p-3">
-          <div className="mb-2 flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-500/10 text-emerald-300">
+          <div className="mb-2 flex h-8 w-8 items-center justify-center rounded-lg bg-[#00f5be]/10 text-[#00f5be]">
             <TrendingUp size={16} />
           </div>
-          <p className="text-lg font-bold text-emerald-300">
+          <p className="text-lg font-bold text-[#00f5be]">
             ${totalProfit.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
           </p>
           <p className="text-[10px] text-[var(--text-secondary)]">{t('totalProfit')}</p>
         </div>
 
         <div className="glass-card p-3">
-          <div className="mb-2 flex h-8 w-8 items-center justify-center rounded-lg bg-cyan-500/10 text-cyan-300">
+          <div className="mb-2 flex h-8 w-8 items-center justify-center rounded-lg bg-[#06daf6]/10 text-[#06daf6]">
             <ClipboardList size={16} />
           </div>
           <p className="text-lg font-bold">{operations}</p>
@@ -205,7 +205,7 @@ export default function ProfilePage() {
 
         {/* ✅ Referral count from backend — no localStorage */}
         <div className="glass-card p-3">
-          <div className="mb-2 flex h-8 w-8 items-center justify-center rounded-lg bg-violet-500/10 text-violet-300">
+          <div className="mb-2 flex h-8 w-8 items-center justify-center rounded-lg bg-[#9130ff]/10 text-[#9130ff]">
             <Gift size={16} />
           </div>
           <p className="text-lg font-bold">{referralCount}</p>
@@ -218,27 +218,27 @@ export default function ProfilePage() {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.15 }}
-        className="rounded-2xl border border-emerald-500/15 bg-emerald-500/[0.04] p-4"
+        className="rounded-2xl border border-[#00f5be]/15 bg-[#00f5be]/[0.04] p-4"
       >
         <div className="mb-3 flex items-start justify-between gap-3">
           <div>
-            <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-emerald-300">Salary Chart</p>
+            <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#00f5be]">Salary Chart</p>
             <h3 className="mt-1 text-base font-bold">{salaryProgress.consecutiveDays} consecutive day{salaryProgress.consecutiveDays === 1 ? '' : 's'}</h3>
           </div>
-          <span className="rounded-full bg-emerald-500/10 px-3 py-1 text-[10px] font-bold text-emerald-300">
+          <span className="rounded-full bg-[#00f5be]/10 px-3 py-1 text-[10px] font-bold text-[#00f5be]">
             {salaryProgress.nextMilestone ? `$${salaryProgress.nextMilestone.amount.toLocaleString()} next` : 'Complete'}
           </span>
         </div>
         <div className="h-2 overflow-hidden rounded-full bg-black/30">
-          <div className="h-full rounded-full bg-emerald-400" style={{ width: `${salaryProgress.progressPercent}%` }} />
+          <div className="h-full rounded-full bg-[#00f5be]/70" style={{ width: `${salaryProgress.progressPercent}%` }} />
         </div>
         <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
           {salaryMilestones.map((milestone: any) => {
             const unlocked = salaryProgress.consecutiveDays >= milestone.days;
             const paid = salaryProgress.paidMilestoneDays?.includes(milestone.days);
             return (
-              <div key={milestone.days} className={`rounded-xl border p-2 text-center ${unlocked ? 'border-emerald-400/25 bg-emerald-500/10' : 'border-white/[0.06] bg-white/[0.03]'}`}>
-                <p className={`text-xs font-bold ${unlocked ? 'text-emerald-300' : 'text-[var(--text-secondary)]'}`}>{milestone.days}d</p>
+              <div key={milestone.days} className={`rounded-xl border p-2 text-center ${unlocked ? 'border-[#00f5be]/25 bg-[#00f5be]/10' : 'border-white/[0.06] bg-white/[0.03]'}`}>
+                <p className={`text-xs font-bold ${unlocked ? 'text-[#00f5be]' : 'text-[var(--text-secondary)]'}`}>{milestone.days}d</p>
                 <p className="text-[10px] text-[var(--text-muted)]">${milestone.amount.toLocaleString()}</p>
                 <p className="mt-1 text-[9px] text-[var(--text-muted)]">{paid ? 'Paid' : unlocked ? 'Unlocked' : 'Locked'}</p>
               </div>

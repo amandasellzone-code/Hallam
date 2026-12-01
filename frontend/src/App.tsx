@@ -240,7 +240,7 @@ function AppLayout({ children }: { children: React.ReactNode }) {
       label: 'Live Chat',
       detail: supportContacts.liveChat,
       icon: MessageCircle,
-      className: 'bg-emerald-500/12 text-emerald-300 border-emerald-400/20',
+      className: 'bg-[#00f5be]/12 text-[#00f5be] border-[#00f5be]/20',
       onClick: () => void openLiveChat(),
     } : null,
     supportContacts.telegramEnabled && supportContacts.telegramUrl.trim() ? {
@@ -248,7 +248,7 @@ function AppLayout({ children }: { children: React.ReactNode }) {
       label: supportContacts.telegramLabel || 'Telegram',
       detail: normalizeExternalUrl(supportContacts.telegramUrl),
       icon: Send,
-      className: 'bg-sky-500/12 text-sky-300 border-sky-400/20',
+      className: 'bg-[#06daf6]/12 text-[#06daf6] border-[#06daf6]/20',
       onClick: () => openSupportUrl(supportContacts.telegramUrl),
     } : null,
     supportContacts.whatsappEnabled && supportContacts.whatsappUrl.trim() ? {
@@ -256,7 +256,7 @@ function AppLayout({ children }: { children: React.ReactNode }) {
       label: supportContacts.whatsappLabel || 'WhatsApp',
       detail: normalizeExternalUrl(supportContacts.whatsappUrl),
       icon: Smartphone,
-      className: 'bg-green-500/12 text-green-300 border-green-400/20',
+      className: 'bg-[#00f5be]/12 text-[#00f5be] border-[#00f5be]/20',
       onClick: () => openSupportUrl(supportContacts.whatsappUrl),
     } : null,
     supportContacts.emailEnabled && supportContacts.email.trim() ? {
@@ -264,7 +264,7 @@ function AppLayout({ children }: { children: React.ReactNode }) {
       label: 'Email Support',
       detail: supportContacts.email,
       icon: Mail,
-      className: 'bg-violet-500/12 text-violet-200 border-violet-300/20',
+      className: 'bg-[#9130ff]/12 text-[#9130ff]/90 border-[#9130ff]/20',
       onClick: () => openEmailSupport(supportContacts.email),
     } : null,
     supportContacts.faqEnabled ? {
@@ -312,7 +312,7 @@ function AppLayout({ children }: { children: React.ReactNode }) {
             <button ref={notificationButtonRef} onClick={handleNotificationToggle} className="relative p-2 rounded-lg hover:bg-white/5 transition-colors">
               <Bell size={20} className="text-[var(--text-secondary)]" />
               {unreadCount > 0 && (
-                <span className="absolute top-1 right-1 w-4 h-4 bg-red-500 rounded-full text-[10px] flex items-center justify-center font-bold">{unreadCount}</span>
+                <span className="absolute top-1 right-1 w-4 h-4 bg-[#ff4c56] rounded-full text-[10px] flex items-center justify-center font-bold">{unreadCount}</span>
               )}
             </button>
             <button ref={profileButtonRef} onClick={() => setShowProfile(!showProfile)} className="w-8 h-8 rounded-full bg-gradient-to-br from-[#0066ff] to-[#0047b3] flex items-center justify-center text-white font-bold text-xs overflow-hidden ring-2 ring-white/10">
@@ -361,10 +361,10 @@ function AppLayout({ children }: { children: React.ReactNode }) {
                     <div key={n.id} className={`p-3 border-b border-white/5 hover:bg-white/5 transition-colors ${!n.read ? 'bg-[var(--accent-primary)]/5' : ''}`}>
                       <div className="flex items-start gap-2">
                         <div className={`w-2 h-2 rounded-full mt-1.5 flex-shrink-0 ${
-                          n.type === 'success' ? 'bg-green-500' :
-                          n.type === 'warning' ? 'bg-orange-500' :
-                          n.type === 'error' ? 'bg-red-500' :
-                          'bg-blue-500'
+                          n.type === 'success' ? 'bg-[#00f5be]' :
+                          n.type === 'warning' ? 'bg-[#ffd700]' :
+                          n.type === 'error' ? 'bg-[#ff4c56]' :
+                          'bg-[#0066ff]'
                         }`} />
                         <div className="flex-1 min-w-0">
                           <p className="text-sm font-medium">{n.title}</p>
@@ -421,7 +421,7 @@ function AppLayout({ children }: { children: React.ReactNode }) {
               <button onClick={() => { navigate('/settings'); setShowProfile(false); }} className="w-full text-left px-3 py-2 text-sm hover:bg-white/5 transition-colors flex items-center gap-2">
                 <Settings size={14} /> {copy("Settings")}
               </button>
-              <button onClick={logout} className="w-full text-left px-3 py-2 text-sm text-red-400 hover:bg-white/5 transition-colors flex items-center gap-2">
+              <button onClick={logout} className="w-full text-left px-3 py-2 text-sm text-[#ff4c56] hover:bg-white/5 transition-colors flex items-center gap-2">
                 <LogOut size={14} /> {copy("Logout")}
               </button>
             </motion.div>
@@ -477,7 +477,7 @@ function AppLayout({ children }: { children: React.ReactNode }) {
                     setMobileMenu(false);
                     setShowSupportCenter(true);
                   }}
-                  className="mt-2 w-full rounded-xl border border-emerald-400/20 bg-emerald-500/10 px-4 py-3 text-left text-emerald-200 transition-colors hover:bg-emerald-500/15 flex items-center gap-3"
+                  className="mt-2 w-full rounded-xl border border-[#00f5be]/20 bg-[#00f5be]/10 px-4 py-3 text-left text-[#00f5be]/90 transition-colors hover:bg-[#00f5be]/15 flex items-center gap-3"
                 >
                   <Headphones size={18} />
                   <span className="text-sm font-semibold">Customer Service</span>
@@ -491,7 +491,7 @@ function AppLayout({ children }: { children: React.ReactNode }) {
                     setMobileMenu(false);
                     channel.onClick();
                   }}
-                  className="mt-2 w-full rounded-xl border border-sky-400/20 bg-sky-500/10 px-4 py-3 text-left text-sky-200 transition-colors hover:bg-sky-500/15 flex items-center gap-3"
+                  className="mt-2 w-full rounded-xl border border-[#06daf6]/20 bg-[#06daf6]/10 px-4 py-3 text-left text-[#06daf6]/90 transition-colors hover:bg-[#06daf6]/15 flex items-center gap-3"
                 >
                   <Send size={18} className="shrink-0" />
                   <span className="text-sm font-semibold">{channel.label}</span>
@@ -520,7 +520,7 @@ function AppLayout({ children }: { children: React.ReactNode }) {
         <button
           type="button"
           onClick={() => setShowSupportCenter(true)}
-          className="fixed bottom-[5.35rem] right-4 z-40 flex items-center gap-2 rounded-full border border-emerald-300/25 bg-[linear-gradient(135deg,#00f5be,#0066ff)] px-4 py-3 text-xs font-black text-white shadow-[0_18px_40px_rgba(0, 245, 190, 0.25)] md:bottom-6 md:right-[calc(50%-28rem)]"
+          className="fixed bottom-[5.35rem] right-4 z-40 flex items-center gap-2 rounded-full border border-[#00f5be]/25 bg-[linear-gradient(135deg,#00f5be,#0066ff)] px-4 py-3 text-xs font-black text-white shadow-[0_18px_40px_rgba(0, 245, 190, 0.25)] md:bottom-6 md:right-[calc(50%-28rem)]"
           aria-label="Open customer service"
         >
           <Headphones size={17} />
@@ -547,7 +547,7 @@ function AppLayout({ children }: { children: React.ReactNode }) {
             >
               <div className="mb-3 flex items-center justify-between gap-3">
                 <div>
-                  <p className="text-[10px] font-black uppercase tracking-[0.2em] text-emerald-300">Hallam Station</p>
+                  <p className="text-[10px] font-black uppercase tracking-[0.2em] text-[#00f5be]">Hallam Station</p>
                   <h3 className="text-lg font-black text-white">Customer Service</h3>
                 </div>
                 <button
@@ -592,12 +592,12 @@ function AppLayout({ children }: { children: React.ReactNode }) {
             <button
               key={item.path}
               onClick={() => navigate(item.path)}
-              className={`relative flex flex-col items-center gap-0.5 py-1.5 px-2.5 rounded-xl transition-all ${isActive(item.path) ? 'bg-purple-500/14 text-purple-200' : 'text-slate-400 hover:text-white'}`}
+              className={`relative flex flex-col items-center gap-0.5 py-1.5 px-2.5 rounded-xl transition-all ${isActive(item.path) ? 'bg-[#9130ff]/14 text-[#9130ff]/90' : 'text-[#a7a5a7] hover:text-white'}`}
             >
               <div className="relative">
                 <item.icon size={20} className={isActive(item.path) ? 'drop-shadow-[0_0_8px_rgba(0, 102, 255, 0.65)]' : ''} />
                 {item.path === '/orders' && activeOrderCount > 0 && (
-                  <span className="absolute -top-1.5 -right-2.5 min-w-[16px] h-4 bg-red-500 rounded-full text-[9px] flex items-center justify-center font-bold text-white px-1">
+                  <span className="absolute -top-1.5 -right-2.5 min-w-[16px] h-4 bg-[#ff4c56] rounded-full text-[9px] flex items-center justify-center font-bold text-white px-1">
                     {activeOrderCount}
                   </span>
                 )}
@@ -812,7 +812,7 @@ function AdminLoginPage() {
               <motion.div
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
-                className="p-3 rounded-lg bg-red-500/10 border border-red-500/20 text-red-400 text-sm flex items-center gap-2"
+                className="p-3 rounded-lg bg-[#ff4c56]/10 border border-[#ff4c56]/20 text-[#ff4c56] text-sm flex items-center gap-2"
               >
                 <AlertTriangle size={16} />
                 {error}
@@ -1013,12 +1013,12 @@ function AdminLayout({ children }: { children: React.ReactNode }) {
               <item.icon size={18} className="flex-shrink-0" />
               {!collapsed && <span className="truncate">{item.label}</span>}
               {!collapsed && Number(item.badge || 0) > 0 && (
-                <span className="ml-auto min-w-[20px] rounded-full bg-red-500 px-1.5 py-0.5 text-center text-[10px] font-black text-white">
+                <span className="ml-auto min-w-[20px] rounded-full bg-[#ff4c56] px-1.5 py-0.5 text-center text-[10px] font-black text-white">
                   {item.badge}
                 </span>
               )}
               {collapsed && Number(item.badge || 0) > 0 && (
-                <span className="absolute right-1 top-1 min-w-[16px] rounded-full bg-red-500 px-1 text-center text-[9px] font-black text-white">
+                <span className="absolute right-1 top-1 min-w-[16px] rounded-full bg-[#ff4c56] px-1 text-center text-[9px] font-black text-white">
                   {item.badge}
                 </span>
               )}
@@ -1033,7 +1033,7 @@ function AdminLayout({ children }: { children: React.ReactNode }) {
             logout();
             navigate('/admin/login', { replace: true });
           }}
-          className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-red-400 hover:bg-red-500/10 transition-all ${collapsed ? 'justify-center px-2' : ''}`}
+          className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-[#ff4c56] hover:bg-[#ff4c56]/10 transition-all ${collapsed ? 'justify-center px-2' : ''}`}
         >
           <LogOut size={18} className="flex-shrink-0" />
           {!collapsed && <span>Logout</span>}
@@ -1075,7 +1075,7 @@ function AdminLayout({ children }: { children: React.ReactNode }) {
           <button
             type="button"
             onClick={openCrispAdminInbox}
-            className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-green-500/10 text-green-400 text-xs font-medium hover:bg-green-500/15 transition-colors"
+            className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#00f5be]/10 text-[#00f5be] text-xs font-medium hover:bg-[#00f5be]/15 transition-colors"
             title="Open Crisp inbox"
           >
             <MessageCircle size={12} /> Crisp Inbox
@@ -1511,7 +1511,7 @@ function AppRouter() {
 
 function RouteLoading() {
   return (
-    <div className="fixed inset-0 bg-[#0f0d0e] flex items-center justify-center z-[100]">
+    <div className="fixed inset-0 bg-[#231e22] flex items-center justify-center z-[100]">
       <div className="relative flex flex-col items-center gap-4">
         <div className="relative">
           <svg width="56" height="56" viewBox="0 0 56 56" className="animate-spin" style={{ animationDuration: '1.2s' }}>
@@ -2148,7 +2148,7 @@ function AuthenticatedApp() {
   };
 
   if (sessionError && !loading) {
-    return <div className="fixed inset-0 bg-[#0f0d0e] flex items-center justify-center p-6">
+    return <div className="fixed inset-0 bg-[#231e22] flex items-center justify-center p-6">
       <div className="max-w-md space-y-4 text-center">
         <h1 className="text-xl font-bold">Hallam Station</h1>
         <p role="alert">{sessionError}</p>
@@ -2159,7 +2159,7 @@ function AuthenticatedApp() {
 
   if (loading) {
     return (
-      <div className="fixed inset-0 bg-[#0f0d0e] flex items-center justify-center z-[100]">
+      <div className="fixed inset-0 bg-[#231e22] flex items-center justify-center z-[100]">
         <div className="relative flex flex-col items-center gap-4">
           <div className="relative">
             <svg width="64" height="64" viewBox="0 0 64 64" style={{ animation: 'spin 1.2s linear infinite' }}>
@@ -2182,9 +2182,9 @@ function AuthenticatedApp() {
 
   return (
     <AppContext.Provider value={value}>
-      {contextBlocked && <div className="fixed inset-0 z-[9999] bg-[#0f0d0e] flex items-center justify-center p-6 text-center" role="status"><div><p>{copy("Vérification de votre accès à la formation…")}</p><p className="mt-3 text-sm">{copy("Une connexion est nécessaire pour continuer.")}</p></div></div>}
+      {contextBlocked && <div className="fixed inset-0 z-[9999] bg-[#231e22] flex items-center justify-center p-6 text-center" role="status"><div><p>{copy("Vérification de votre accès à la formation…")}</p><p className="mt-3 text-sm">{copy("Une connexion est nécessaire pour continuer.")}</p></div></div>}
       <AppLockGate user={user}>
-          <div className="min-h-screen text-white" style={{ background: "var(--bg-void, #0f0d0e)" }}>
+          <div className="min-h-screen text-white" style={{ background: "var(--bg-void, #231e22)" }}>
             <RouteHistoryTracker />
             <AppRouter />
           </div>

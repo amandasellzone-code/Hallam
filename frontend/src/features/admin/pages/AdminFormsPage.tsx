@@ -108,15 +108,15 @@ export function AdminFormsPage() {
     <div className="space-y-5">
       <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
         <div>
-          <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-purple-300">Forms</p>
-          <h1 className="mt-1 text-2xl font-black">Form submissions <span className="ml-2 rounded-full bg-amber-400/15 px-3 py-1 text-sm text-amber-200">{pendingCount ?? "—"} awaiting review</span></h1>
+          <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#9130ff]">Forms</p>
+          <h1 className="mt-1 text-2xl font-black">Form submissions <span className="ml-2 rounded-full bg-[#ffd700]/15 px-3 py-1 text-sm text-[#ffd700]/90">{pendingCount ?? "—"} awaiting review</span></h1>
           <p className="mt-1 text-sm text-[var(--text-muted)]">Review Payslip Partners and Candidate Rater submissions from Hallam Station forms.</p>
         </div>
         <div className="flex gap-2">
           <button onClick={() => void loadSubmissions()} className="admin-btn bg-white/5 text-white hover:bg-white/10">
             <RefreshCw size={14} /> Refresh
           </button>
-          <button onClick={exportCsv} className="admin-btn bg-purple-500/15 text-purple-200 hover:bg-purple-500/25">
+          <button onClick={exportCsv} className="admin-btn bg-[#9130ff]/15 text-[#9130ff]/90 hover:bg-[#9130ff]/25">
             <Download size={14} /> Export CSV
           </button>
         </div>
@@ -135,7 +135,7 @@ export function AdminFormsPage() {
           <button
             key={String(id)}
             onClick={() => setTab(id as any)}
-            className={`admin-btn ${tab === id ? 'bg-purple-500/20 text-purple-100' : 'bg-white/5 text-[var(--text-secondary)] hover:bg-white/10'}`}
+            className={`admin-btn ${tab === id ? 'bg-[#9130ff]/20 text-[#9130ff]/80' : 'bg-white/5 text-[var(--text-secondary)] hover:bg-white/10'}`}
           >
             <Icon size={14} /> {String(label)}
           </button>
@@ -183,7 +183,7 @@ export function AdminFormsPage() {
       <div className="grid gap-3 rounded-xl border border-white/[0.06] bg-[#221d21] p-4 md:grid-cols-[1fr_180px_160px]">
         <label className="relative">
           <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--text-muted)]" />
-          <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search name, email, country..." className="w-full rounded-lg border border-white/[0.06] bg-[#1c181b] py-2 pl-9 pr-3 text-sm outline-none focus:border-purple-400/60" />
+          <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search name, email, country..." className="w-full rounded-lg border border-white/[0.06] bg-[#1c181b] py-2 pl-9 pr-3 text-sm outline-none focus:border-[#9130ff]/60" />
         </label>
         <select value={formType} onChange={(e) => setFormType(e.target.value)} className="rounded-lg border border-white/[0.06] bg-[#1c181b] px-3 py-2 text-sm outline-none">
           <option value="all">All forms</option>
@@ -196,7 +196,7 @@ export function AdminFormsPage() {
         </select>
       </div>
 
-      {error && <div className="rounded-xl border border-red-400/20 bg-red-500/10 p-3 text-sm text-red-200">{error}</div>}
+      {error && <div className="rounded-xl border border-[#ff4c56]/20 bg-[#ff4c56]/10 p-3 text-sm text-[#ff4c56]/90">{error}</div>}
 
       <div className="overflow-hidden rounded-xl border border-white/[0.06] bg-[#221d21]">
         <div className="grid grid-cols-[1.1fr_1fr_120px_130px] gap-3 border-b border-white/[0.06] px-4 py-3 text-[11px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
@@ -295,7 +295,7 @@ function TrainingGroupManager({ items, onRefresh }: { items: any[]; onRefresh: (
         <input value={form.name} onChange={(e) => setForm(prev => ({ ...prev, name: e.target.value }))} placeholder="Group name" className="rounded-lg border border-white/[0.06] bg-[#1c181b] px-3 py-2 text-sm outline-none" />
         <input value={form.telegramUrl} onChange={(e) => setForm(prev => ({ ...prev, telegramUrl: e.target.value }))} placeholder="Telegram link" className="rounded-lg border border-white/[0.06] bg-[#1c181b] px-3 py-2 text-sm outline-none" />
         <input value={form.description} onChange={(e) => setForm(prev => ({ ...prev, description: e.target.value }))} placeholder="Description optional" className="rounded-lg border border-white/[0.06] bg-[#1c181b] px-3 py-2 text-sm outline-none" />
-        <button disabled={saving} onClick={save} className="admin-btn bg-purple-500/15 text-purple-200 hover:bg-purple-500/25"><Plus size={14} /> Add</button>
+        <button disabled={saving} onClick={save} className="admin-btn bg-[#9130ff]/15 text-[#9130ff]/90 hover:bg-[#9130ff]/25"><Plus size={14} /> Add</button>
       </div>
       <div className="divide-y divide-white/[0.05] overflow-hidden rounded-xl border border-white/[0.06]">
         {items.length === 0 ? <p className="p-5 text-sm text-[var(--text-muted)]">No training groups yet.</p> : items.map((item) => (
@@ -304,8 +304,8 @@ function TrainingGroupManager({ items, onRefresh }: { items: any[]; onRefresh: (
             <div className="truncate text-[var(--text-muted)]">{item.metadata?.telegramUrl || '-'}</div>
             <div className="text-[var(--text-muted)]">{item.active ? 'Active' : 'Inactive'}</div>
             <div className="flex gap-2">
-              <button onClick={() => void toggle(item)} className={`admin-btn ${item.active ? 'bg-emerald-500/10 text-emerald-300' : 'bg-white/5 text-[var(--text-muted)]'}`}>{item.active ? 'Active' : 'Inactive'}</button>
-              <button onClick={() => void remove(item)} className="admin-btn bg-red-500/10 text-red-300"><Trash2 size={14} /></button>
+              <button onClick={() => void toggle(item)} className={`admin-btn ${item.active ? 'bg-[#00f5be]/10 text-[#00f5be]' : 'bg-white/5 text-[var(--text-muted)]'}`}>{item.active ? 'Active' : 'Inactive'}</button>
+              <button onClick={() => void remove(item)} className="admin-btn bg-[#ff4c56]/10 text-[#ff4c56]"><Trash2 size={14} /></button>
             </div>
           </div>
         ))}
@@ -353,7 +353,7 @@ function ResourceManager({ title, resourceType, items, onRefresh }: { title: str
         <input value={form.name} onChange={(e) => setForm(prev => ({ ...prev, name: e.target.value }))} placeholder="Name" className="rounded-lg border border-white/[0.06] bg-[#1c181b] px-3 py-2 text-sm outline-none" />
         <input value={form.email} onChange={(e) => setForm(prev => ({ ...prev, email: e.target.value }))} placeholder="Email optional" className="rounded-lg border border-white/[0.06] bg-[#1c181b] px-3 py-2 text-sm outline-none" />
         <input value={form.phone} onChange={(e) => setForm(prev => ({ ...prev, phone: e.target.value }))} placeholder="Phone optional" className="rounded-lg border border-white/[0.06] bg-[#1c181b] px-3 py-2 text-sm outline-none" />
-        <button disabled={saving} onClick={save} className="admin-btn bg-purple-500/15 text-purple-200 hover:bg-purple-500/25"><Plus size={14} /> Add</button>
+        <button disabled={saving} onClick={save} className="admin-btn bg-[#9130ff]/15 text-[#9130ff]/90 hover:bg-[#9130ff]/25"><Plus size={14} /> Add</button>
       </div>
       <div className="divide-y divide-white/[0.05] overflow-hidden rounded-xl border border-white/[0.06]">
         {items.length === 0 ? <p className="p-5 text-sm text-[var(--text-muted)]">No records yet.</p> : items.map((item) => (
@@ -362,8 +362,8 @@ function ResourceManager({ title, resourceType, items, onRefresh }: { title: str
             <div className="text-[var(--text-muted)]">{item.email || '-'}</div>
             <div className="text-[var(--text-muted)]">{item.phone || '-'}</div>
             <div className="flex gap-2">
-              <button onClick={() => void toggle(item)} className={`admin-btn ${item.active ? 'bg-emerald-500/10 text-emerald-300' : 'bg-white/5 text-[var(--text-muted)]'}`}>{item.active ? 'Active' : 'Inactive'}</button>
-              <button onClick={() => void remove(item)} className="admin-btn bg-red-500/10 text-red-300"><Trash2 size={14} /></button>
+              <button onClick={() => void toggle(item)} className={`admin-btn ${item.active ? 'bg-[#00f5be]/10 text-[#00f5be]' : 'bg-white/5 text-[var(--text-muted)]'}`}>{item.active ? 'Active' : 'Inactive'}</button>
+              <button onClick={() => void remove(item)} className="admin-btn bg-[#ff4c56]/10 text-[#ff4c56]"><Trash2 size={14} /></button>
             </div>
           </div>
         ))}
@@ -427,7 +427,7 @@ function PayslipSettingsPanel({ settings, onSaved }: { settings: any; onSaved: (
           <input value={form.paymentMethods} onChange={(e) => setForm(prev => ({ ...prev, paymentMethods: e.target.value }))} className="w-full rounded-lg border border-white/[0.06] bg-[#1c181b] px-3 py-2 text-sm outline-none" />
         </label>
       </div>
-      <button disabled={saving} onClick={save} className="admin-btn mt-4 bg-purple-500/15 text-purple-200 hover:bg-purple-500/25"><Save size={14} /> Save settings</button>
+      <button disabled={saving} onClick={save} className="admin-btn mt-4 bg-[#9130ff]/15 text-[#9130ff]/90 hover:bg-[#9130ff]/25"><Save size={14} /> Save settings</button>
     </div>
   );
 }
@@ -455,7 +455,7 @@ function SubmissionModal({
       <div className="max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-2xl border border-white/[0.08] bg-[#262124] p-5 shadow-2xl">
         <div className="mb-4 flex items-start justify-between gap-4">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-purple-300">{labelForm(item.formType)}</p>
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#9130ff]">{labelForm(item.formType)}</p>
             <h2 className="mt-1 text-xl font-black">{item.fullName || 'Submission details'}</h2>
             <p className="mt-1 text-sm text-[var(--text-muted)]">{formatDate(item.createdAt)}</p>
           </div>
@@ -481,14 +481,14 @@ function SubmissionModal({
 
         <div className="mt-4">
           <label className="mb-1 block text-xs font-bold text-[var(--text-muted)]">Admin notes</label>
-          <textarea value={notes} onChange={(e) => setNotes(e.target.value)} className="min-h-[100px] w-full rounded-xl border border-white/[0.06] bg-[#1c181b] p-3 text-sm outline-none focus:border-purple-400/60" />
+          <textarea value={notes} onChange={(e) => setNotes(e.target.value)} className="min-h-[100px] w-full rounded-xl border border-white/[0.06] bg-[#1c181b] p-3 text-sm outline-none focus:border-[#9130ff]/60" />
           <button onClick={() => void onNotes(notes)} className="admin-btn mt-2 bg-white/5 text-white hover:bg-white/10">Save notes</button>
         </div>
 
         {item.formType === 'candidate-rater' && (
           <div className="mt-4 rounded-xl border border-white/[0.06] bg-white/[0.03] p-4">
             <div className="mb-3 flex flex-col gap-1">
-              <p className="text-xs font-bold uppercase tracking-[0.18em] text-purple-300">Candidate approval setup</p>
+              <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#9130ff]">Candidate approval setup</p>
               <p className="text-sm text-[var(--text-muted)]">Application code: <span className="font-bold text-white">{item.payload?.applicationCode || '-'}</span></p>
             </div>
             <label className="block">
@@ -509,7 +509,7 @@ function SubmissionModal({
 
         <div className="mt-5 flex flex-wrap gap-2">
           {STATUS_OPTIONS.map((status) => (
-            <button key={status} onClick={() => void onStatus(item, status)} className="admin-btn bg-purple-500/15 text-purple-200 hover:bg-purple-500/25">
+            <button key={status} onClick={() => void onStatus(item, status)} className="admin-btn bg-[#9130ff]/15 text-[#9130ff]/90 hover:bg-[#9130ff]/25">
               Set {status}
             </button>
           ))}
@@ -520,10 +520,10 @@ function SubmissionModal({
 }
 
 function StatusPill({ status }: { status: string }) {
-  const color = status === 'approved' ? 'bg-emerald-500/10 text-emerald-300'
-    : status === 'rejected' ? 'bg-red-500/10 text-red-300'
-      : status === 'reviewed' ? 'bg-blue-500/10 text-blue-300'
-        : 'bg-amber-500/10 text-amber-300';
+  const color = status === 'approved' ? 'bg-[#00f5be]/10 text-[#00f5be]'
+    : status === 'rejected' ? 'bg-[#ff4c56]/10 text-[#ff4c56]'
+      : status === 'reviewed' ? 'bg-[#0066ff]/10 text-[#0066ff]'
+        : 'bg-[#ffd700]/10 text-[#ffd700]';
   return <span className={`rounded-full px-2.5 py-1 text-[11px] font-bold capitalize ${color}`}>{status}</span>;
 }
 

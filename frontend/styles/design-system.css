@@ -15,11 +15,11 @@
 /* ── 2. CSS VARIABLES / DESIGN TOKENS ────────────────────────── */
 :root {
   /* ── Palette ─ */
-  --mf-black:        #0A0C10;
-  --mf-surface-1:    #111419;   /* sidebar, topbar */
-  --mf-surface-2:    #181C23;   /* inputs, chips */
-  --mf-surface-3:    #1E2330;   /* hover states */
-  --mf-surface-4:    #242937;   /* elevated cards */
+  --mf-black:        #231e22;
+  --mf-surface-1:    #141114;   /* sidebar, topbar */
+  --mf-surface-2:    #1c181b;   /* inputs, chips */
+  --mf-surface-3:    #1c181b;   /* hover states */
+  --mf-surface-4:    #272125;   /* elevated cards */
 
   /* Borders */
   --mf-border-1:     rgba(255,255,255,0.06);
@@ -27,40 +27,40 @@
   --mf-border-3:     rgba(255,255,255,0.18);
 
   /* Gold accent — primary brand */
-  --mf-gold:         #C9A84C;
-  --mf-gold-light:   #E2C57A;
-  --mf-gold-dim:     #8A6F2E;
+  --mf-gold:         #c9a227;
+  --mf-gold-light:   #ffd700;
+  --mf-gold-dim:     #c9a227;
   --mf-gold-bg:      rgba(201,168,76,0.10);
   --mf-gold-bg-2:    rgba(201,168,76,0.18);
 
   /* Semantic */
-  --mf-blue:         #2563EB;
+  --mf-blue:         #0066ff;
   --mf-blue-bg:      rgba(37,99,235,0.13);
-  --mf-green:        #22C55E;
+  --mf-green:        #00f5be;
   --mf-green-bg:     rgba(34,197,94,0.11);
-  --mf-red:          #EF4444;
+  --mf-red:          #ff4c56;
   --mf-red-bg:       rgba(239,68,68,0.11);
-  --mf-amber:        #F59E0B;
+  --mf-amber:        #ffd700;
   --mf-amber-bg:     rgba(245,158,11,0.12);
-  --mf-teal:         #14B8A6;
+  --mf-teal:         #00f5be;
   --mf-teal-bg:      rgba(20,184,166,0.11);
-  --mf-purple:       #8B5CF6;
+  --mf-purple:       #9130ff;
   --mf-purple-bg:    rgba(139,92,246,0.11);
 
   /* Text */
-  --mf-text-1:       #F0F2F5;   /* primary */
-  --mf-text-2:       #8B92A0;   /* secondary */
-  --mf-text-3:       #555D6B;   /* muted / labels */
-  --mf-text-4:       #363D4A;   /* disabled */
+  --mf-text-1:       #f1f1f1;   /* primary */
+  --mf-text-2:       #878385;   /* secondary */
+  --mf-text-3:       #666666;   /* muted / labels */
+  --mf-text-4:       #383137;   /* disabled */
 
   /* VIP tier colors */
   --mf-vip-0:        var(--mf-teal);
   --mf-vip-0-bg:     var(--mf-teal-bg);
-  --mf-vip-1:        #60A5FA;
+  --mf-vip-1:        #06daf6;
   --mf-vip-1-bg:     var(--mf-blue-bg);
   --mf-vip-2:        var(--mf-gold);
   --mf-vip-2-bg:     var(--mf-gold-bg);
-  --mf-vip-3:        #F87171;
+  --mf-vip-3:        #ff4c56;
   --mf-vip-3-bg:     var(--mf-red-bg);
 
   /* ── Typography ─ */

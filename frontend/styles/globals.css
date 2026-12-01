@@ -2,21 +2,21 @@
 
 @layer base {
   :root {
-    --bg-void: #050507; --bg-base: #09090C; --bg-secondary: #09090C;
-    --bg-surface: #0F0F13; --bg-card: #141418; --bg-card-hover: #1A1A1F;
-    --bg-input: #18181D; --bg-input-focus: #1D1D24; --bg-primary: #09090C;
-    --text-primary: #EEEEF2; --text-secondary: #8E8E9C;
-    --text-muted: #56566A; --text-disabled: #38384A; --text-inverse: #060608;
-    --gold-300: #F0C050; --gold-400: #D4A843; --gold-500: #B88A28;
-    --gold-600: #8F6815; --accent-gold: #D4A843;
-    --accent-gold-light: #F0C050; --accent-gold-dark: #8F6815;
-    --success: #34D399; --success-green: #34D399;
+    --bg-void: #231e22; --bg-base: #1c181b; --bg-secondary: #1c181b;
+    --bg-surface: #141215; --bg-card: #1c181b; --bg-card-hover: #262124;
+    --bg-input: #221d21; --bg-input-focus: #322c30; --bg-primary: #1c181b;
+    --text-primary: #f1f1f1; --text-secondary: #878385;
+    --text-muted: #666666; --text-disabled: #3a3338; --text-inverse: #141114;
+    --gold-300: #ffd700; --gold-400: #ffd700; --gold-500: #c9a227;
+    --gold-600: #c9a227; --accent-gold: #ffd700;
+    --accent-gold-light: #ffd700; --accent-gold-dark: #c9a227;
+    --success: #00f5be; --success-green: #00f5be;
     --success-dim: rgba(52,211,153,0.10); --success-border: rgba(52,211,153,0.22);
-    --error: #F87171; --danger-red: #F87171;
+    --error: #ff4c56; --danger-red: #ff4c56;
     --error-dim: rgba(248,113,113,0.10); --error-border: rgba(248,113,113,0.22);
-    --warning: #FBBF24; --warning-orange: #FBBF24;
+    --warning: #ffd700; --warning-orange: #ffd700;
     --warning-dim: rgba(251,191,36,0.10); --warning-border: rgba(251,191,36,0.22);
-    --info: #818CF8; --info-blue: #818CF8;
+    --info: #9130ff; --info-blue: #9130ff;
     --info-dim: rgba(129,140,248,0.10); --info-border: rgba(129,140,248,0.22);
     --border-subtle: rgba(255,255,255,0.04); --border-default: rgba(255,255,255,0.08);
     --border-emphasis: rgba(255,255,255,0.15); --border-gold: rgba(212,168,67,0.32);
@@ -49,9 +49,9 @@
   .vip-badge { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: var(--radius-pill); font-size: 10px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; }
   .vip-badge--0 { background: rgba(86,86,100,0.15); color: var(--text-secondary); border: 1px solid rgba(86,86,100,0.25); }
   .vip-badge--1 { background: rgba(212,168,67,0.12); color: var(--gold-300); border: 1px solid var(--border-gold); }
-  .vip-badge--2 { background: rgba(129,140,248,0.10); color: #A5B4FC; border: 1px solid rgba(129,140,248,0.25); }
-  .vip-badge--3 { background: rgba(56,189,248,0.10); color: #7DD3FC; border: 1px solid rgba(56,189,248,0.22); }
-  .vip-badge--4 { background: rgba(251,146,60,0.10); color: #FDB888; border: 1px solid rgba(251,146,60,0.25); }
+  .vip-badge--2 { background: rgba(129,140,248,0.10); color: #06daf6; border: 1px solid rgba(129,140,248,0.25); }
+  .vip-badge--3 { background: rgba(56,189,248,0.10); color: #06daf6; border: 1px solid rgba(56,189,248,0.22); }
+  .vip-badge--4 { background: rgba(251,146,60,0.10); color: #ff4ba3; border: 1px solid rgba(251,146,60,0.25); }
   .badge { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: var(--radius-pill); font-size: 10px; font-weight: 600; }
   .badge--success { background: var(--success-dim); color: var(--success); border: 1px solid var(--success-border); }
   .badge--error { background: var(--error-dim); color: var(--error); border: 1px solid var(--error-border); }

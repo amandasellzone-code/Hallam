@@ -175,10 +175,10 @@ export function VIPPage() {
       </div>
 
       {!isKycApproved && (
-        <div className={`glass-card p-4 mb-4 border ${isKycPending ? 'border-orange-500/30 bg-orange-500/5' : 'border-red-500/30 bg-red-500/5'}`}>
+        <div className={`glass-card p-4 mb-4 border ${isKycPending ? 'border-[#ffd700]/30 bg-[#ffd700]/5' : 'border-[#ff4c56]/30 bg-[#ff4c56]/5'}`}>
           <div className="flex items-center gap-2 mb-1">
-            <Shield size={16} className={isKycPending ? 'text-orange-400' : 'text-red-400'} />
-            <p className={`text-sm font-bold ${isKycPending ? 'text-orange-400' : 'text-red-400'}`}>
+            <Shield size={16} className={isKycPending ? 'text-[#ffd700]' : 'text-[#ff4c56]'} />
+            <p className={`text-sm font-bold ${isKycPending ? 'text-[#ffd700]' : 'text-[#ff4c56]'}`}>
                 {isKycPending ? t('vipKycPendingReviewTitle') : t('vipKycRequiredTitle')}
             </p>
           </div>
@@ -193,10 +193,10 @@ export function VIPPage() {
 
       {/* Pending Upgrade Notice */}
       {pendingUpgrade && (
-        <div className="glass-card p-4 mb-4 border border-orange-500/30 bg-orange-500/5">
+        <div className="glass-card p-4 mb-4 border border-[#ffd700]/30 bg-[#ffd700]/5">
           <div className="flex items-center gap-2 mb-1">
-            <AlertTriangle size={16} className="text-orange-400" />
-            <p className="text-sm font-bold text-orange-400">{t('vipUnderReviewTitle')}</p>
+            <AlertTriangle size={16} className="text-[#ffd700]" />
+            <p className="text-sm font-bold text-[#ffd700]">{t('vipUnderReviewTitle')}</p>
           </div>
           <p className="text-xs text-[var(--text-secondary)]">
             {t('vipUnderReviewDesc')}
@@ -227,7 +227,7 @@ export function VIPPage() {
               <div className={`absolute top-0 right-0 px-3 py-1 rounded-bl-xl text-[10px] font-bold ${
                 isCurrent ? 'bg-[var(--accent-primary)] text-black' :
                 isPast ? 'bg-white/10 text-[var(--text-muted)]' :
-                isNext ? 'bg-green-500 text-white' :
+                isNext ? 'bg-[#00f5be] text-white' :
                 'bg-[var(--bg-input)] text-[var(--text-muted)]'
               }`}>
                 {isCurrent ? t('vipActiveBadge') : isPast ? t('vipOwnedBadge') : isNext ? t('vipNextBadge') : tpl(t('vipLevelFallback'), { n: level.level })}
@@ -258,7 +258,7 @@ export function VIPPage() {
               <div className="space-y-1 mb-3">
                 {getVipBenefits(level, profitPolicy, t).map((b, i) => (
                   <div key={i} className="flex items-center gap-2 text-xs">
-                    <CheckCircle size={10} className={isPast || isCurrent ? 'text-green-400' : 'text-[var(--text-muted)]'} />
+                    <CheckCircle size={10} className={isPast || isCurrent ? 'text-[#00f5be]' : 'text-[var(--text-muted)]'} />
                     <span className={isPast || isCurrent ? 'text-white' : 'text-[var(--text-secondary)]'}>{b}</span>
                   </div>
                 ))}
@@ -280,7 +280,7 @@ export function VIPPage() {
               )}
 
               {isCurrent && (
-                <div className="w-full py-3 rounded-xl text-sm font-bold bg-green-500/10 text-green-400 text-center flex items-center justify-center gap-2">
+                <div className="w-full py-3 rounded-xl text-sm font-bold bg-[#00f5be]/10 text-[#00f5be] text-center flex items-center justify-center gap-2">
                   <CheckCircle size={16} /> {t('vipCurrentLevelActive')}
                 </div>
               )}
@@ -294,7 +294,7 @@ export function VIPPage() {
         {kycRequiredModal && (
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 bg-black/80 z-[60] flex items-center justify-center px-4" onClick={() => setKycRequiredModal(false)}>
             <motion.div initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.9, opacity: 0 }} className="glass-card p-6 max-w-sm w-full text-center" onClick={e => e.stopPropagation()}>
-              <div className="w-16 h-16 rounded-full bg-red-500/20 flex items-center justify-center mx-auto mb-4"><Shield size={28} className="text-red-400" /></div>
+              <div className="w-16 h-16 rounded-full bg-[#ff4c56]/20 flex items-center justify-center mx-auto mb-4"><Shield size={28} className="text-[#ff4c56]" /></div>
               <h3 className="text-lg font-bold mb-2">{isKycPending ? t('vipKycPendingReviewTitle') : t('vipKycRequiredModalTitle')}</h3>
               <p className="text-sm text-[var(--text-secondary)] mb-4">
                 {isKycPending
@@ -322,8 +322,8 @@ export function VIPPage() {
               </div>
 
               <div className="space-y-4">
-                <div className="p-3 bg-blue-500/5 rounded-lg border border-blue-500/10">
-                  <p className="text-xs text-blue-400 font-medium mb-1">{t('vipPlatformReviewRequired')}</p>
+                <div className="p-3 bg-[#0066ff]/5 rounded-lg border border-[#0066ff]/10">
+                  <p className="text-xs text-[#0066ff] font-medium mb-1">{t('vipPlatformReviewRequired')}</p>
                   <p className="text-[10px] text-[var(--text-secondary)]">{t('vipPlatformReviewDesc')}</p>
                 </div>
 
@@ -334,7 +334,7 @@ export function VIPPage() {
                 >
                   {vipSubmitting ? t('walletSubmitting') : t('vipSubmitUpgradeRequest')}
                 </button>
-                {vipSubmitError && <p className="text-xs text-red-400">{vipSubmitError}</p>}
+                {vipSubmitError && <p className="text-xs text-[#ff4c56]">{vipSubmitError}</p>}
               </div>
             </motion.div>
           </motion.div>
@@ -470,7 +470,7 @@ export function LeaderboardPage() {
               <p className="truncate text-lg font-black text-white">{leading.displayName}</p>
               <p className="truncate text-xs text-[var(--accent-cyan)]">{getNationalityLabel(leading.countryCode, leading.nationality, lang)} - {tpl(t('vipLevelFallback'), { n: leading.vipLevel })}</p>
               <div className="mt-2 flex flex-wrap gap-2 text-[10px] font-bold">
-                <span className="rounded-full bg-emerald-500/15 px-2 py-1 text-emerald-300">{tpl(t('lbPromotionsSuffix'), { n: leading.operations })}</span>
+                <span className="rounded-full bg-[#00f5be]/15 px-2 py-1 text-[#00f5be]">{tpl(t('lbPromotionsSuffix'), { n: leading.operations })}</span>
                 <span className="rounded-full bg-white/10 px-2 py-1 text-white">{t('lbTopWeeklyPromoter')}</span>
               </div>
             </div>
@@ -508,7 +508,7 @@ export function LeaderboardPage() {
                 <p className="text-[10px] text-[var(--text-muted)]">{t('lbNetWeeklyProfit')}</p>
                 <p className="text-base font-black accent-text-gradient">{money(entry.netWeeklyProfit)}</p>
               </div>
-              <p className="text-xs font-bold text-emerald-300">{tpl(t('lbReviewsSuffix'), { n: entry.operations })}</p>
+              <p className="text-xs font-bold text-[#00f5be]">{tpl(t('lbReviewsSuffix'), { n: entry.operations })}</p>
             </div>
           </div>
         ))}
@@ -677,12 +677,12 @@ export function HowItWorksPage() {
           </div>
         </div>
         <div className="space-y-2">
-          <div className="flex items-center justify-between p-2 rounded-lg bg-green-500/5 border border-green-500/10">
+          <div className="flex items-center justify-between p-2 rounded-lg bg-[#00f5be]/5 border border-[#00f5be]/10">
             <div className="flex items-center gap-2">
               <div className="w-6 h-6 rounded-full accent-gradient flex items-center justify-center text-[10px] font-bold text-black">1</div>
               <span className="text-xs">{t('howCampaign1Unlocked')}</span>
             </div>
-            <span className="text-xs text-green-400 font-bold">{t('howReviewThenComplete')}</span>
+            <span className="text-xs text-[#00f5be] font-bold">{t('howReviewThenComplete')}</span>
           </div>
           <div className="flex items-center justify-between p-2 rounded-lg bg-white/[0.03] border border-white/[0.08]">
             <div className="flex items-center gap-2">
@@ -915,7 +915,7 @@ export function PaymentMethodsPage() {
         <button onClick={safeBack} className="p-2 -ml-2 rounded-lg hover:bg-white/5"><ChevronLeft size={20} className="text-[var(--text-secondary)]" /></button>
         <h1 className="text-xl font-bold">{t('pmTitle')}</h1>
       </div>
-      {paymentMethodError && <p className="rounded-lg border border-red-500/30 bg-red-500/10 px-3 py-2 text-xs text-red-300">{paymentMethodError}</p>}
+      {paymentMethodError && <p className="rounded-lg border border-[#ff4c56]/30 bg-[#ff4c56]/10 px-3 py-2 text-xs text-[#ff4c56]">{paymentMethodError}</p>}
 
       {/* Saved Methods */}
       {visibleSavedMethods.length === 0 && (
@@ -1036,7 +1036,7 @@ export function RevenueRulesPage() {
                   <span className="text-xs font-medium">{vip.name}</span>
                 </div>
                 {getVipProfitSetting(profitPolicy, vip.level).mode === 'fixed' ? (
-                  <span className="text-[10px] font-semibold text-emerald-400">
+                  <span className="text-[10px] font-semibold text-[#00f5be]">
                     ${getVipProfitSetting(profitPolicy, vip.level).fixedAmount.toFixed(2)} {t('revPerReviewSuffix')}
                   </span>
                 ) : (
@@ -1063,7 +1063,7 @@ export function RevenueRulesPage() {
         </div>
 
         <div className="glass-card p-4">
-          <h3 className="text-sm font-bold mb-2 flex items-center gap-2"><AlertTriangle size={16} className="text-orange-500" /> {t('revImportant')}</h3>
+          <h3 className="text-sm font-bold mb-2 flex items-center gap-2"><AlertTriangle size={16} className="text-[#ffd700]" /> {t('revImportant')}</h3>
           <div className="space-y-2 text-xs text-[var(--text-secondary)]">
             <p>1. {t('revImp1')}</p>
             <p>2. {t('revImp2')}</p>
@@ -1329,8 +1329,8 @@ export function CustomerSupportPage() {
         <h2 className="text-lg font-bold mb-1">{t('supHowCanWeHelp')}</h2>
         <p className="text-xs text-[var(--text-secondary)]">{t('supAvailable247')}</p>
         <div className="flex items-center justify-center gap-4 mt-3">
-          <div className="flex items-center gap-1 text-[10px] text-green-400">
-            <div className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
+          <div className="flex items-center gap-1 text-[10px] text-[#00f5be]">
+            <div className="w-2 h-2 rounded-full bg-[#00f5be]/70 animate-pulse" />
             {t('supOnline')}
           </div>
           <span className="text-[10px] text-[var(--text-muted)]">|</span>
@@ -1392,8 +1392,8 @@ export function CustomerSupportPage() {
               animate={{ scale: 1, opacity: 1 }}
               className="glass-card p-6 text-center"
             >
-              <div className="w-14 h-14 rounded-full bg-green-500/20 flex items-center justify-center mx-auto mb-3">
-                <CheckCircle size={28} className="text-green-400" />
+              <div className="w-14 h-14 rounded-full bg-[#00f5be]/20 flex items-center justify-center mx-auto mb-3">
+                <CheckCircle size={28} className="text-[#00f5be]" />
               </div>
               <h3 className="text-lg font-bold mb-2">{t('supTicketSubmitted')}</h3>
               <p className="text-sm text-[var(--text-secondary)] mb-4">{t('supRespondWithin')}</p>
@@ -1479,7 +1479,7 @@ export function CustomerSupportPage() {
                       <p className="text-sm font-medium truncate">{ticket.subject}</p>
                       <p className="text-[10px] text-[var(--text-muted)]">{ticketCategoryLabel(ticket.category)} &middot; {new Date(ticket.createdAt).toLocaleDateString()}</p>
                     </div>
-                    <span className={`text-[10px] px-2 py-0.5 rounded-full font-medium ${ticket.status === 'open' ? 'bg-green-500/10 text-green-400' : ticket.status === 'in_progress' ? 'bg-[var(--accent-primary)]/10 text-[var(--accent-primary)]' : ticket.status === 'resolved' ? 'bg-blue-500/10 text-blue-400' : 'bg-[var(--text-muted)]/10 text-[var(--text-muted)]'}`}>
+                    <span className={`text-[10px] px-2 py-0.5 rounded-full font-medium ${ticket.status === 'open' ? 'bg-[#00f5be]/10 text-[#00f5be]' : ticket.status === 'in_progress' ? 'bg-[var(--accent-primary)]/10 text-[var(--accent-primary)]' : ticket.status === 'resolved' ? 'bg-[#0066ff]/10 text-[#0066ff]' : 'bg-[var(--text-muted)]/10 text-[var(--text-muted)]'}`}>
                       {ticketStatusLabel(ticket.status)}
                     </span>
                   </div>
@@ -1526,7 +1526,7 @@ export function CustomerSupportPage() {
                 detail: normalizeExternalUrl(contacts.whatsappUrl),
                 meta: t('supOpensWhatsapp'),
                 icon: Smartphone,
-                className: 'bg-green-500/10 text-green-400',
+                className: 'bg-[#00f5be]/10 text-[#00f5be]',
                 onClick: () => openSupportUrl(contacts.whatsappUrl),
               } : null,
               contacts.telegramEnabled && contacts.telegramUrl.trim() ? {
@@ -1535,7 +1535,7 @@ export function CustomerSupportPage() {
                 detail: normalizeExternalUrl(contacts.telegramUrl),
                 meta: t('supOpensTelegram'),
                 icon: Send,
-                className: 'bg-blue-500/10 text-blue-400',
+                className: 'bg-[#0066ff]/10 text-[#0066ff]',
                 onClick: () => openSupportUrl(contacts.telegramUrl),
               } : null,
             ].filter(Boolean) as Array<{

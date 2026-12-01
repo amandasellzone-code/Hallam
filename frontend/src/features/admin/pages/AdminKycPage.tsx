@@ -63,15 +63,15 @@ export function AdminKycPage({ kycRequests, error = '', onApprove, onReject, onR
         <div className="fixed inset-0 z-[100] flex items-center justify-center p-4" style={{ background: 'rgba(15, 13, 14, 0.8)' }} onClick={() => setConfirmModal({ open: false, id: '', action: 'approve', title: '' })}>
           <div className="bg-[#262124] border border-white/[0.06] rounded-2xl p-6 w-full max-w-sm" onClick={e => e.stopPropagation()}>
             <div className="flex items-center gap-3 mb-4">
-              <div className="w-10 h-10 rounded-full bg-orange-500/15 flex items-center justify-center">
-                <AlertTriangle size={20} className="text-orange-400" />
+              <div className="w-10 h-10 rounded-full bg-[#ffd700]/15 flex items-center justify-center">
+                <AlertTriangle size={20} className="text-[#ffd700]" />
               </div>
               <h3 className="text-base font-bold">{confirmModal.title}</h3>
             </div>
             <p className="text-xs text-[var(--text-muted)] mb-6">Are you sure you want to {confirmModal.action} this KYC request? This action cannot be undone.</p>
             <div className="flex gap-3">
               <button onClick={() => setConfirmModal({ open: false, id: '', action: 'approve', title: '' })} className="flex-1 py-2.5 rounded-xl bg-white/5 text-white text-xs font-medium hover:bg-white/10">Cancel</button>
-              <button onClick={handleConfirm} className={`flex-1 py-2.5 rounded-xl text-black text-xs font-bold ${confirmModal.action === 'approve' ? 'bg-green-500 hover:bg-green-400' : 'bg-red-500 hover:bg-red-400'}`}>Confirm {confirmModal.action}</button>
+              <button onClick={handleConfirm} className={`flex-1 py-2.5 rounded-xl text-black text-xs font-bold ${confirmModal.action === 'approve' ? 'bg-[#00f5be] hover:bg-[#00f5be]/70' : 'bg-[#ff4c56] hover:bg-[#ff4c56]/70'}`}>Confirm {confirmModal.action}</button>
             </div>
           </div>
         </div>
@@ -80,7 +80,7 @@ export function AdminKycPage({ kycRequests, error = '', onApprove, onReject, onR
       <h3 className="text-lg font-bold">KYC Verification</h3>
       <p className="text-sm text-[var(--text-secondary)]">{kycRequests.length} KYC request(s) total</p>
       {error && (
-        <div className="rounded-xl border border-red-500/20 bg-red-500/10 px-4 py-3 text-xs text-red-300">
+        <div className="rounded-xl border border-[#ff4c56]/20 bg-[#ff4c56]/10 px-4 py-3 text-xs text-[#ff4c56]">
           {error}
         </div>
       )}
@@ -115,11 +115,11 @@ export function AdminKycPage({ kycRequests, error = '', onApprove, onReject, onR
                 <p className="font-medium text-sm">{String(kyc.userName || 'Unknown')}</p>
                 <p className="text-xs text-[var(--text-muted)]">{String(kyc.email || 'No email')}</p>
               </div>
-              <span className={`text-[10px] px-2.5 py-1 rounded-full ${kyc.status === 'pending' ? 'bg-orange-500/15 text-orange-400' : kyc.status === 'approved' ? 'bg-green-500/15 text-green-400' : 'bg-red-500/15 text-red-400'}`}>{String(kyc.status || 'unknown')}</span>
+              <span className={`text-[10px] px-2.5 py-1 rounded-full ${kyc.status === 'pending' ? 'bg-[#ffd700]/15 text-[#ffd700]' : kyc.status === 'approved' ? 'bg-[#00f5be]/15 text-[#00f5be]' : 'bg-[#ff4c56]/15 text-[#ff4c56]'}`}>{String(kyc.status || 'unknown')}</span>
             </div>
 
             {documentErrors[kyc.id] && (
-              <p className="mb-3 text-xs text-red-400">{documentErrors[kyc.id]}</p>
+              <p className="mb-3 text-xs text-[#ff4c56]">{documentErrors[kyc.id]}</p>
             )}
 
             <div className="mb-3">
@@ -180,7 +180,7 @@ export function AdminKycPage({ kycRequests, error = '', onApprove, onReject, onR
                         <div className="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity rounded"><Search size={20} className="text-white" /></div>
                       </div>
                     ) : (
-                      <p className={`text-xs font-bold ${notCached || !hasDocument ? 'text-[var(--text-muted)]' : 'text-orange-400'}`}>
+                      <p className={`text-xs font-bold ${notCached || !hasDocument ? 'text-[var(--text-muted)]' : 'text-[#ffd700]'}`}>
                         {notCached ? 'Not cached' : !hasDocument ? 'Missing' : isLoading ? 'Loading…' : 'Not loaded'}
                       </p>
                     )}
@@ -193,18 +193,18 @@ export function AdminKycPage({ kycRequests, error = '', onApprove, onReject, onR
 
             {kyc.status === 'pending' && (
               <div className="flex gap-2">
-                <button onClick={() => openConfirm(kyc.id, 'approve')} className="flex-1 py-2 rounded-lg bg-green-500/15 text-green-400 hover:bg-green-500/25 text-sm font-medium"><CheckCircle size={14} className="inline mr-1" /> Approve</button>
-                <button onClick={() => openConfirm(kyc.id, 'reject')} className="flex-1 py-2 rounded-lg bg-red-500/15 text-red-400 hover:bg-red-500/25 text-sm font-medium"><X size={14} className="inline mr-1" /> Reject</button>
+                <button onClick={() => openConfirm(kyc.id, 'approve')} className="flex-1 py-2 rounded-lg bg-[#00f5be]/15 text-[#00f5be] hover:bg-[#00f5be]/25 text-sm font-medium"><CheckCircle size={14} className="inline mr-1" /> Approve</button>
+                <button onClick={() => openConfirm(kyc.id, 'reject')} className="flex-1 py-2 rounded-lg bg-[#ff4c56]/15 text-[#ff4c56] hover:bg-[#ff4c56]/25 text-sm font-medium"><X size={14} className="inline mr-1" /> Reject</button>
               </div>
             )}
             {kyc.status === 'approved' && onRevoke && (
               <div className="flex gap-2">
-                <button onClick={() => openConfirm(kyc.id, 'revoke')} className="flex-1 py-2 rounded-lg bg-orange-500/15 text-orange-400 hover:bg-orange-500/25 text-sm font-medium"><AlertTriangle size={14} className="inline mr-1" /> Revoke KYC</button>
+                <button onClick={() => openConfirm(kyc.id, 'revoke')} className="flex-1 py-2 rounded-lg bg-[#ffd700]/15 text-[#ffd700] hover:bg-[#ffd700]/25 text-sm font-medium"><AlertTriangle size={14} className="inline mr-1" /> Revoke KYC</button>
               </div>
             )}
             {(kyc.status === 'revoked' || kyc.status === 'rejected') && (
               <div className="flex gap-2">
-                <button onClick={() => openConfirm(kyc.id, 'approve')} className="flex-1 py-2 rounded-lg bg-green-500/15 text-green-400 hover:bg-green-500/25 text-sm font-medium"><CheckCircle size={14} className="inline mr-1" /> Approve Again</button>
+                <button onClick={() => openConfirm(kyc.id, 'approve')} className="flex-1 py-2 rounded-lg bg-[#00f5be]/15 text-[#00f5be] hover:bg-[#00f5be]/25 text-sm font-medium"><CheckCircle size={14} className="inline mr-1" /> Approve Again</button>
               </div>
             )}
           </div>

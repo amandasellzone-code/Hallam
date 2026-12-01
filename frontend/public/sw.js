@@ -44,7 +44,7 @@ self.addEventListener('fetch', (event) => {
   if (event.request.mode === 'navigate' || url.pathname === '/' || url.pathname === '/index.html') {
     event.respondWith(
       fetch(event.request, { cache: 'no-store' }).catch(() => new Response(
-        '<!doctype html><title>Marketflow offline</title><body style="background:#050507;color:#fff;font-family:Arial,sans-serif;padding:24px">Marketflow is offline. Reconnect and reload.</body>',
+        '<!doctype html><title>Marketflow offline</title><body style="background:#231e22;color:#fff;font-family:Arial,sans-serif;padding:24px">Marketflow is offline. Reconnect and reload.</body>',
         { headers: { 'Content-Type': 'text/html; charset=utf-8' } },
       ))
     );
@@ -69,7 +69,7 @@ self.addEventListener('fetch', (event) => {
       return fetch(event.request).catch(() => {
         if (event.request.mode === 'navigate') {
           return new Response(
-            '<!doctype html><title>Marketflow offline</title><body style="background:#050507;color:#fff;font-family:Arial,sans-serif;padding:24px">Marketflow is offline. Reconnect and reload.</body>',
+            '<!doctype html><title>Marketflow offline</title><body style="background:#231e22;color:#fff;font-family:Arial,sans-serif;padding:24px">Marketflow is offline. Reconnect and reload.</body>',
             { headers: { 'Content-Type': 'text/html; charset=utf-8' } },
           );
         }

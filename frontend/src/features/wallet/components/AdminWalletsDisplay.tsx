@@ -91,8 +91,8 @@ export function AdminWalletsDisplay({ type, onSelect }: { type: string; onSelect
   );
 
   if (wallets.length === 0) return (
-    <div className="p-3 rounded-lg bg-orange-500/5 border border-orange-500/10 text-center">
-      <p className="text-xs text-orange-400">No {type} accounts configured yet.</p>
+    <div className="p-3 rounded-lg bg-[#ffd700]/5 border border-[#ffd700]/10 text-center">
+      <p className="text-xs text-[#ffd700]">No {type} accounts configured yet.</p>
       <p className="text-[10px] text-[var(--text-muted)]">Contact support for deposit details.</p>
     </div>
   );

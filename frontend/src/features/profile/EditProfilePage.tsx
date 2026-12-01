@@ -180,7 +180,7 @@ export default function EditProfilePage() {
         </div>
 
         {error && (
-          <p className="text-xs text-red-400 bg-red-500/10 border border-red-500/20 rounded-xl px-3 py-2">{error}</p>
+          <p className="text-xs text-[#ff4c56] bg-[#ff4c56]/10 border border-[#ff4c56]/20 rounded-xl px-3 py-2">{error}</p>
         )}
 
         <button onClick={handleSave} disabled={saving} className="btn-primary w-full text-xs disabled:opacity-50">

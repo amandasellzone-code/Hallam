@@ -518,7 +518,7 @@ export function LoginPage() {
             </div>
 
             {error && (
-              <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="rounded-xl border border-red-500/20 bg-red-500/10 p-3 text-xs text-red-300">
+              <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="rounded-xl border border-[#ff4c56]/20 bg-[#ff4c56]/10 p-3 text-xs text-[#ff4c56]">
                 <div className="flex items-start gap-2">
                   <AlertTriangle size={14} className="mt-0.5 flex-shrink-0" />
                   <div>
@@ -642,8 +642,8 @@ export function ForgotPasswordPage() {
             <div className="rounded-xl border border-[var(--accent-primary)]/20 bg-[var(--accent-primary)]/5 p-3">
               <p className="text-[10px] text-[var(--text-secondary)]">{t('authResetSecurityNote')}</p>
             </div>
-            {error && <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="text-xs text-red-400 flex items-center gap-1"><AlertTriangle size={12} /> {error}</motion.p>}
-            {success && <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="text-xs text-green-400 flex items-center gap-1"><CheckCircle size={12} /> {success}</motion.p>}
+            {error && <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="text-xs text-[#ff4c56] flex items-center gap-1"><AlertTriangle size={12} /> {error}</motion.p>}
+            {success && <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="text-xs text-[#00f5be] flex items-center gap-1"><CheckCircle size={12} /> {success}</motion.p>}
             <button onClick={handleReset} disabled={loading} className="btn-primary w-full mt-2 disabled:opacity-60">
               {loading ? t('authSending') : needsTwoFactor ? t('authResetWith2fa') : t('authSendConfirmationEmail')}
             </button>
@@ -767,7 +767,7 @@ export function RegisterPage() {
                 <div className="mt-2">
                   <div className="flex gap-1 mb-1">
                     {[1, 2, 3, 4, 5].map(level => (
-                      <div key={level} className={`h-1 flex-1 rounded-full transition-colors ${level <= passwordStrength ? passwordStrength >= 4 ? 'bg-green-500' : passwordStrength >= 3 ? 'bg-[var(--accent-primary)]' : 'bg-red-500' : 'bg-[var(--bg-input)]'}`} />
+                      <div key={level} className={`h-1 flex-1 rounded-full transition-colors ${level <= passwordStrength ? passwordStrength >= 4 ? 'bg-[#00f5be]' : passwordStrength >= 3 ? 'bg-[var(--accent-primary)]' : 'bg-[#ff4c56]' : 'bg-[var(--bg-input)]'}`} />
                     ))}
                   </div>
                   <p className="text-[10px] text-[var(--text-secondary)] mb-1">
@@ -782,10 +782,10 @@ export function RegisterPage() {
                       { rule: t('authRuleSymbol'), check: /[!@#$%^&*()_+\-=[\]{};':"\\|,.<>/?]/.test(form.password) },
                     ].map((item, i) => (
                       <div key={i} className="flex items-center gap-1.5">
-                        <div className={`w-3 h-3 rounded-full flex items-center justify-center ${item.check ? 'bg-green-500/20' : 'bg-[var(--bg-input)]'}`}>
-                          {item.check && <CheckCircle size={10} className="text-green-400" />}
+                        <div className={`w-3 h-3 rounded-full flex items-center justify-center ${item.check ? 'bg-[#00f5be]/20' : 'bg-[var(--bg-input)]'}`}>
+                          {item.check && <CheckCircle size={10} className="text-[#00f5be]" />}
                         </div>
-                        <span className={`text-[10px] ${item.check ? 'text-green-400' : 'text-[var(--text-muted)]'}`}>{item.rule}</span>
+                        <span className={`text-[10px] ${item.check ? 'text-[#00f5be]' : 'text-[var(--text-muted)]'}`}>{item.rule}</span>
                       </div>
                     ))}
                   </div>
@@ -836,13 +836,13 @@ export function RegisterPage() {
             </label>
 
             {error && (
-              <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="text-xs text-red-400 flex items-center gap-1">
+              <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="text-xs text-[#ff4c56] flex items-center gap-1">
                 <AlertTriangle size={12} /> {error}
               </motion.p>
             )}
 
             {success && (
-              <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="text-xs text-green-400 flex items-center gap-1">
+              <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="text-xs text-[#00f5be] flex items-center gap-1">
                 <CheckCircle size={12} /> {success}
               </motion.p>
             )}
@@ -878,8 +878,8 @@ export function RegistrationSuccessPage() {
           <div className="mb-4 flex justify-end">
             <LanguageSwitcher />
           </div>
-          <div className="w-16 h-16 rounded-full bg-green-500/15 flex items-center justify-center mx-auto mb-4">
-            <CheckCircle size={30} className="text-green-400" />
+          <div className="w-16 h-16 rounded-full bg-[#00f5be]/15 flex items-center justify-center mx-auto mb-4">
+            <CheckCircle size={30} className="text-[#00f5be]" />
           </div>
           <h1 className="text-2xl font-bold accent-text-gradient">{t('authRegistrationReceived')}</h1>
           <p className="mt-3 text-sm leading-relaxed text-[var(--text-secondary)]">

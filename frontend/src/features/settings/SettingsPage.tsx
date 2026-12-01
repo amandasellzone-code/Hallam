@@ -457,7 +457,7 @@ export default function SettingsPage() {
       {(appLockMessage || appLockError || (appLockAvailability && !appLockAvailability.native)) && (
         <div className={`rounded-xl border p-3 text-xs ${
           appLockError
-            ? 'border-red-500/20 bg-red-500/10 text-red-300'
+            ? 'border-[#ff4c56]/20 bg-[#ff4c56]/10 text-[#ff4c56]'
             : 'border-[var(--accent-primary)]/20 bg-[var(--accent-primary)]/10 text-[var(--accent-primary-light)]'
         }`}>
           {appLockError || appLockMessage || 'App Lock is available in the Android app.'}
@@ -472,7 +472,7 @@ export default function SettingsPage() {
 
       <button
         onClick={logout}
-        className="w-full glass-card p-4 flex items-center gap-3 text-red-400 hover:bg-red-500/10 transition-colors"
+        className="w-full glass-card p-4 flex items-center gap-3 text-[#ff4c56] hover:bg-[#ff4c56]/10 transition-colors"
       >
         <LogOut size={18} />
         <span className="text-sm font-medium">{t('logout')}</span>
@@ -642,7 +642,7 @@ export default function SettingsPage() {
                     />
                   )}
 
-                  {pwdError && <p className="text-xs text-red-400">{pwdError}</p>}
+                  {pwdError && <p className="text-xs text-[#ff4c56]">{pwdError}</p>}
 
                   <div className="flex gap-2">
                     <button onClick={closePasswordModal} className="btn-outline flex-1 text-xs">
@@ -687,8 +687,8 @@ export default function SettingsPage() {
               </p>
 
               {!user?.twoFactorEnabled && (
-                <div className="bg-amber-500/10 border border-amber-500/20 rounded-xl p-3 mb-4">
-                  <p className="text-xs text-amber-300 mb-3">
+                <div className="bg-[#ffd700]/10 border border-[#ffd700]/20 rounded-xl p-3 mb-4">
+                  <p className="text-xs text-[#ffd700] mb-3">
                     Set up 2FA before changing email or phone.
                   </p>
                   <button
@@ -744,7 +744,7 @@ export default function SettingsPage() {
                   disabled={!user?.twoFactorEnabled}
                 />
 
-                {securityError && <p className="text-xs text-red-400">{securityError}</p>}
+                {securityError && <p className="text-xs text-[#ff4c56]">{securityError}</p>}
                 {securitySuccess && <p className="text-xs text-[var(--success-green)]">{securitySuccess}</p>}
 
                 <div className="flex gap-2 pt-1">
@@ -792,10 +792,10 @@ export default function SettingsPage() {
 
               {user?.twoFactorEnabled ? (
                 <div className="space-y-3">
-                  <div className="bg-green-500/10 border border-green-500/20 rounded-xl p-3 flex items-start gap-3">
-                    <CheckCircle size={18} className="text-green-400 mt-0.5" />
+                  <div className="bg-[#00f5be]/10 border border-[#00f5be]/20 rounded-xl p-3 flex items-start gap-3">
+                    <CheckCircle size={18} className="text-[#00f5be] mt-0.5" />
                     <div>
-                      <p className="text-sm font-medium text-green-300">2FA is enabled</p>
+                      <p className="text-sm font-medium text-[#00f5be]">2FA is enabled</p>
                       <p className="text-[10px] text-[var(--text-secondary)]">
                         Enter your current code only if you want to disable it.
                       </p>
@@ -810,7 +810,7 @@ export default function SettingsPage() {
                     className="w-full px-4 py-3 text-sm"
                   />
 
-                  {twoFactorError && <p className="text-xs text-red-400">{twoFactorError}</p>}
+                  {twoFactorError && <p className="text-xs text-[#ff4c56]">{twoFactorError}</p>}
                   {twoFactorSuccess && <p className="text-xs text-[var(--success-green)]">{twoFactorSuccess}</p>}
 
                   <div className="flex gap-2">
@@ -856,7 +856,7 @@ export default function SettingsPage() {
                     className="w-full px-4 py-3 text-sm"
                   />
 
-                  {twoFactorError && <p className="text-xs text-red-400">{twoFactorError}</p>}
+                  {twoFactorError && <p className="text-xs text-[#ff4c56]">{twoFactorError}</p>}
                   {twoFactorSuccess && <p className="text-xs text-[var(--success-green)]">{twoFactorSuccess}</p>}
 
                   <div className="flex gap-2">
@@ -905,8 +905,8 @@ export default function SettingsPage() {
               onClick={e => e.stopPropagation()}
             >
               <div className="flex items-center gap-3 mb-3">
-                <div className="w-10 h-10 rounded-full bg-red-500/15 flex items-center justify-center">
-                  <Trash2 size={18} className="text-red-400" />
+                <div className="w-10 h-10 rounded-full bg-[#ff4c56]/15 flex items-center justify-center">
+                  <Trash2 size={18} className="text-[#ff4c56]" />
                 </div>
                 <div>
                   <h3 className="font-bold">Delete Account</h3>
@@ -936,7 +936,7 @@ export default function SettingsPage() {
                   className="w-full px-4 py-3 text-sm"
                 />
 
-                {deleteError && <p className="text-xs text-red-400">{deleteError}</p>}
+                {deleteError && <p className="text-xs text-[#ff4c56]">{deleteError}</p>}
 
                 <div className="flex gap-2">
                   <button onClick={closeDeleteAccountModal} className="btn-outline flex-1 text-xs">
@@ -945,7 +945,7 @@ export default function SettingsPage() {
                   <button
                     onClick={handleDeleteAccount}
                     disabled={deleteLoading}
-                    className="flex-1 text-xs rounded-lg bg-red-500 text-black font-semibold py-3 disabled:opacity-60"
+                    className="flex-1 text-xs rounded-lg bg-[#ff4c56] text-black font-semibold py-3 disabled:opacity-60"
                   >
                     {deleteLoading ? 'Deleting...' : 'Delete Account'}
                   </button>
